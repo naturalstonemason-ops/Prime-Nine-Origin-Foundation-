@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JiminiCrikitS (J.C.S.) — Public Fascia · Preloaded Raw Antigravity Immutable Outputs</title>
+  <style>
+    :root {
+      --jet-0: #040507;
+      --jet-1: #080a0e;
+      --jet-2: #0e1117;
+      --jet-3: #141821;
+      --cobble-a: #3b4a4c;
+      --cobble-b: #534c66;
+      --cobble-c: #5a503a;
+      --edge-hi: rgba(215, 224, 232, 0.14);
+      --edge-lo: rgba(0, 0, 0, 0.85);
+      --opal-mint: #56d6a3;
+      --opal-ice: #7ec8dc;
+      --opal-lilac: #a799d8;
+      --gold: #c7a659;
+      --ruby: #b83a50;
+      --ink: #e4e1d9;
+      --muted: #8a9099;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    * { scrollbar-width: none; -ms-overflow-style: none; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--jet-0);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .facia-shell {
+      width: var(--jcs-vw, 100vw);
+      height: var(--jcs-vh, 100vh);
+      padding: var(--jcs-pad, 16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--jet-0);
+    }
+
+    .facia-slab {
+      position: relative;
+      width: var(--jcs-slab-w, 100%);
+      height: var(--jcs-slab-h, 100%);
+      max-width: 100%;
+      max-height: 100%;
+      background: var(--jet-1);
+      border-radius: var(--jcs-radius, 22px);
+      border: 1px solid var(--cobble-a);
+      box-shadow:
+        inset 0 1px 0 var(--edge-hi),
+        inset 0 -2px 0 var(--edge-lo),
+        inset 1px 0 0 rgba(167, 153, 216, 0.09),
+        inset -1px 0 0 rgba(86, 214, 163, 0.09);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 160ms ease, height 160ms ease, border-radius 160ms ease;
+    }
+
+    .facia-slab::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--cobble-a) 0px, var(--cobble-a) 22px, transparent 22px, transparent 26px,
+        var(--cobble-b) 26px, var(--cobble-b) 48px, transparent 48px, transparent 52px,
+        var(--cobble-c) 52px, var(--cobble-c) 74px, transparent 74px, transparent 78px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .facia-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px 12px;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.55);
+      background: var(--jet-1);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--opal-mint);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl {
+      appearance: none;
+      border: 1px solid rgba(59, 74, 76, 0.8);
+      background: var(--jet-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+
+    .ctrl:hover { border-color: var(--opal-ice); background: var(--jet-3); }
+    .ctrl.on { border-color: var(--opal-mint); color: var(--opal-mint); background: rgba(86, 214, 163, 0.08); }
+    .ctrl.gold { border-color: var(--gold); color: var(--gold); background: rgba(199, 166, 89, 0.09); }
+
+    /* Beginner Orientation Ribbon */
+    .beginner-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.4);
+      background: #06080c;
+      flex-shrink: 0;
+    }
+
+    .step-chip {
+      border: 1px solid rgba(59, 74, 76, 0.55);
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: var(--jet-2);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .step-k {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .step-v {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    /* Main Reader Layout */
+    .facia-main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.55fr);
+      gap: 14px;
+      padding: 14px 18px 16px;
+      overflow: hidden;
+    }
+
+    .pane {
+      background: var(--jet-2);
+      border-radius: 16px;
+      border: 1px solid rgba(59, 74, 76, 0.7);
+      box-shadow:
+        inset 0 1px 0 rgba(215, 224, 232, 0.08),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .pane-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.45);
+      background: rgba(8, 10, 14, 0.75);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .pane-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.11em;
+      color: var(--opal-ice);
+    }
+
+    .card-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rec-card {
+      border: 1px solid rgba(59, 74, 76, 0.65);
+      border-radius: 11px;
+      background: #07090d;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .rec-card:hover,
+    .rec-card.active {
+      border-color: var(--opal-mint);
+      background: #0b1016;
+    }
+
+    .rc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(86, 214, 163, 0.55);
+      color: var(--opal-mint);
+      flex-shrink: 0;
+    }
+
+    .badge.fail {
+      border-color: rgba(184, 58, 80, 0.75);
+      color: var(--ruby);
+    }
+
+    .rc-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rc-hash {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--opal-lilac);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reader-body {
+      flex: 1;
+      min-height: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .proof-box {
+      border: 1px solid rgba(86, 214, 163, 0.35);
+      border-radius: 10px;
+      background: #05080b;
+      padding: 9px 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--opal-mint);
+      flex-shrink: 0;
+      word-break: break-all;
+    }
+
+    .proof-box.fail {
+      border-color: rgba(184, 58, 80, 0.6);
+      color: var(--ruby);
+    }
+
+    .raw-output {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      border: 1px solid rgba(59, 74, 76, 0.6);
+      border-radius: 12px;
+      background: #030508;
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .html-frame {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border: 1px solid rgba(59, 74, 76, 0.6);
+      border-radius: 12px;
+      background: #030508;
+      display: none;
+    }
+
+    .facia-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 18px;
+      border-top: 1px solid rgba(59, 74, 76, 0.45);
+      background: #06080c;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* Dynamic Display Profiles (Ultrawide Touch -> Portrait -> Mini) */
+    html[data-jcs-profile="ultrawide"] .facia-main {
+      grid-template-columns: minmax(340px, 0.72fr) minmax(0, 1.618fr);
+      gap: 18px;
+      padding: 16px 24px;
+    }
+    html[data-jcs-profile="portrait"] .beginner-strip,
+    html[data-jcs-profile="mini"] .beginner-strip {
+      grid-template-columns: 1fr;
+    }
+    html[data-jcs-profile="portrait"] .facia-main,
+    html[data-jcs-profile="mini"] .facia-main {
+      grid-template-columns: 1fr;
+      overflow-y: auto;
+      padding: 10px 12px;
+    }
+    html[data-jcs-profile="mini"] .beginner-strip,
+    html[data-jcs-profile="mini"] .brand-sub {
+      display: none;
+    }
+    html[data-jcs-touch="true"] .ctrl {
+      min-height: 36px;
+      padding: 8px 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="facia-shell">
+    <div class="facia-slab">
+      <header class="facia-head">
+        <div class="brand-group">
+          <span class="brand-mark">J.C.S.</span>
+          <span class="brand-title">JiminiCrikitS · Public Fascia</span>
+          <span class="brand-sub">PRELOADED RAW ANTIGRAVITY OUTPUT · ZERO CLOUD DEPENDENCY · IMMUTABLE SHA-256</span>
+        </div>
+        <div class="head-actions">
+          <button class="ctrl on" id="btnVerifyAll" type="button">Verify All SHA-256</button>
+          <button class="ctrl" data-jcs-display-mode-btn type="button">AUTO</button>
+          <button class="ctrl" data-jcs-fullscreen-btn type="button">FULLSCREEN</button>
+        </div>
+      </header>
+
+      <section class="beginner-strip" aria-label="Beginner Quick Guide">
+        <div class="step-chip">
+          <span class="step-k">01 · STATIC FASCIA</span>
+          <span class="step-v">Read-only glass storefront preloaded with raw Antigravity outputs. Works online or completely offline.</span>
+        </div>
+        <div class="step-chip">
+          <span class="step-k">02 · IMMUTABLE PROOF</span>
+          <span class="step-v">Every record carries a SHA-256 fingerprint verified directly inside your browser — zero silent cloud edits.</span>
+        </div>
+        <div class="step-chip">
+          <span class="step-k">03 · SAVE OR COPY</span>
+          <span class="step-v">Select any sealed output below to read verbatim, copy raw text, or download its standalone JSON receipt.</span>
+        </div>
+      </section>
+
+      <main class="facia-main">
+        <aside class="pane">
+          <div class="pane-bar">
+            <span class="pane-label">PRELOADED IMMUTABLE OUTPUTS (<span id="recCount">0</span>)</span>
+            <span class="badge" id="bundleBadge">CHECKING...</span>
+          </div>
+          <div class="card-list" id="cardList"></div>
+        </aside>
+
+        <section class="pane">
+          <div class="pane-bar">
+            <span class="pane-label" id="readerTitle">RAW ANTIGRAVITY OUTPUT</span>
+            <div class="head-actions">
+              <button class="ctrl" id="btnTogglePreview" type="button" style="display:none;">Preview HTML</button>
+              <button class="ctrl" id="btnCopyRaw" type="button">Copy Raw</button>
+              <button class="ctrl gold" id="btnDownloadProof" type="button">Download Proof (.json)</button>
+            </div>
+          </div>
+          <div class="reader-body">
+            <div class="proof-box" id="proofBox">Verifying SHA-256 integrity inside your browser...</div>
+            <div class="raw-output" id="rawOutput"></div>
+            <iframe class="html-frame" id="htmlFrame" sandbox="allow-scripts"></iframe>
+          </div>
+        </section>
+      </main>
+
+      <footer class="facia-foot">
+        <span>JiminiCrikitS (J.C.S.) Static Fascia · Built 2026-12-05T14:58:03-0700 · Bundle SHA-256: 3d6f5ef7c6a30108…</span>
+        <span data-jcs-display-readout>AUTO DISPLAY</span>
+      </footer>
+    </div>
+  </div>
+
+  <script id="jcs-preloaded-data" type="application/json">[{"id": "1796450600_c075553fffc0", "sealed_at": "2026-12-04T23:03:20-0700", "title": "Raw Antigravity Output — Beginner's Guide to the Immutable Fascia", "kind": "antigravity-raw", "engine": "antigravity", "bytes": 1216, "content_sha256": "c075553fffc06a141e66288bee6c2aec6505dd44898ef18d29b3eaa6c32b284c", "vault_entry_sha256": "62f8fa2c9e70a149fcce5530c861b4414685483d91672a9bd6823457d9c8fa3d", "prev_sha256": "aab8192c6c0f68015c5217302e7a16b9742b370d53d81a93de04b1cc9733b3c1", "readonly": true, "content": "**Welcome to the JiminiCrikitS (J.C.S.) Public Fascia**\n\n**1. What a Static Fascia Is**\nThink of the Public Fascia as a read-only glass storefront. You can look inside and read every published record, but nothing behind the glass can be altered. Built from simple, self-contained pages rather than a fragile live server, it stays readable even offline or through cloud interference.\n\n**2. What Raw Immutable Output Means**\nEvery record here is written once and sealed. Each entry carries a SHA-256 seal—a unique digital fingerprint created from its exact text. If even one letter changes later, the fingerprint breaks, letting anyone check authenticity right in their browser.\n\n**3. How Beginners Verify Integrity in One Click**\nNo special tools or coding skills are needed. Click verify on any record, and your browser recalculates its SHA-256 fingerprint on the spot and compares it to the published seal. A match proves zero silent edits.\n\n**4. Why Local-First Sovereignty Matters**\nAI models and cloud platforms change rules or disappear. By keeping creation local and publishing open, verifiable records, JiminiCrikitS ensures the work never depends on a single provider—the architecture survives the model."}, {"id": "1796451682_5882a790b6f5", "sealed_at": "2026-12-04T23:21:22-0700", "title": "Pre-Heavy-Model Calibration Certificate (Passed)", "kind": "calibration", "engine": "jcs-calibrate", "bytes": 704, "content_sha256": "5882a790b6f5c3561c9bbc8fef1991664788e1786958a0b301a04ec85804ee39", "vault_entry_sha256": "269eda700e699a53d5e915d9daa4a4c78f2c42e7b01b4d36c77c7f6dbd2e905e", "prev_sha256": "62f8fa2c9e70a149fcce5530c861b4414685483d91672a9bd6823457d9c8fa3d", "readonly": true, "content": "PRE-HEAVY-MODEL SYSTEM CALIBRATION CERTIFICATE — PASSED\nCalibrated: 2026-12-04T23:21:04-0700 (0.63s)\n14-File Array (00-13): 14/14 flat files, 0 subdirs, SHA-256 parity locked (dfc0884214e440f5...)\nEngines: TitanForce 75% lock (0.618034s / 215.88 Hz) | InfluxCapacitor 13/13 nodes (0.0193 MB peak)\nMesh: 3/3 nodes online (1.0 ms direct wire) | Split residency verified | Syncthing 0 violations\nHeadroom: Hub 4.68 GiB RAM free (0 swap) | Compute node 11.96 GiB RAM free (0 swap), GPU 49C, 422 GB NVMe free\nSurfaces & Vaults: 8/8 HTTP 200 OK | 07_IMMUTABLE_STORAGE_VAULT 0444 verified | Public Fascia zero-leak verified\nCertificate SHA-256: 52f7e66854e5c7132f9810943b59b906ead609691b72ab9a900e9c944e0d11cf"}, {"id": "1796447428_667baa36ec04", "sealed_at": "2026-12-04T22:10:28-0700", "title": "Genesis Seal — Blair Booth (.3x Vox Box)", "kind": "manifest", "engine": "void-max", "bytes": 308, "content_sha256": "342575e7391bc2c6ca3ab5289fa90c34c6d70c58aca4d1e2ee21e8bd719347ad", "vault_entry_sha256": "aab8192c6c0f68015c5217302e7a16b9742b370d53d81a93de04b1cc9733b3c1", "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "readonly": true, "content": "JiminiCrikitS (J.C.S.) #MagicBlairBooth online on http://[local-node]/blair-booth. Ollama on mechlad (solo-tech + qwen-arch Qwen2.5-VL 7B VLM), Void Maxum Fulcrum (75% TitanForce lock + 13/13 InfluxCapacitor nodes), Vox Box .3x all-file drop, and 07_IMMUTABLE_STORAGE_VAULT write-once SHA-256 chain verified."}]</script>
+  <script>
+/* =============================================================================
+ * JiminiCrikitS (J.C.S.) — Dynamic Display & Auto-Aspect Engine
+ * Shared across index.html (5x5 Vox Grid), blair-booth.html (.3x Vault), and ocular_form.html.
+ *
+ * Handles extra-wide high-res touch displays (Dell 27"), 4K, 21:9, 32:9, 16:10, 4:3,
+ * vertical/portrait displays, Pixel 10 mobile screens, and mini/floating windows.
+ *
+ * Modes:
+ *   - auto  : Smart auto-detect (ultrawide / widescreen / standard / portrait / mini)
+ *   - fill  : Edge-to-edge fullscreen stretch with true-aspect internal media/canvases
+ *   - ratio : Locked best harmonic aspect ratio (21:9, 16:9, PHI 1.618, 9:16)
+ *   - mini  : Compact density for small / split / picture-in-picture windows
+ *
+ * Shortcuts:
+ *   - Alt+F : Toggle native Fullscreen
+ *   - Alt+D : Cycle display mode (auto -> fill -> ratio -> mini)
+ *   (F5 intentionally left unbound for Omarchy.)
+ * ============================================================================= */
+(() => {
+  const PHI = 1.61803398875;
+  const MODES = ["auto", "fill", "ratio", "mini"];
+  const STORAGE_KEY = "jcs_display_mode_v1";
+  const RATIO_KEY = "jcs_display_ratio_v1";
+
+  let currentMode = "auto";
+  let lockedRatio = "best"; // "best" | "21:9" | "16:9" | "phi" | "4:3" | "9:16"
+  const listeners = new Set();
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && MODES.includes(saved)) currentMode = saved;
+    const savedRatio = localStorage.getItem(RATIO_KEY);
+    if (savedRatio) lockedRatio = savedRatio;
+  } catch (_) {}
+
+  function gcd(a, b) {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b) { const t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+
+  function friendlyRatioLabel(w, h) {
+    const r = w / Math.max(1, h);
+    if (r >= 3.2) return "32:9";
+    if (r >= 2.2) return "21:9";
+    if (r >= 1.72 && r <= 1.84) return "16:9";
+    if (r >= 1.56 && r < 1.72) return "16:10";
+    if (r >= 1.45 && r < 1.56) return "3:2";
+    if (r >= 1.25 && r < 1.45) return "4:3";
+    if (r >= 0.92 && r < 1.12) return "1:1";
+    if (r < 0.65) return "9:16";
+    const g = gcd(w, h);
+    const rw = Math.round(w / g);
+    const rh = Math.round(h / g);
+    return (rw <= 32 && rh <= 32) ? `${rw}:${rh}` : `${r.toFixed(2)}:1`;
+  }
+
+  function resolveTargetAspect(w, h, ratioChoice) {
+    if (ratioChoice === "21:9") return 21 / 9;
+    if (ratioChoice === "16:9") return 16 / 9;
+    if (ratioChoice === "phi") return PHI;
+    if (ratioChoice === "4:3") return 4 / 3;
+    if (ratioChoice === "9:16") return 9 / 16;
+    // "best": select optimal harmonic aspect ratio closest to physical screen without distortion
+    const r = w / Math.max(1, h);
+    if (r >= 2.15) return 21 / 9;
+    if (r >= 1.68) return 16 / 9;
+    if (r >= 1.45) return PHI;
+    if (r >= 1.05) return 4 / 3;
+    return 9 / 16;
+  }
+
+  function detectProfile(w, h, mode) {
+    if (mode === "mini") return "mini";
+    const r = w / Math.max(1, h);
+    if (w <= 720 || h <= 500) return "mini";
+    if (r < 1.02) return "portrait";
+    if (r >= 2.05 || w >= 2100) return "ultrawide";
+    if (r >= 1.45) return "widescreen";
+    return "standard";
+  }
+
+  function computeDisplayState() {
+    const w = Math.max(240, window.innerWidth || document.documentElement.clientWidth || 1280);
+    const h = Math.max(200, window.innerHeight || document.documentElement.clientHeight || 720);
+    const dpr = Math.min(3, window.devicePixelRatio || 1);
+    const aspect = w / h;
+    const isTouch = Boolean(
+      (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
+      (navigator.maxTouchPoints && navigator.maxTouchPoints > 0)
+    );
+    const isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    const profile = detectProfile(w, h, currentMode);
+
+    // Fluid optical scale: keeps typography crisp on mini windows and 4K/ultrawide touch screens
+    const diagRef = Math.sqrt(w * w + h * h) / Math.sqrt(1440 * 1440 + 900 * 900);
+    let scale = Math.max(0.84, Math.min(1.24, 0.92 + (diagRef - 1) * 0.28 + (isTouch ? 0.04 : 0)));
+    if (profile === "mini") scale = Math.max(0.80, Math.min(0.94, scale * 0.92));
+
+    // Outer frame margin & corner radius scaled proportionally so corners stay razor-crisp
+    let pad = Math.round(Math.max(6, Math.min(26, Math.min(w, h) * 0.018)));
+    if (currentMode === "fill" || isFullscreen) pad = Math.round(Math.max(4, Math.min(14, Math.min(w, h) * 0.009)));
+    if (profile === "mini") pad = 6;
+
+    const radius = profile === "mini" ? 12 : (currentMode === "fill" ? 14 : Math.round(Math.max(14, Math.min(24, Math.min(w, h) * 0.022))));
+
+    // Compute exact slab dimensions while keeping true aspect proportions
+    const availW = Math.max(220, w - pad * 2);
+    const availH = Math.max(180, h - pad * 2);
+    let slabW = availW;
+    let slabH = availH;
+
+    if (currentMode === "ratio") {
+      const targetR = resolveTargetAspect(availW, availH, lockedRatio);
+      if (availW / availH > targetR) {
+        slabH = availH;
+        slabW = Math.round(availH * targetR);
+      } else {
+        slabW = availW;
+        slabH = Math.round(availW / targetR);
+      }
+    } else if (currentMode === "auto") {
+      // Auto mode: stretches smoothly across ultrawide/4K/standard/portrait/mini
+      // capping only extreme 32:9+ ultra-panoramic aspect (> 2.65:1) to keep eye scanline ergonomic
+      const maxErgonomicAspect = 2.65;
+      if (availW / availH > maxErgonomicAspect) {
+        slabH = availH;
+        slabW = Math.round(availH * maxErgonomicAspect);
+      }
+    }
+    // In "fill" and "mini", slabW = availW and slabH = availH (full edge-to-edge stretch)
+
+    return {
+      width: w,
+      height: h,
+      dpr,
+      aspect: Number(aspect.toFixed(3)),
+      ratioLabel: friendlyRatioLabel(w, h),
+      mode: currentMode,
+      lockedRatio,
+      profile,
+      isTouch,
+      isFullscreen,
+      scale: Number(scale.toFixed(3)),
+      pad,
+      radius,
+      slabW,
+      slabH
+    };
+  }
+
+  let lastState = null;
+
+  function applyDisplay() {
+    const st = computeDisplayState();
+    lastState = st;
+    const root = document.documentElement;
+    root.dataset.jcsDisplayMode = st.mode;
+    root.dataset.jcsProfile = st.profile;
+    root.dataset.jcsTouch = st.isTouch ? "true" : "false";
+    root.dataset.jcsFullscreen = st.isFullscreen ? "true" : "false";
+
+    root.style.setProperty("--jcs-vw", `${st.width}px`);
+    root.style.setProperty("--jcs-vh", `${st.height}px`);
+    root.style.setProperty("--jcs-scale", String(st.scale));
+    root.style.setProperty("--jcs-pad", `${st.pad}px`);
+    root.style.setProperty("--jcs-radius", `${st.radius}px`);
+    root.style.setProperty("--jcs-slab-w", `${st.slabW}px`);
+    root.style.setProperty("--jcs-slab-h", `${st.slabH}px`);
+    root.style.setProperty("--jcs-aspect", String(st.aspect));
+
+    // Update any bound UI controls automatically
+    document.querySelectorAll("[data-jcs-display-mode-btn]").forEach(btn => {
+      btn.textContent = `${st.mode.toUpperCase()} · ${st.ratioLabel}`;
+      btn.classList.toggle("on", st.mode === "auto" || st.mode === "fill");
+      btn.title = `Display: ${st.mode} (${st.profile}, ${st.width}x${st.height} @ ${st.dpr}x). Click or Alt+D to cycle.`;
+    });
+    document.querySelectorAll("[data-jcs-fullscreen-btn]").forEach(btn => {
+      btn.textContent = st.isFullscreen ? "EXIT FULL" : "FULLSCREEN";
+      btn.classList.toggle("gold", st.isFullscreen);
+      btn.title = "Toggle native fullscreen (Alt+F)";
+    });
+    document.querySelectorAll("[data-jcs-display-readout]").forEach(el => {
+      el.textContent = `${st.mode.toUpperCase()} · ${st.profile.toUpperCase()} · ${st.width}×${st.height} (${st.ratioLabel})${st.isTouch ? " · TOUCH" : ""}`;
+    });
+
+    listeners.forEach(fn => {
+      try { fn(st); } catch (_) {}
+    });
+    return st;
+  }
+
+  function setMode(mode) {
+    const m = String(mode || "").toLowerCase().trim();
+    const alias = { stretch: "fill", fullscreen: "fill", wide: "fill", fit: "ratio", aspect: "ratio", compact: "mini" };
+    const resolved = alias[m] || m;
+    if (!MODES.includes(resolved)) return lastState || applyDisplay();
+    currentMode = resolved;
+    try { localStorage.setItem(STORAGE_KEY, currentMode); } catch (_) {}
+    return applyDisplay();
+  }
+
+  function cycleMode() {
+    const next = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+    return setMode(next);
+  }
+
+  function setLockedRatio(ratioName) {
+    lockedRatio = ratioName || "best";
+    try { localStorage.setItem(RATIO_KEY, lockedRatio); } catch (_) {}
+    if (currentMode !== "ratio") currentMode = "ratio";
+    try { localStorage.setItem(STORAGE_KEY, currentMode); } catch (_) {}
+    return applyDisplay();
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      }
+    } catch (_) {}
+    setTimeout(applyDisplay, 60);
+  }
+
+  function bindControls() {
+    document.querySelectorAll("[data-jcs-display-mode-btn]").forEach(btn => {
+      if (btn.dataset.jcsBound) return;
+      btn.dataset.jcsBound = "1";
+      btn.addEventListener("click", () => cycleMode());
+    });
+    document.querySelectorAll("[data-jcs-fullscreen-btn]").forEach(btn => {
+      if (btn.dataset.jcsBound) return;
+      btn.dataset.jcsBound = "1";
+      btn.addEventListener("click", () => toggleFullscreen());
+    });
+  }
+
+  // Keyboard shortcuts: Alt+F (Fullscreen), Alt+D (Cycle Display Mode) — F5 strictly untouched
+  window.addEventListener("keydown", e => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const k = (e.key || "").toLowerCase();
+      if (k === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (k === "d") {
+        e.preventDefault();
+        cycleMode();
+      }
+    }
+  });
+
+  let rafId = null;
+  function scheduleApply() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      applyDisplay();
+    });
+  }
+
+  window.addEventListener("resize", scheduleApply, { passive: true });
+  window.addEventListener("orientationchange", scheduleApply, { passive: true });
+  document.addEventListener("fullscreenchange", scheduleApply);
+  document.addEventListener("webkitfullscreenchange", scheduleApply);
+
+  window.JCSDisplay = {
+    apply: applyDisplay,
+    bind: bindControls,
+    setMode,
+    cycleMode,
+    setLockedRatio,
+    toggleFullscreen,
+    getState: () => lastState || applyDisplay(),
+    onChange: fn => { listeners.add(fn); if (lastState) fn(lastState); return () => listeners.delete(fn); }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { bindControls(); applyDisplay(); });
+  } else {
+    bindControls();
+    applyDisplay();
+  }
+})();
+
+  </script>
+  <script>
+    (() => {
+      // Pure-JS SHA-256 (works everywhere: https://, http://, and file:// offline with zero cloud)
+      function sha256Pure(str) {
+        const utf8 = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+        const bitLen = utf8.length * 8;
+        const padLen = ((utf8.length + 9 + 63) >> 6) << 6;
+        const buf = new Uint8Array(padLen);
+        buf.set(utf8);
+        buf[utf8.length] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+        dv.setUint32(padLen - 4, bitLen >>> 0, false);
+
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+        for (let off = 0; off < padLen; off += 64) {
+          for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(W[i-15], 7) ^ rotr(W[i-15], 18) ^ (W[i-15] >>> 3);
+            const s1 = rotr(W[i-2], 17) ^ rotr(W[i-2], 19) ^ (W[i-2] >>> 10);
+            W[i] = (W[i-16] + s0 + W[i-7] + s1) >>> 0;
+          }
+          let [a,b,c,d,e,f,g,h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        }
+        return H.map(v => v.toString(16).padStart(8, "0")).join("");
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const digest = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+          } catch (_) {}
+        }
+        return sha256Pure(str);
+      }
+
+      const records = JSON.parse(document.getElementById("jcs-preloaded-data").textContent || "[]");
+      const cardList = document.getElementById("cardList");
+      const recCount = document.getElementById("recCount");
+      const bundleBadge = document.getElementById("bundleBadge");
+      const readerTitle = document.getElementById("readerTitle");
+      const proofBox = document.getElementById("proofBox");
+      const rawOutput = document.getElementById("rawOutput");
+      const htmlFrame = document.getElementById("htmlFrame");
+      const btnVerifyAll = document.getElementById("btnVerifyAll");
+      const btnTogglePreview = document.getElementById("btnTogglePreview");
+      const btnCopyRaw = document.getElementById("btnCopyRaw");
+      const btnDownloadProof = document.getElementById("btnDownloadProof");
+
+      let selectedIdx = 0;
+      let previewMode = false;
+
+      recCount.textContent = String(records.length);
+
+      function renderCards() {
+        cardList.innerHTML = "";
+        records.forEach((rec, idx) => {
+          const el = document.createElement("div");
+          el.className = "rec-card" + (idx === selectedIdx ? " active" : "");
+          el.innerHTML = `
+            <div class="rc-top">
+              <span class="rc-title">${rec.title.replace(/</g, "&lt;")}</span>
+              <span class="badge ${rec._verified === false ? "fail" : ""}">${rec._verified ? "SHA-256 VERIFIED" : (rec._verified === false ? "MISMATCH" : "PRELOADED")}</span>
+            </div>
+            <div class="rc-meta">
+              <span>${rec.engine.toUpperCase()} · ${rec.kind} · ${rec.bytes} B</span>
+              <span>${(rec.sealed_at || "").slice(0, 10)}</span>
+            </div>
+            <div class="rc-hash">sha256:${rec.content_sha256.slice(0, 28)}…</div>
+          `;
+          el.addEventListener("click", () => selectRecord(idx));
+          cardList.appendChild(el);
+        });
+      }
+
+      function selectRecord(idx) {
+        selectedIdx = idx;
+        previewMode = false;
+        const rec = records[idx];
+        if (!rec) return;
+        renderCards();
+
+        readerTitle.textContent = `${rec.engine.toUpperCase()} · ${rec.title}`;
+        rawOutput.textContent = rec.content;
+        rawOutput.style.display = "block";
+        htmlFrame.style.display = "none";
+
+        const isHtml = rec.kind === "html" || /<!doctype html|<html[\s>]/i.test(rec.content);
+        btnTogglePreview.style.display = isHtml ? "inline-block" : "none";
+        btnTogglePreview.textContent = "Preview HTML";
+        if (isHtml) htmlFrame.srcdoc = rec.content;
+
+        const ok = rec._verified === true;
+        proofBox.className = "proof-box" + (rec._verified === false ? " fail" : "");
+        proofBox.textContent =
+          `${ok ? "[VERIFIED IN BROWSER — ZERO CLOUD INTERFERENCE]" : "[VERIFYING...]"} | ID: ${rec.id} | SEALED: ${rec.sealed_at}\n` +
+          `CONTENT SHA-256 : ${rec.content_sha256}\n` +
+          `VAULT CHAIN HASH: ${rec.vault_entry_sha256}`;
+      }
+
+      async function verifyAll() {
+        let allOk = records.length > 0;
+        for (const rec of records) {
+          const computed = await sha256Hex(rec.content);
+          rec._computed = computed;
+          rec._verified = (computed === rec.content_sha256);
+          if (!rec._verified) allOk = false;
+        }
+        bundleBadge.textContent = allOk ? `${records.length}/${records.length} VERIFIED` : "CHECK FAILED";
+        bundleBadge.className = "badge" + (allOk ? "" : " fail");
+        selectRecord(selectedIdx);
+      }
+
+      btnVerifyAll.addEventListener("click", () => verifyAll());
+      btnTogglePreview.addEventListener("click", () => {
+        previewMode = !previewMode;
+        htmlFrame.style.display = previewMode ? "block" : "none";
+        rawOutput.style.display = previewMode ? "none" : "block";
+        btnTogglePreview.textContent = previewMode ? "Show Raw Output" : "Preview HTML";
+      });
+      btnCopyRaw.addEventListener("click", async () => {
+        const rec = records[selectedIdx];
+        if (!rec) return;
+        try {
+          await navigator.clipboard.writeText(rec.content);
+          btnCopyRaw.textContent = "Copied!";
+          setTimeout(() => { btnCopyRaw.textContent = "Copy Raw"; }, 1400);
+        } catch (_) {}
+      });
+      btnDownloadProof.addEventListener("click", () => {
+        const rec = records[selectedIdx];
+        if (!rec) return;
+        const blob = new Blob([JSON.stringify(rec, null, 2) + "\n"], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `jcs-immutable-${rec.id}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      });
+
+      verifyAll();
+    })();
+  </script>
+</body>
+</html>
