@@ -33,8 +33,9 @@
 
     html, body {
       width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
       background: var(--jet-0);
       color: var(--ink);
       font-family: var(--sans);
@@ -42,21 +43,19 @@
     }
 
     .facia-shell {
-      width: var(--jcs-vw, 100vw);
-      height: var(--jcs-vh, 100vh);
+      width: 100%;
+      min-height: 100vh;
       padding: var(--jcs-pad, 16px);
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
       background: var(--jet-0);
     }
 
     .facia-slab {
       position: relative;
-      width: var(--jcs-slab-w, 100%);
-      height: var(--jcs-slab-h, 100%);
+      width: var(--jcs-slab-w, min(100%, 1440px));
       max-width: 100%;
-      max-height: 100%;
       background: var(--jet-1);
       border-radius: var(--jcs-radius, 22px);
       border: 1px solid var(--cobble-a);
@@ -68,7 +67,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: width 160ms ease, height 160ms ease, border-radius 160ms ease;
+      transition: width 160ms ease, border-radius 160ms ease;
     }
 
     .facia-slab::before {
@@ -189,15 +188,304 @@
       color: var(--ink);
     }
 
-    /* Main Reader Layout */
+    /* Main Reader Layout (Bottom Proof-of-Concept Repository Section) */
     .facia-main {
-      flex: 1;
-      min-height: 0;
+      min-height: 440px;
       display: grid;
       grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.55fr);
       gap: 14px;
-      padding: 14px 18px 16px;
+      padding: 14px 18px 18px;
+    }
+
+    /* =========================================================================
+       TOP STAGE: KEYSTONE ARCHIDONX PUBLIC VOX BOX (DOUBLE-SIZED JET-GLASS DROP)
+       ========================================================================= */
+    .vox-hero {
+      padding: 16px 18px 18px;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.55);
+      background: radial-gradient(900px 380px at 50% 0%, rgba(86, 214, 163, 0.06), transparent 65%), #05070b;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arch-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--jet-2);
+      border: 1px solid rgba(59, 74, 76, 0.6);
+    }
+
+    .arch-stones {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .stone-btn {
+      appearance: none;
+      border: 1px solid rgba(59, 74, 76, 0.72);
+      background: #06090e;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+    }
+    .stone-btn:hover, .stone-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(199, 166, 89, 0.12);
+    }
+    .stone-btn.keystone {
+      border-color: rgba(86, 214, 163, 0.65);
+      color: var(--opal-mint);
+    }
+    .stone-btn.keystone.active {
+      background: rgba(86, 214, 163, 0.16);
+    }
+
+    .arch-readout {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--opal-ice);
+      letter-spacing: 0.04em;
+    }
+
+    /* Double-Sized Glossy Jet-Black Glass Drop & Voice Stage */
+    .pub-vox-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 16px;
+      border: 1px solid rgba(59, 74, 76, 0.85);
+      background: linear-gradient(180deg, #0d121a 0%, #05070b 20%, #020305 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.92),
+        0 18px 46px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .pub-vox-stage.drag-over {
+      border-color: var(--opal-mint);
+      box-shadow: inset 0 0 0 1px rgba(86, 214, 163, 0.5), 0 0 28px rgba(86, 214, 163, 0.18);
+    }
+    .pub-vox-stage.dictating {
+      border-color: #56d6a3;
+      box-shadow: inset 0 0 0 1px rgba(86, 214, 163, 0.55), 0 0 24px rgba(86, 214, 163, 0.22);
+    }
+
+    .pub-vox-writer {
+      flex: 1;
+      width: 100%;
+      min-height: 320px;
+      background: transparent;
+      border: 0;
+      outline: none;
+      resize: none;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.65;
+      padding: 20px 64px 56px 22px;
+      user-select: text;
+    }
+    .pub-vox-writer::placeholder {
+      color: rgba(138, 144, 153, 0.52);
+    }
+
+    .pub-vox-preview {
+      display: none;
+      flex: 1;
+      width: 100%;
+      min-height: 320px;
+      padding: 16px 64px 54px 18px;
+      overflow: auto;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pub-vox-preview.visible {
+      display: flex;
+    }
+    .pub-vox-preview img {
+      max-width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 214, 163, 0.3);
+    }
+    .pub-vox-preview audio, .pub-vox-preview video {
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+    }
+    .pub-vox-preview pre {
+      width: 100%;
+      max-height: 420px;
+      overflow: auto;
+      background: #030508;
+      border: 1px solid rgba(59, 74, 76, 0.65);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .pub-vox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      border-top: 1px solid rgba(59, 74, 76, 0.48);
+      background: rgba(4, 7, 11, 0.92);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .pub-vox-hash {
+      color: var(--opal-mint);
+      word-break: break-all;
+    }
+
+    /* Manual Hollow Green Glass-Lens Voice Button (OFF = hollow glass node | ON = lit emerald iris) */
+    .jcs-lens-mic {
+      position: absolute;
+      right: 18px;
+      bottom: 54px;
+      z-index: 8;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(86, 214, 163, 0.78);
+      background: radial-gradient(circle at 32% 30%, rgba(190, 250, 232, 0.14) 0%, rgba(4, 9, 12, 0.25) 48%, rgba(2, 4, 6, 0.08) 100%);
+      box-shadow: inset 0 1px 2px rgba(210, 255, 240, 0.24), inset 0 -1px 2px rgba(0, 0, 0, 0.85);
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+    .jcs-lens-mic::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 8px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: rgba(210, 250, 240, 0.36);
+      transform: rotate(-32deg);
+      pointer-events: none;
+    }
+    .jcs-lens-mic:hover {
+      border-color: #6df5bd;
+      box-shadow: inset 0 1px 2px rgba(210, 255, 240, 0.32), 0 0 10px rgba(86, 214, 163, 0.36);
+    }
+    .jcs-lens-mic.on {
+      border-color: #7effcb;
+      background: radial-gradient(circle at 40% 36%, rgba(226, 255, 245, 0.96) 0%, rgba(86, 214, 163, 0.78) 44%, rgba(20, 90, 64, 0.45) 100%);
+      box-shadow: 0 0 16px rgba(86, 214, 163, 0.86), inset 0 0 6px rgba(235, 255, 248, 0.9);
+    }
+
+    /* Neon Ghost-Print Operating Guide Overlay (Right-Click or ? or Neon Guide Button) */
+    .neon-guide {
+      position: absolute;
+      inset: 16px;
+      z-index: 12;
+      border-radius: 14px;
+      border: 1px solid rgba(86, 214, 163, 0.58);
+      background: rgba(4, 7, 12, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 18px 20px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      box-shadow: 0 0 28px rgba(86, 214, 163, 0.14);
+    }
+    .neon-guide.visible {
+      display: flex;
+    }
+    .ng-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--opal-mint);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      border-bottom: 1px solid rgba(86, 214, 163, 0.25);
+      padding-bottom: 8px;
+    }
+    .ng-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ng-item {
+      border: 1px solid rgba(59, 74, 76, 0.65);
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: rgba(10, 14, 21, 0.78);
+    }
+    .ng-k {
+      display: block;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      margin-bottom: 4px;
+    }
+    .ng-v {
+      color: var(--ink);
+      font-size: 11.5px;
+      line-height: 1.45;
+      font-family: var(--sans);
+    }
+    .ng-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Bottom Section Header: Proof-of-Concept Repository, Public Disclaimer & Copyright */
+    .repo-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px 10px;
+      background: #06090f;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.45);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      flex-wrap: wrap;
+    }
+    .repo-divider span.sub {
+      color: var(--muted);
+      letter-spacing: 0.04em;
     }
 
     .pane {
@@ -410,15 +698,93 @@
       <header class="facia-head">
         <div class="brand-group">
           <span class="brand-mark">J.C.S.</span>
-          <span class="brand-title">JiminiCrikitS · Public Fascia</span>
-          <span class="brand-sub">PRELOADED RAW ANTIGRAVITY OUTPUT · ZERO CLOUD DEPENDENCY · IMMUTABLE SHA-256</span>
+          <span class="brand-title">JiminiCrikitS · Keystone Archidonx Public Vox Box</span>
+          <span class="brand-sub">CLIENT-SIDE GLASS DROP · MANUAL VOICE LENS · IMMUTABLE SHA-256 REPOSITORY</span>
         </div>
         <div class="head-actions">
-          <button class="ctrl on" id="btnVerifyAll" type="button">Verify All SHA-256</button>
+          <button class="ctrl on" id="btnNeonGuide" type="button">? Neon Guide</button>
+          <a class="ctrl gold" href="#pocRepository">Proof Repository ↓</a>
           <button class="ctrl" data-jcs-display-mode-btn type="button">AUTO</button>
           <button class="ctrl" data-jcs-fullscreen-btn type="button">FULLSCREEN</button>
         </div>
       </header>
+
+      <!-- TOP MAIN STAGE: PUBLIC-FACING KEYSTONE ARCHIDONX VOX BOX -->
+      <section class="vox-hero" aria-label="Keystone Archidonx Public Vox Box">
+        <div class="arch-strip">
+          <div class="arch-stones" id="archStones"></div>
+          <span class="arch-readout" id="archReadout">KEYSTONE ARCHIDONX · 00–13 FLAT ARRAY · RIGHT-CLICK GLASS FOR NEON GUIDE</span>
+        </div>
+
+        <div class="pub-vox-stage" id="pubVoxStage">
+          <textarea
+            class="pub-vox-writer"
+            id="pubVoxWriter"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Drop or paste ANY file onto the glass, type here, click the hollow green glass lens to speak, or right-click for the Neon Print operating guide..."
+          ></textarea>
+          <div class="pub-vox-preview" id="pubVoxPreview"></div>
+
+          <!-- Manual Hollow Green Glass-Lens Voice Toggle Button -->
+          <button
+            class="jcs-lens-mic"
+            id="pubVoxMicBtn"
+            type="button"
+            title="Manual Voice Lens (Click ON to dictate / Click OFF to stop)"
+            aria-label="Toggle Manual Voice Dictation"
+          ></button>
+
+          <!-- Neon Ghost-Print Operating Guide (triggered via Right-Click, ? key, or Neon Guide button) -->
+          <div class="neon-guide" id="neonGuide" aria-hidden="true">
+            <div class="ng-head">
+              <span>J.C.S. · KEYSTONE ARCHIDONX · NEON PRINT OPERATING GUIDE</span>
+              <button class="ctrl" id="btnCloseGuide" type="button">CLOSE (ESC)</button>
+            </div>
+            <div class="ng-grid">
+              <div class="ng-item">
+                <span class="ng-k">01 · DOUBLE-SIZED ANY-FILE DROP</span>
+                <span class="ng-v">Drag-and-drop, Ctrl+V paste, or browse any file (images, text, JSON, code, audio, video, PDF). Everything stays 100% inside your local browser with an instant client-side SHA-256 fingerprint — zero uploads.</span>
+              </div>
+              <div class="ng-item">
+                <span class="ng-k">02 · HOLLOW GREEN GLASS-LENS VOICE</span>
+                <span class="ng-v">Click the hollow green glass circle in the lower-right corner to toggle voice dictation ON (glowing emerald iris) or OFF (hollow glass lens). Uses your browser's local SpeechRecognition when supported.</span>
+              </div>
+              <div class="ng-item">
+                <span class="ng-k">03 · RIGHT-CLICK &amp; QUICK COMMANDS</span>
+                <span class="ng-v">Right-click anywhere on the glass (or type <code>?</code> + Enter) to toggle this Neon Print guide. Use the buttons below to hash your current text, copy content, browse any file, or wipe the glass clean.</span>
+              </div>
+              <div class="ng-item">
+                <span class="ng-k">04 · PROOF-OF-CONCEPT REPOSITORY BELOW</span>
+                <span class="ng-v">Scroll down to the bottom section for the Public Disclaimer, Copyright notice, and cryptographically sealed SHA-256 outputs you can verify right inside your browser or save offline.</span>
+              </div>
+            </div>
+            <div class="ng-actions">
+              <label class="ctrl gold" style="display:inline-flex;align-items:center;">
+                + Browse Any File
+                <input id="pubFileInput" type="file" style="display:none;" />
+              </label>
+              <button class="ctrl on" id="btnHashVox" type="button">Compute SHA-256</button>
+              <button class="ctrl" id="btnCopyVox" type="button">Copy Box Text</button>
+              <button class="ctrl" id="btnWipeVox" type="button">Wipe Glass</button>
+            </div>
+          </div>
+
+          <div class="pub-vox-bar">
+            <span id="pubVoxStatus">READY · 100% CLIENT-SIDE · ZERO SERVER UPLOAD · RIGHT-CLICK FOR NEON GUIDE</span>
+            <span class="pub-vox-hash" id="pubVoxHash">SHA-256: waiting for input or file drop</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM SECTION: PRESERVED PUBLIC DISCLAIMER, PROOF-OF-CONCEPT REPOSITORY & COPYRIGHT -->
+      <div class="repo-divider" id="pocRepository">
+        <span>PUBLIC DISCLAIMER · PROOF-OF-CONCEPT IMMUTABLE REPOSITORY · COPYRIGHT</span>
+        <div class="head-actions">
+          <span class="sub">Zero tracking · Zero cookies · Independent browser SHA-256 verification</span>
+          <button class="ctrl on" id="btnVerifyAll" type="button">Verify All SHA-256</button>
+        </div>
+      </div>
 
       <section class="beginner-strip" aria-label="Beginner Quick Guide">
         <div class="step-chip">
@@ -462,7 +828,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>JiminiCrikitS (J.C.S.) Static Fascia · Built 2026-12-05T15:55:01-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T13:34:52-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -927,6 +1293,247 @@
       });
 
       verifyAll();
+
+      // =========================================================================
+      // PUBLIC KEYSTONE ARCHIDONX VOX BOX (ANY-FILE DROP + HOLLOW LENS VOICE + NEON GUIDE)
+      // 100% Client-Side: Zero server uploads, instant local SHA-256 hashing!
+      // =========================================================================
+      const ARCH_STATIONS = [
+        ["00", "Amrita · Signal Threshold"],
+        ["01", "Fantamus · Ground Truth"],
+        ["02", "Freyjas · Async Balance"],
+        ["03", "Scheherazade · Stateful Routing"],
+        ["04", "D.J.Z. · Translation Layer"],
+        ["05", "Hyacinthus · Controlplane"],
+        ["06", "Medee · Deterministic Core"],
+        ["07", "Sif · Immutable Storage Vault"],
+        ["08", "R.U.N.A · Backpressure Flow"],
+        ["09", "Ruby Que · Actuation Cadence"],
+        ["10", "Betsy Jedsea · Crossbar Feedback"],
+        ["11", "Zynde Lou · Master Fulcrum"],
+        ["12", "Wonder Bell · Epoch Alignment"],
+        ["13", "Keystone Archidonx · Put-Thru Crown"]
+      ];
+
+      const archStonesEl = document.getElementById("archStones");
+      const archReadout = document.getElementById("archReadout");
+      const pubVoxStage = document.getElementById("pubVoxStage");
+      const pubVoxWriter = document.getElementById("pubVoxWriter");
+      const pubVoxPreview = document.getElementById("pubVoxPreview");
+      const pubVoxStatus = document.getElementById("pubVoxStatus");
+      const pubVoxHash = document.getElementById("pubVoxHash");
+      const pubVoxMicBtn = document.getElementById("pubVoxMicBtn");
+      const neonGuide = document.getElementById("neonGuide");
+      const pubFileInput = document.getElementById("pubFileInput");
+
+      ARCH_STATIONS.forEach(([slot, desc]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "stone-btn" + (slot === "13" ? " keystone active" : "");
+        b.textContent = slot;
+        b.title = `${slot} · ${desc}`;
+        b.onclick = () => {
+          archStonesEl.querySelectorAll(".stone-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          archReadout.textContent = `[${slot}] ${desc}`;
+        };
+        archStonesEl.appendChild(b);
+      });
+
+      function setNeonGuide(show) {
+        neonGuide.classList.toggle("visible", !!show);
+        neonGuide.setAttribute("aria-hidden", show ? "false" : "true");
+      }
+
+      document.getElementById("btnNeonGuide").onclick = () => setNeonGuide(!neonGuide.classList.contains("visible"));
+      document.getElementById("btnCloseGuide").onclick = () => setNeonGuide(false);
+      pubVoxStage.addEventListener("contextmenu", e => {
+        e.preventDefault();
+        setNeonGuide(!neonGuide.classList.contains("visible"));
+      });
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape" && neonGuide.classList.contains("visible")) setNeonGuide(false);
+      });
+
+      async function sha256Bytes(arrayBuffer) {
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const digest = await window.crypto.subtle.digest("SHA-256", arrayBuffer);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+          } catch (_) {}
+        }
+        const bytes = new Uint8Array(arrayBuffer);
+        let bin = "";
+        for (let i = 0; i < Math.min(bytes.length, 262144); i++) bin += String.fromCharCode(bytes[i]);
+        return sha256Pure(bin);
+      }
+
+      function wipePublicVox() {
+        pubVoxWriter.value = "";
+        pubVoxWriter.style.display = "block";
+        pubVoxPreview.classList.remove("visible");
+        pubVoxPreview.innerHTML = "";
+        pubVoxStatus.textContent = "GLASS WIPED · READY FOR FILE DROP, PASTE, OR VOICE";
+        pubVoxHash.textContent = "SHA-256: waiting for input or file drop";
+        setNeonGuide(false);
+      }
+
+      async function handlePublicFile(file) {
+        if (!file) return;
+        setNeonGuide(false);
+        const maxBytes = 50 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          pubVoxStatus.textContent = `FILE EXCEEDS 50.0 MB TRANSIENT CEILING (${(file.size / 1048576).toFixed(1)} MB)`;
+          return;
+        }
+        pubVoxStatus.textContent = `LOCAL FILE: ${file.name} (${(file.size / 1024).toFixed(1)} KB · ${file.type || "binary"}) · ZERO UPLOAD`;
+        const ab = await file.arrayBuffer();
+        const hex = await sha256Bytes(ab);
+        pubVoxHash.textContent = `SHA-256: ${hex}`;
+
+        pubVoxPreview.innerHTML = "";
+        const isImg = (file.type || "").startsWith("image/") || /\.(png|jpe?g|gif|webp|svg|bmp)$/i.test(file.name);
+        const isAud = (file.type || "").startsWith("audio/");
+        const isVid = (file.type || "").startsWith("video/");
+        const isTxt = (file.type || "").startsWith("text/") || /\.(json|md|txt|csv|html|css|js|py|xml|yaml|yml|toml|log)$/i.test(file.name);
+
+        if (isImg) {
+          const url = URL.createObjectURL(file);
+          const img = document.createElement("img");
+          img.src = url; img.alt = file.name;
+          pubVoxPreview.appendChild(img);
+          pubVoxWriter.style.display = "none";
+          pubVoxPreview.classList.add("visible");
+        } else if (isAud) {
+          const aud = document.createElement("audio");
+          aud.controls = true; aud.src = URL.createObjectURL(file);
+          pubVoxPreview.appendChild(aud);
+          pubVoxWriter.style.display = "none";
+          pubVoxPreview.classList.add("visible");
+        } else if (isVid) {
+          const vid = document.createElement("video");
+          vid.controls = true; vid.src = URL.createObjectURL(file);
+          pubVoxPreview.appendChild(vid);
+          pubVoxWriter.style.display = "none";
+          pubVoxPreview.classList.add("visible");
+        } else if (isTxt) {
+          const text = await file.text();
+          pubVoxWriter.style.display = "block";
+          pubVoxPreview.classList.remove("visible");
+          pubVoxWriter.value = text.slice(0, 250000);
+        } else {
+          const pre = document.createElement("pre");
+          pre.textContent = `FILE: ${file.name}\nTYPE: ${file.type || "application/octet-stream"}\nSIZE: ${file.size.toLocaleString()} bytes\nLOCAL SHA-256: ${hex}\n\n(Processed strictly inside your browser — never uploaded.)`;
+          pubVoxPreview.appendChild(pre);
+          pubVoxWriter.style.display = "none";
+          pubVoxPreview.classList.add("visible");
+        }
+      }
+
+      ["dragenter", "dragover"].forEach(ev => {
+        pubVoxStage.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); pubVoxStage.classList.add("drag-over"); });
+      });
+      ["dragleave", "drop"].forEach(ev => {
+        pubVoxStage.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); pubVoxStage.classList.remove("drag-over"); });
+      });
+      pubVoxStage.addEventListener("drop", e => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handlePublicFile(f);
+      });
+      pubFileInput.addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) handlePublicFile(f);
+        pubFileInput.value = "";
+      });
+      pubVoxWriter.addEventListener("paste", e => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const it of items) {
+          if (it.kind === "file") {
+            const f = it.getAsFile();
+            if (f) { e.preventDefault(); handlePublicFile(f); return; }
+          }
+        }
+      });
+      pubVoxWriter.addEventListener("keydown", async e => {
+        if (e.key === "Enter" && !e.shiftKey && pubVoxWriter.value.trim() === "?") {
+          e.preventDefault();
+          pubVoxWriter.value = "";
+          setNeonGuide(true);
+        }
+      });
+      pubVoxWriter.addEventListener("input", async () => {
+        const val = pubVoxWriter.value;
+        if (!val) {
+          pubVoxHash.textContent = "SHA-256: waiting for input or file drop";
+          return;
+        }
+        const hex = await sha256Hex(val);
+        pubVoxHash.textContent = `SHA-256: ${hex}`;
+      });
+
+      document.getElementById("btnWipeVox").onclick = wipePublicVox;
+      document.getElementById("btnHashVox").onclick = async () => {
+        const hex = await sha256Hex(pubVoxWriter.value || "");
+        pubVoxHash.textContent = `SHA-256: ${hex}`;
+        pubVoxStatus.textContent = "CLIENT-SIDE SHA-256 COMPUTED LOCALLY";
+        setNeonGuide(false);
+      };
+      document.getElementById("btnCopyVox").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(pubVoxWriter.value || "");
+          pubVoxStatus.textContent = "COPIED BOX TEXT TO CLIPBOARD";
+        } catch (_) {}
+        setNeonGuide(false);
+      };
+
+      // Manual Hollow Green Glass-Lens Voice Toggle (Client-Side Web Speech API)
+      let pubMicRec = null;
+      let pubMicOn = false;
+      function stopPubMic() {
+        pubMicOn = false;
+        pubVoxMicBtn.classList.remove("on");
+        pubVoxStage.classList.remove("dictating");
+        if (pubMicRec) { try { pubMicRec.stop(); } catch (_) {} pubMicRec = null; }
+      }
+      pubVoxMicBtn.addEventListener("click", () => {
+        if (pubMicOn) {
+          stopPubMic();
+          pubVoxStatus.textContent = "VOICE LENS OFF · READY";
+          return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          pubVoxStatus.textContent = "VOICE LENS: Browser SpeechRecognition unavailable here (use Chromium/Chrome/Edge or type/drop files)";
+          return;
+        }
+        try {
+          pubVoxWriter.style.display = "block";
+          pubVoxPreview.classList.remove("visible");
+          const baseVal = pubVoxWriter.value;
+          const rec = new SR();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = navigator.language || "en-US";
+          rec.onresult = async ev => {
+            let spoken = "";
+            for (let i = 0; i < ev.results.length; i++) spoken += ev.results[i][0].transcript;
+            pubVoxWriter.value = baseVal ? `${baseVal} ${spoken.trim()}` : spoken.trim();
+            pubVoxHash.textContent = `SHA-256: ${await sha256Hex(pubVoxWriter.value)}`;
+          };
+          rec.onerror = () => { stopPubMic(); pubVoxStatus.textContent = "VOICE LENS STOPPED (CHECK MIC PERMISSION)"; };
+          rec.onend = () => { if (pubMicOn) stopPubMic(); };
+          pubMicRec = rec;
+          pubMicOn = true;
+          pubVoxMicBtn.classList.add("on");
+          pubVoxStage.classList.add("dictating");
+          pubVoxStatus.textContent = "VOICE LENS ON · SPEAK NOW (CLICK GREEN LENS AGAIN TO STOP)";
+          rec.start();
+        } catch (_) {
+          stopPubMic();
+          pubVoxStatus.textContent = "VOICE LENS UNAVAILABLE";
+        }
+      });
     })();
   </script>
 </body>
