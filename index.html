@@ -690,6 +690,28 @@
       min-height: 36px;
       padding: 8px 13px;
     }
+
+    /* Automatic Seal-Drop Protocol: if cryptographic integrity is broken,
+       the protected Color Schema Stamp and Architect exchange detach immediately. */
+    html.jcs-seal-broken {
+      --jet-0: #161616;
+      --jet-1: #1f1f1f;
+      --jet-2: #282828;
+      --jet-3: #303030;
+      --cobble-a: #5a5a5a;
+      --cobble-b: #5a5a5a;
+      --cobble-c: #5a5a5a;
+      --opal-mint: #b8b8b8;
+      --opal-ice: #b0b0b0;
+      --opal-lilac: #a6a6a6;
+      --gold: #c2c2c2;
+      --ruby: #999999;
+      --ink: #dcdcdc;
+      --muted: #9a9a9a;
+    }
+    html.jcs-seal-broken .facia-slab {
+      filter: grayscale(1);
+    }
   </style>
 </head>
 <body>
@@ -828,7 +850,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:28:39-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:30:41-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -1252,16 +1274,29 @@
           `VAULT CHAIN HASH: ${rec.vault_entry_sha256}`;
       }
 
+      const EXPECTED_BUNDLE_SHA = "7dab1d196cd81a98d7b99f05de0d4ea1604191bdab4ccab997bb5985e9a859bb";
+
       async function verifyAll() {
-        let allOk = records.length > 0;
+        const rawBundleText = document.getElementById("jcs-preloaded-data").textContent || "";
+        const actualBundleSha = await sha256Hex(rawBundleText);
+        let allOk = records.length > 0 && actualBundleSha === EXPECTED_BUNDLE_SHA;
         for (const rec of records) {
           const computed = await sha256Hex(rec.content);
           rec._computed = computed;
           rec._verified = (computed === rec.content_sha256);
           if (!rec._verified) allOk = false;
         }
-        bundleBadge.textContent = allOk ? `${records.length}/${records.length} VERIFIED` : "CHECK FAILED";
+        document.documentElement.classList.toggle("jcs-seal-broken", !allOk);
+        bundleBadge.textContent = allOk
+          ? `${records.length}/${records.length} VERIFIED`
+          : "SEAL BROKEN · STAMP DROPPED";
         bundleBadge.className = "badge" + (allOk ? "" : " fail");
+        if (!allOk) {
+          const sub = document.querySelector(".brand-sub");
+          if (sub) sub.textContent = "SEAL BROKEN · ARCHITECT STAMP & COLOR SCHEMA DROPPED · INDEPENDENT DERIVATIVE";
+          const foot = document.querySelector(".facia-foot span");
+          if (foot) foot.textContent = "Seal broken — original Architect stamp, color schema, and exchange automatically detached. Independent derivative.";
+        }
         selectRecord(selectedIdx);
       }
 
