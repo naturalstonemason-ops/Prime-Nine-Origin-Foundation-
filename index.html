@@ -828,7 +828,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:20:09-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:25:38-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -1603,15 +1603,48 @@
   const DEADZONE = 0.26;
   const NAV_COOLDOWN_MS = 230;
 
+  // Protected Color Schema Stamp — immutable across first cylinders until explicitly broken or 3D-expanded
+  const COLOR_SCHEMA_STAMP = Object.freeze({
+    locked: true,
+    adaptiveOnlyWhenBrokenOr3D: true,
+    palette: Object.freeze({
+      jet0: "#040507",
+      jet1: "#080a0e",
+      opalMint: "#56d6a3",
+      opalIce: "#7ec8dc",
+      opalLilac: "#a799d8",
+      gold: "#c7a659",
+      ruby: "#b83a50",
+    }),
+  });
+
+  // Universal All-Languages auto-detection ring (default "auto" = detect all languages automatically)
+  const LANG_RING = [
+    { code: "auto", label: "ALL LANGUAGES (AUTO)" },
+    { code: "en-US", label: "English (en-US)" },
+    { code: "es-ES", label: "Español (es-ES)" },
+    { code: "fr-FR", label: "Français (fr-FR)" },
+    { code: "de-DE", label: "Deutsch (de-DE)" },
+    { code: "pt-BR", label: "Português (pt-BR)" },
+    { code: "ja-JP", label: "日本語 (ja-JP)" },
+    { code: "zh-CN", label: "中文 (zh-CN)" },
+    { code: "ar-SA", label: "العربية (ar-SA)" },
+    { code: "ru-RU", label: "Русский (ru-RU)" },
+    { code: "hi-IN", label: "हिन्दी (hi-IN)" },
+    { code: "ko-KR", label: "한국어 (ko-KR)" },
+  ];
+
   const state = {
     gamepadConnected: false,
     gamepadId: "",
     activeIndex: -1,
     pttHeld: false,
+    numpadPttHeld: false,
+    langIndex: 0,
     prevButtons: {},
     lastNavMs: 0,
     legendOpen: false,
-    activeSurface: null, // optional registered { startPtt, stopPtt, toggleLens, transmit, cancel, bumper }
+    activeSurface: null,
   };
 
   function ensureStyles() {
@@ -1706,15 +1739,17 @@
       const leg = document.createElement("div");
       leg.id = "jcsGamepadLegend";
       leg.innerHTML = `
-        <h4>Universal Xbox / HID Mapping</h4>
-        <div class="row"><span class="k">L-Stick / D-Pad</span><span>Vortex Steer / 5×5 Grid</span></div>
-        <div class="row"><span class="k">R-Stick</span><span>Tilt / Zoom / Scroll</span></div>
-        <div class="row"><span class="k">Hold LT or A</span><span>Live Pole Push-to-Talk</span></div>
-        <div class="row"><span class="k">Tap X</span><span>Manual Green Glass-Lens</span></div>
-        <div class="row"><span class="k">Tap Y</span><span>Transmit / Imprint</span></div>
-        <div class="row"><span class="k">Tap B</span><span>Bounce-Back / Cancel</span></div>
-        <div class="row"><span class="k">LB / RB</span><span>Cycle Channel / Layer</span></div>
-        <div class="row"><span class="k">Menu / Start</span><span>Toggle Quality Control Box</span></div>
+        <h4>Universal Xbox · Numpad · F-Key Matrix</h4>
+        <div class="row"><span class="k">L-Stick / Numpad 8-4-6-2 / Arrows</span><span>Vortex Steer</span></div>
+        <div class="row"><span class="k">Numpad 7-9-1-3 / 5</span><span>Diagonals / Center</span></div>
+        <div class="row"><span class="k">R-Stick / Numpad + -</span><span>Tilt / Zoom / Scroll</span></div>
+        <div class="row"><span class="k">Hold LT / A / Numpad 0</span><span>Live Pole Voice</span></div>
+        <div class="row"><span class="k">Tap X / Numpad . / F2</span><span>Manual Green Lens</span></div>
+        <div class="row"><span class="k">Tap Y / Numpad Enter</span><span>Transmit / Seal</span></div>
+        <div class="row"><span class="k">Tap B / Numpad 5</span><span>Bounce-Back / Cancel</span></div>
+        <div class="row"><span class="k">LB-RB / Numpad / * / F4</span><span>Cycle Channel / Layer</span></div>
+        <div class="row"><span class="k">F3</span><span>Language: ALL (AUTO)</span></div>
+        <div class="row"><span class="k">Menu / F9</span><span>Toggle Control Panel</span></div>
       `;
       document.body.appendChild(leg);
     }
@@ -2001,16 +2036,164 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Physical event.code Numpad Spawn Cylinder + F-Key Correlation (ALL Layouts & Languages)
+  // Uses hardware scan-code (`e.code`) so mappings hold identically across every
+  // keyboard layout and script worldwide (QWERTY, AZERTY, QWERTZ, Cyrillic, Arabic, CJK, etc.).
+  // ---------------------------------------------------------------------------
+  function isTypingField(el) {
+    if (!el) return false;
+    const tag = (el.tagName || "").toUpperCase();
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+  }
+
+  function cycleLanguage() {
+    state.langIndex = (state.langIndex + 1) % LANG_RING.length;
+    const cur = LANG_RING[state.langIndex];
+    dispatch("jcs:lang-change", cur);
+    return cur;
+  }
+
+  function getActiveLang() {
+    const cur = LANG_RING[state.langIndex] || LANG_RING[0];
+    return cur.code === "auto" ? (navigator.language || "") : cur.code;
+  }
+
+  window.addEventListener("keydown", (e) => {
+    const code = e.code || "";
+    const typing = isTypingField(document.activeElement);
+    const tgt = getActiveTarget();
+
+    // F-Key Correlates (work universally regardless of keyboard language/script; preserve F5/F11/F12 native)
+    if (code === "F1") {
+      e.preventDefault();
+      const guide = document.getElementById("btnNeonGuide");
+      if (guide) guide.click();
+      else {
+        state.legendOpen = !state.legendOpen;
+        const leg = document.getElementById("jcsGamepadLegend");
+        if (leg) leg.classList.toggle("open", state.legendOpen);
+      }
+      return;
+    }
+    if (code === "F2") {
+      e.preventDefault();
+      if (tgt && tgt.toggleLens) tgt.toggleLens("F2");
+      else fallbackLensToggle();
+      return;
+    }
+    if (code === "F3") {
+      e.preventDefault();
+      cycleLanguage();
+      return;
+    }
+    if (code === "F4" && !e.altKey) {
+      e.preventDefault();
+      if (tgt && tgt.bumper) tgt.bumper(e.shiftKey ? -1 : 1);
+      dispatch("jcs:gamepad-bumper", { dir: e.shiftKey ? -1 : 1, source: "F4" });
+      return;
+    }
+    if (code === "F9") {
+      if (window.JCS_QC_BOX && typeof window.JCS_QC_BOX.toggle === "function") {
+        e.preventDefault();
+        window.JCS_QC_BOX.toggle();
+      }
+      return;
+    }
+    if (code === "F10") {
+      const spk = document.getElementById("jcsQcSpkBtn");
+      if (spk) {
+        e.preventDefault();
+        spk.click();
+      }
+      return;
+    }
+
+    // Numpad Spawn Cylinder (physical hardware codes — active when not typing digits inside an input)
+    if (typing) return;
+
+    const numDir = {
+      Numpad8: [0, -1],
+      Numpad2: [0, 1],
+      Numpad4: [-1, 0],
+      Numpad6: [1, 0],
+      Numpad7: [-1, -1],
+      Numpad9: [1, -1],
+      Numpad1: [-1, 1],
+      Numpad3: [1, 1],
+    };
+    if (numDir[code]) {
+      e.preventDefault();
+      const [dx, dy] = numDir[code];
+      handleNav(dx, dy);
+      return;
+    }
+    if (code === "Numpad5") {
+      e.preventDefault();
+      if (tgt && tgt.cancel) tgt.cancel("Numpad5");
+      dispatch("jcs:gamepad-cancel", { source: "Numpad5" });
+      return;
+    }
+    if (code === "Numpad0" && !e.repeat) {
+      e.preventDefault();
+      state.numpadPttHeld = true;
+      if (tgt && tgt.startPtt) tgt.startPtt("Numpad0");
+      dispatch("jcs:gamepad-ptt", { active: true, source: "Numpad0" });
+      return;
+    }
+    if (code === "NumpadDecimal") {
+      e.preventDefault();
+      if (tgt && tgt.toggleLens) tgt.toggleLens("Numpad.");
+      else fallbackLensToggle();
+      return;
+    }
+    if (code === "NumpadEnter") {
+      e.preventDefault();
+      if (tgt && tgt.transmit) tgt.transmit("NumpadEnter");
+      dispatch("jcs:gamepad-tx", { source: "NumpadEnter" });
+      return;
+    }
+    if (code === "NumpadAdd" || code === "NumpadSubtract") {
+      e.preventDefault();
+      const dir = code === "NumpadAdd" ? 1 : -1;
+      handleRightStick(dir * 0.65, dir * 0.65, e.shiftKey);
+      return;
+    }
+    if (code === "NumpadDivide" || code === "NumpadMultiply") {
+      e.preventDefault();
+      const dir = code === "NumpadMultiply" ? 1 : -1;
+      if (tgt && tgt.bumper) tgt.bumper(dir);
+      dispatch("jcs:gamepad-bumper", { dir, source: code });
+      return;
+    }
+  });
+
+  window.addEventListener("keyup", (e) => {
+    if ((e.code || "") === "Numpad0" && state.numpadPttHeld) {
+      state.numpadPttHeld = false;
+      const tgt = getActiveTarget();
+      if (tgt && tgt.stopPtt) tgt.stopPtt("Numpad0");
+      dispatch("jcs:gamepad-ptt", { active: false, source: "Numpad0" });
+    }
+  });
+
   window.JCS_UNIVERSAL = {
+    COLOR_SCHEMA_STAMP,
+    LANG_RING,
     bindHoldAndLens,
+    cycleLanguage,
+    getActiveLang,
     registerSurface(surface) {
       state.activeSurface = surface || null;
     },
     getStatus() {
+      const curLang = LANG_RING[state.langIndex] || LANG_RING[0];
       return {
         gamepadConnected: state.gamepadConnected,
         gamepadId: state.gamepadId,
-        pttHeld: state.pttHeld,
+        pttHeld: state.pttHeld || state.numpadPttHeld,
+        language: curLang,
+        colorSchemaLocked: COLOR_SCHEMA_STAMP.locked,
       };
     },
   };
