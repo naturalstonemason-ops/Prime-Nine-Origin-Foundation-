@@ -828,7 +828,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T14:27:03-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:02:35-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -2025,20 +2025,32 @@
   </script>
   <script>
 /* =============================================================================
- * JiminiCrikitS (J.C.S.) — Personal "Quality Control Box" (QC Box)
+ * JiminiCrikitS (J.C.S.) — Quality Control Box (QC Box) + Tubes & Bricks
  * (`jcs_qc_box.js`)
  *
- * Floating personal "wireless mouse" & direct radio line to the hub terminal
- * across private workstations, mobile mesh peers, and public domains in 100%
- * stealth mode (invisible to visitors; summons only for the paired Architect
- * via Ctrl+Alt+Shift+Q or triple-tap on the Keystone crest, and unlocks only
- * with a valid private hub radio token + live ping).
+ * - Floating personal "wireless mouse" & direct radio line to the hub terminal.
+ * - The QC Box itself stays strictly reserved for command hints, direct radio
+ *   line, and little notes.
+ * - Voice-to-text NEVER dumps inside the QC Box: spoken words float unboxed
+ *   word-for-word directly ABOVE the terminal until an action is taken upon
+ *   them — then they crystallize & seal into a draggable jet-black Terminal
+ *   Brick tethered by a live glowing SVG Conduit Tube directly to the voice
+ *   terminal and trigger that created it.
+ * - Multi-tier Voice Engine: runs Browser SpeechRecognition AND local 16 kHz
+ *   PCM WAV capture -> hub `/api/transcribe` (Superwhisper) in parallel so
+ *   voice works reliably on Linux Chromium, Dell Mint, Android, and desktop.
+ * - Universal Speaker Backup: Web Speech Synthesis TTS + Web Audio F_0/Phi
+ *   harmonic chirps so audio feedback works cleanly on every speaker system.
+ * - 100% Stealth on public domains (invisible to visitors; Architect summon
+ *   only via Ctrl+Alt+Shift+Q or triple-tap on the Keystone crest).
  * ============================================================================= */
 (() => {
   if (window.JCS_QC_BOX) return;
 
   const STYLE_ID = "jcs-qc-box-style";
   const STORAGE_KEY = "jcs_qc_radio_v1";
+  const F0_HZ = 215.88;
+  const PHI = 1.61803398875;
 
   function isPrivateHost(host) {
     return (
@@ -2077,7 +2089,6 @@
     }
   }
 
-  // Handle one-click ?qc_pair=<token>&qc_url=<base> pairing and immediately strip from URL bar
   function ingestPairParams() {
     try {
       const url = new URL(window.location.href);
@@ -2117,20 +2128,348 @@
     presence: null,
     log: [],
     busy: false,
-    voiceActive: false,
-    voiceMode: "",
-    speechRec: null,
-    attachment: null, // { name, sha256 }
+    speakerOn: cfg.speakerOn !== false,
+    attachment: null,
     posX: typeof cfg.x === "number" ? cfg.x : null,
     posY: typeof cfg.y === "number" ? cfg.y : null,
     pairDrawerOpen: false,
+
+    // Dual-Engine Voice State (never dumps into QC note box — floats above!)
+    voiceActive: false,
+    voiceTrigger: "",
+    voiceOrigin: "QC BOX",
+    vaporCommitted: "",
+    vaporInterim: "",
+    vaporBusyChunks: 0,
+    srProducedWords: false,
+    speechRec: null,
+    audioCtx: null,
+    micStream: null,
+    micSource: null,
+    micProcessor: null,
+    micGainZero: null,
+    pcmChunks: [],
+    pcmRate: 48000,
+    pcmSpeaking: false,
+    pcmSpeechStartMs: 0,
+    pcmLastLoudMs: 0,
+    micLevel: 0,
+
+    // Tubes & Bricks State
+    brickSeq: 0,
+    bricks: [], // { id, num, text, origin, trigger, el, x, y, reply, busy, linkedTo: [] }
+    linkingFromId: null,
   };
 
+  // ---------------------------------------------------------------------------
+  // Universal Speaker System (Harmonic Chime + Web Speech Synthesis TTS Backup)
+  // ---------------------------------------------------------------------------
+  let synthCtx = null;
+  function playChime(kind) {
+    if (!state.speakerOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!synthCtx) synthCtx = new AC();
+      if (synthCtx.state === "suspended") synthCtx.resume().catch(() => {});
+      const now = synthCtx.currentTime;
+      const notes =
+        kind === "mic-on" ? [F0_HZ, F0_HZ * PHI] :
+        kind === "mic-off" ? [F0_HZ * PHI, F0_HZ] :
+        kind === "brick" ? [F0_HZ * 1.5, F0_HZ * PHI * 1.5] :
+        kind === "link" ? [F0_HZ * 2, F0_HZ * PHI * 2] :
+        [F0_HZ * PHI];
+      notes.forEach((freq, idx) => {
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + idx * 0.055 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + 0.14);
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+        osc.start(now + idx * 0.055);
+        osc.stop(now + idx * 0.055 + 0.16);
+      });
+    } catch (_) {}
+  }
+
+  function speakText(text) {
+    const clean = String(text || "").trim();
+    if (!clean) return;
+    playChime("tx");
+    if (!state.speakerOn) return;
+    try {
+      if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function") {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean.slice(0, 500));
+        u.rate = 1.03;
+        u.pitch = 1.0;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (_) {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // 16 kHz Mono PCM -> WAV Encoder (feeds local Superwhisper /api/transcribe)
+  // ---------------------------------------------------------------------------
+  function encodeWav16k(chunks, srcRate) {
+    let total = 0;
+    for (let i = 0; i < chunks.length; i++) total += chunks[i].length;
+    if (total < 600) return null;
+    const merged = new Float32Array(total);
+    let off = 0;
+    for (let i = 0; i < chunks.length; i++) {
+      merged.set(chunks[i], off);
+      off += chunks[i].length;
+    }
+    const targetRate = 16000;
+    const ratio = srcRate / targetRate;
+    const outLen = Math.max(1, Math.floor(merged.length / ratio));
+    const buf = new ArrayBuffer(44 + outLen * 2);
+    const dv = new DataView(buf);
+    const writeStr = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    dv.setUint32(4, 36 + outLen * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true);
+    dv.setUint16(22, 1, true);
+    dv.setUint32(24, targetRate, true);
+    dv.setUint32(28, targetRate * 2, true);
+    dv.setUint16(32, 2, true);
+    dv.setUint16(34, 16, true);
+    writeStr(36, "data");
+    dv.setUint32(40, outLen * 2, true);
+    let pos = 44;
+    for (let i = 0; i < outLen; i++) {
+      const idx = Math.min(merged.length - 1, Math.floor(i * ratio));
+      const s = Math.max(-1, Math.min(1, merged[idx]));
+      dv.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      pos += 2;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Styles: QC Box + Floating Unboxed Word-for-Word Vapor + Tubes & Bricks
+  // ---------------------------------------------------------------------------
   function ensureStyles() {
     if (document.getElementById(STYLE_ID)) return;
     const st = document.createElement("style");
     st.id = STYLE_ID;
     st.textContent = `
+      /* Live SVG Conduit Tubes Layer */
+      #jcsTubeSvg {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 9780;
+        overflow: visible;
+      }
+      #jcsBrickLayer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9785;
+      }
+
+      /* Floating Unboxed Word-for-Word Vapor ABOVE the QC Box (NO BOX BORDER!) */
+      #jcsQcVapor {
+        position: fixed;
+        z-index: 9810;
+        pointer-events: none;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: min(460px, calc(100vw - 24px));
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0 6px;
+      }
+      #jcsQcVapor.visible { display: flex; }
+      #jcsQcVaporWords {
+        font: 600 17px/1.42 ui-sans-serif, system-ui, -apple-system, sans-serif;
+        color: #f4fff9;
+        text-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.96),
+          0 0 18px rgba(63, 230, 159, 0.55),
+          0 0 2px rgba(0, 0, 0, 1);
+        letter-spacing: 0.01em;
+        word-break: break-word;
+        pointer-events: none;
+      }
+      #jcsQcVaporWords .v-word {
+        display: inline-block;
+        margin-right: 5px;
+        animation: jcsWordRise 180ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+      }
+      #jcsQcVaporWords .v-interim {
+        color: #8af0c4;
+        opacity: 0.84;
+        font-style: italic;
+      }
+      @keyframes jcsWordRise {
+        from { opacity: 0; transform: translateY(7px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      #jcsQcVaporMeta {
+        margin-top: 5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font: 700 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.13em;
+        color: #7ef2c2;
+        text-transform: uppercase;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+      }
+      #jcsQcVaporMeter {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 11px;
+      }
+      #jcsQcVaporMeter i {
+        display: block;
+        width: 2.5px;
+        height: 3px;
+        border-radius: 2px;
+        background: #3fe69f;
+        box-shadow: 0 0 6px rgba(63, 230, 159, 0.9);
+        transition: height 65ms linear;
+      }
+      #jcsQcVaporActions {
+        margin-top: 8px;
+        display: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        pointer-events: auto;
+      }
+      #jcsQcVaporActions.ready { display: flex; }
+      .qc-va-btn {
+        border: 1px solid rgba(86, 214, 163, 0.55);
+        background: rgba(4, 8, 10, 0.86);
+        color: #c8fce6;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font: 700 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+        transition: transform 110ms ease, border-color 140ms ease, background 140ms ease;
+      }
+      .qc-va-btn:hover { transform: translateY(-1px); border-color: #7cffc7; background: rgba(14, 34, 26, 0.95); }
+      .qc-va-btn.gold { border-color: rgba(243, 214, 147, 0.7); color: #f8e3ab; }
+      .qc-va-btn.seal { border-color: #3fe69f; background: rgba(14, 48, 34, 0.94); color: #ffffff; }
+      .qc-va-btn.dim { border-color: rgba(255, 255, 255, 0.22); color: #9ab0ba; }
+
+      /* Sealed Jet-Black Terminal Bricks (tethered by SVG Tubes) */
+      .jcs-brick {
+        position: fixed;
+        pointer-events: auto;
+        width: min(340px, calc(100vw - 24px));
+        border-radius: 13px;
+        background: linear-gradient(168deg, rgba(7, 9, 12, 0.98) 0%, rgba(2, 3, 5, 0.99) 100%);
+        border: 1.5px solid rgba(86, 214, 163, 0.55);
+        box-shadow:
+          0 18px 46px rgba(0, 0, 0, 0.88),
+          0 0 22px rgba(86, 214, 163, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        color: #eef6fa;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+        animation: jcsBrickSnap 210ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+      }
+      .jcs-brick.is-linking {
+        border-color: #f3d693;
+        box-shadow: 0 0 26px rgba(243, 214, 147, 0.45), 0 18px 46px rgba(0, 0, 0, 0.88);
+      }
+      .jcs-brick.is-busy { border-color: #63e2ff; }
+      @keyframes jcsBrickSnap {
+        from { opacity: 0.4; transform: scale(0.94); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .jcs-brick-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 7px 10px;
+        background: linear-gradient(90deg, rgba(86, 214, 163, 0.14), rgba(243, 214, 147, 0.08));
+        border-bottom: 1px solid rgba(86, 214, 163, 0.24);
+        cursor: grab;
+        touch-action: none;
+      }
+      .jcs-brick-head:active { cursor: grabbing; }
+      .jcs-brick-tag {
+        font: 700 9.5px/1.1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.09em;
+        color: #f3d693;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .jcs-brick-body {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 54px;
+        max-height: 170px;
+        resize: vertical;
+        padding: 9px 11px;
+        border: none;
+        background: transparent;
+        color: #f4fafc;
+        font: 13px/1.45 ui-sans-serif, system-ui, sans-serif;
+        outline: none;
+      }
+      .jcs-brick-reply {
+        display: none;
+        margin: 0 10px 8px;
+        padding: 7px 9px;
+        border-radius: 8px;
+        background: rgba(10, 22, 18, 0.72);
+        border: 1px dashed rgba(86, 214, 163, 0.34);
+        color: #a6f4d8;
+        font: 11px/1.42 ui-monospace, "JetBrains Mono", monospace;
+        max-height: 130px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .jcs-brick-reply.visible { display: block; }
+      .jcs-brick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 6px 8px 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(0, 0, 0, 0.45);
+      }
+      .jcs-ba {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: #cbe0e8;
+        border-radius: 7px;
+        padding: 4px 7px;
+        font: 700 9px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+      .jcs-ba:hover { border-color: #56d6a3; color: #7ef2c2; }
+      .jcs-ba.gold { border-color: rgba(243, 214, 147, 0.44); color: #f3d693; }
+      .jcs-ba.active { border-color: #f3d693; background: rgba(243, 214, 147, 0.22); color: #fff6da; }
+
+      /* Quality Control Box (Strictly Command Hints, Radio Line & Little Notes) */
       #jcsQcBoxRoot {
         position: fixed;
         z-index: 9800;
@@ -2167,8 +2506,8 @@
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 14px rgba(240, 179, 92, 0.22);
       }
       #jcsQcOrb.live {
-        border-color: #3fe69f;
-        box-shadow: 0 0 24px rgba(63, 230, 159, 0.55), inset 0 0 14px rgba(63, 230, 159, 0.28);
+        border-color: #7cffc7;
+        box-shadow: 0 0 26px rgba(63, 230, 159, 0.72), inset 0 0 16px rgba(63, 230, 159, 0.35);
       }
       #jcsQcOrb .qc-tag {
         font: 800 11px/1 ui-monospace, "JetBrains Mono", monospace;
@@ -2187,14 +2526,12 @@
         background: #3fe69f;
         box-shadow: 0 0 8px rgba(63, 230, 159, 0.95);
       }
-      #jcsQcOrb.locked .qc-dot {
-        border-color: #f0b35c;
-      }
+      #jcsQcOrb.locked .qc-dot { border-color: #f0b35c; }
 
       #jcsQcPanel {
         display: none;
-        width: min(390px, calc(100vw - 24px));
-        max-height: min(610px, calc(100vh - 28px));
+        width: min(392px, calc(100vw - 24px));
+        max-height: min(560px, calc(100vh - 28px));
         flex-direction: column;
         border-radius: 16px;
         overflow: hidden;
@@ -2213,20 +2550,15 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding: 10px 12px;
+        gap: 6px;
+        padding: 9px 11px;
         background: linear-gradient(90deg, rgba(86, 214, 163, 0.12), rgba(212, 175, 55, 0.08));
         border-bottom: 1px solid rgba(86, 214, 163, 0.24);
         cursor: grab;
         touch-action: none;
       }
       .qc-head:active { cursor: grabbing; }
-      .qc-title-wrap {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-      }
+      .qc-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
       .qc-led {
         width: 9px;
         height: 9px;
@@ -2240,56 +2572,62 @@
         box-shadow: 0 0 9px rgba(63, 230, 159, 0.95);
       }
       .qc-title {
-        font: 700 11px/1.15 ui-monospace, "JetBrains Mono", monospace;
+        font: 700 10.5px/1.15 ui-monospace, "JetBrains Mono", monospace;
         letter-spacing: 0.11em;
         color: #f3d693;
         text-transform: uppercase;
         white-space: nowrap;
       }
       .qc-sub {
-        font: 500 10px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        font: 500 9.5px/1.2 ui-monospace, "JetBrains Mono", monospace;
         color: #8bb5a6;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 195px;
+        max-width: 175px;
       }
-      .qc-head-btns {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
+      .qc-head-btns { display: flex; align-items: center; gap: 4px; }
       .qc-mini-btn {
         border: 1px solid rgba(255, 255, 255, 0.16);
         background: rgba(255, 255, 255, 0.05);
         color: #d6e4ea;
         border-radius: 7px;
         padding: 4px 7px;
-        font: 600 10px/1 ui-monospace, "JetBrains Mono", monospace;
+        font: 600 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
         cursor: pointer;
       }
       .qc-mini-btn:hover { border-color: #56d6a3; color: #56d6a3; }
+      .qc-mini-btn.on { border-color: #56d6a3; color: #7ef2c2; background: rgba(86, 214, 163, 0.15); }
+
+      .qc-hint-strip {
+        padding: 5px 11px;
+        background: rgba(86, 214, 163, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font: 600 9px/1.35 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.06em;
+        color: #93c4b3;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
 
       .qc-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding: 7px 12px;
+        padding: 6px 11px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         background: rgba(0, 0, 0, 0.35);
       }
-      .qc-chans {
-        display: flex;
-        gap: 4px;
-      }
+      .qc-chans { display: flex; gap: 4px; }
       .qc-chan {
         border: 1px solid rgba(255, 255, 255, 0.14);
         background: rgba(255, 255, 255, 0.03);
         color: #9bb0ba;
         border-radius: 999px;
         padding: 4px 8px;
-        font: 700 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        font: 700 9px/1 ui-monospace, "JetBrains Mono", monospace;
         letter-spacing: 0.07em;
         cursor: pointer;
       }
@@ -2299,9 +2637,8 @@
         color: #7ef2c2;
       }
       .qc-roam {
-        font: 600 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        font: 600 9px/1 ui-monospace, "JetBrains Mono", monospace;
         color: #c8b27c;
-        letter-spacing: 0.05em;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -2309,50 +2646,50 @@
 
       .qc-feed {
         flex: 1;
-        min-height: 120px;
-        max-height: 225px;
+        min-height: 92px;
+        max-height: 185px;
         overflow-y: auto;
-        padding: 10px 12px;
+        padding: 8px 11px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
         user-select: text;
         -webkit-user-select: text;
       }
       .qc-msg {
-        padding: 8px 10px;
-        border-radius: 10px;
+        padding: 7px 9px;
+        border-radius: 9px;
         background: rgba(255, 255, 255, 0.035);
         border: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 12px;
-        line-height: 1.45;
+        font-size: 11.5px;
+        line-height: 1.4;
       }
       .qc-msg-meta {
-        font: 600 9.5px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        font: 600 9px/1.2 ui-monospace, "JetBrains Mono", monospace;
         color: #79a79a;
-        margin-bottom: 4px;
+        margin-bottom: 3px;
         display: flex;
         justify-content: space-between;
         gap: 8px;
       }
       .qc-msg-tx { color: #f4f8fa; white-space: pre-wrap; word-break: break-word; }
       .qc-msg-rx {
-        margin-top: 6px;
-        padding-top: 6px;
+        margin-top: 5px;
+        padding-top: 5px;
         border-top: 1px dashed rgba(86, 214, 163, 0.22);
         color: #9beed0;
         font-family: ui-monospace, "JetBrains Mono", monospace;
-        font-size: 11px;
+        font-size: 10.5px;
         white-space: pre-wrap;
         word-break: break-word;
       }
 
       .qc-pair-drawer {
         display: none;
-        padding: 10px 12px;
+        padding: 9px 11px;
         border-bottom: 1px solid rgba(243, 214, 147, 0.22);
         background: rgba(18, 15, 8, 0.72);
-        font: 11px/1.45 ui-monospace, "JetBrains Mono", monospace;
+        font: 10.5px/1.4 ui-monospace, "JetBrains Mono", monospace;
         gap: 6px;
         flex-direction: column;
       }
@@ -2360,74 +2697,65 @@
       .qc-pair-drawer input {
         width: 100%;
         box-sizing: border-box;
-        padding: 7px 9px;
-        border-radius: 8px;
+        padding: 6px 8px;
+        border-radius: 7px;
         border: 1px solid rgba(243, 214, 147, 0.34);
         background: rgba(0, 0, 0, 0.7);
         color: #f3e4be;
-        font: 11px ui-monospace, "JetBrains Mono", monospace;
+        font: 10.5px ui-monospace, "JetBrains Mono", monospace;
       }
 
       .qc-composer {
-        padding: 10px 12px 12px;
+        padding: 9px 11px 10px;
         border-top: 1px solid rgba(86, 214, 163, 0.22);
         background: rgba(2, 4, 6, 0.92);
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 7px;
       }
-      .qc-composer.dragover {
-        box-shadow: inset 0 0 0 2px rgba(86, 214, 163, 0.75);
-      }
+      .qc-composer.dragover { box-shadow: inset 0 0 0 2px rgba(86, 214, 163, 0.75); }
       #jcsQcInput {
         width: 100%;
         box-sizing: border-box;
-        min-height: 54px;
-        max-height: 120px;
-        resize: vertical;
-        padding: 8px 10px;
-        border-radius: 10px;
+        height: 36px;
+        padding: 7px 10px;
+        border-radius: 9px;
         border: 1px solid rgba(86, 214, 163, 0.28);
         background: rgba(5, 9, 13, 0.95);
         color: #eef6fa;
-        font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
+        font: 12px/1.3 ui-monospace, "JetBrains Mono", monospace;
         outline: none;
       }
       #jcsQcInput:focus { border-color: #56d6a3; }
 
-      .qc-controls {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      /* Universal Live Pole (Click-Hold / Touch-Hold / Xbox LT or A) */
+      .qc-controls { display: flex; align-items: center; gap: 7px; }
       #jcsQcHoldBtn {
         flex: 1;
-        padding: 9px 10px;
+        padding: 9px 9px;
         border-radius: 10px;
         border: 1px solid rgba(86, 214, 163, 0.45);
         background: linear-gradient(180deg, rgba(16, 30, 26, 0.95), rgba(7, 14, 12, 0.98));
         color: #a9f4d7;
-        font: 700 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        font: 700 10px/1 ui-monospace, "JetBrains Mono", monospace;
         letter-spacing: 0.08em;
         cursor: pointer;
         text-align: center;
         touch-action: none;
       }
       #jcsQcHoldBtn.is-holding {
-        border-color: #3fe69f;
-        background: rgba(63, 230, 159, 0.24);
+        border-color: #7cffc7;
+        background: rgba(63, 230, 159, 0.26);
         color: #ffffff;
-        box-shadow: 0 0 18px rgba(63, 230, 159, 0.45);
+        box-shadow: 0 0 18px rgba(63, 230, 159, 0.5);
       }
 
-      /* Manual Hollow Green Glass-Lens Toggle (Click / Tap / Xbox X) */
+      /* Hollow Green Glass-Lens Manual Toggle (Click, Right-Click, or Xbox X) */
       #jcsQcLensBtn {
         width: 38px;
         height: 38px;
         border-radius: 50%;
         flex-shrink: 0;
-        border: 2px solid rgba(63, 230, 159, 0.78);
+        border: 2px solid rgba(63, 230, 159, 0.80);
         background:
           radial-gradient(circle at 32% 28%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, transparent 58%),
           rgba(3, 8, 6, 0.55);
@@ -2441,26 +2769,26 @@
         position: absolute;
         inset: 8px;
         border-radius: 50%;
-        border: 1.5px solid rgba(63, 230, 159, 0.55);
+        border: 1.5px solid rgba(63, 230, 159, 0.58);
         background: transparent;
       }
       #jcsQcLensBtn.is-on {
         border-color: #7cffc7;
-        background: radial-gradient(circle at 42% 38%, rgba(124, 255, 199, 0.95) 0%, rgba(44, 214, 146, 0.72) 55%, rgba(6, 56, 36, 0.92) 100%);
-        box-shadow: 0 0 18px rgba(63, 230, 159, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.55);
+        background: radial-gradient(circle at 42% 38%, rgba(124, 255, 199, 0.96) 0%, rgba(44, 214, 146, 0.74) 55%, rgba(6, 56, 36, 0.92) 100%);
+        box-shadow: 0 0 20px rgba(63, 230, 159, 0.92), inset 0 0 12px rgba(255, 255, 255, 0.6);
       }
       #jcsQcLensBtn.is-on::after {
-        border-color: rgba(255, 255, 255, 0.85);
-        background: rgba(220, 255, 240, 0.45);
+        border-color: rgba(255, 255, 255, 0.88);
+        background: rgba(220, 255, 240, 0.48);
       }
 
       #jcsQcSendBtn {
-        padding: 9px 13px;
+        padding: 9px 12px;
         border-radius: 10px;
         border: 1px solid rgba(243, 214, 147, 0.58);
         background: linear-gradient(180deg, rgba(212, 175, 55, 0.25), rgba(130, 98, 22, 0.28));
         color: #f8e3ab;
-        font: 800 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        font: 800 10px/1 ui-monospace, "JetBrains Mono", monospace;
         letter-spacing: 0.09em;
         cursor: pointer;
       }
@@ -2471,7 +2799,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font: 10px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        font: 9.5px/1.2 ui-monospace, "JetBrains Mono", monospace;
         color: #849ca8;
       }
     `;
@@ -2484,8 +2812,12 @@
     return h;
   }
 
+  function getRadioBase() {
+    return (state.radioBase || (onPrivateHost ? window.location.origin : "")).replace(/\/+$/, "");
+  }
+
   async function apiFetch(path, opts) {
-    const base = (state.radioBase || (onPrivateHost ? window.location.origin : "")).replace(/\/+$/, "");
+    const base = getRadioBase();
     if (!base) return { status: 0, data: { ok: false, error: "Set Direct Radio Hub URL in PAIR" } };
     const res = await fetch(`${base}${path}`, opts);
     const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
@@ -2499,16 +2831,655 @@
       .join("");
   }
 
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function setStatus(msg) {
     const el = document.getElementById("jcsQcStatus");
     if (el) el.textContent = msg;
   }
 
+  // ---------------------------------------------------------------------------
+  // Floating Unboxed Word-for-Word Vapor Positioning & Rendering
+  // ---------------------------------------------------------------------------
+  function positionVapor() {
+    const vapor = document.getElementById("jcsQcVapor");
+    const root = document.getElementById("jcsQcBoxRoot");
+    if (!vapor || !root) return;
+    const rect = root.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const width = Math.min(460, vw - 24);
+    const centerX = rect.left + rect.width / 2;
+    const left = Math.max(12, Math.min(vw - width - 12, centerX - width / 2));
+    vapor.style.left = `${Math.round(left)}px`;
+    vapor.style.width = `${Math.round(width)}px`;
+
+    // Float directly ABOVE the QC Box (or below if QC Box is near top edge)
+    const vHeight = vapor.offsetHeight || 64;
+    if (rect.top > vHeight + 22) {
+      vapor.style.top = `${Math.round(rect.top - vHeight - 14)}px`;
+    } else {
+      vapor.style.top = `${Math.round(rect.bottom + 14)}px`;
+    }
+  }
+
+  function fullVaporText() {
+    return [state.vaporCommitted.trim(), state.vaporInterim.trim()].filter(Boolean).join(" ").trim();
+  }
+
+  function renderVapor() {
+    const vapor = document.getElementById("jcsQcVapor");
+    const wordsEl = document.getElementById("jcsQcVaporWords");
+    const metaLabel = document.getElementById("jcsQcVaporTag");
+    const actionsEl = document.getElementById("jcsQcVaporActions");
+    if (!vapor || !wordsEl) return;
+
+    const committed = state.vaporCommitted.trim();
+    const interim = state.vaporInterim.trim();
+    const hasText = Boolean(committed || interim);
+    const show = state.voiceActive || hasText || state.vaporBusyChunks > 0;
+
+    vapor.classList.toggle("visible", show);
+    if (!show) return;
+
+    const pieces = [];
+    if (committed) {
+      committed.split(/\s+/).forEach((w) => {
+        pieces.push(`<span class="v-word">${escapeHtml(w)}</span>`);
+      });
+    }
+    if (interim) {
+      pieces.push(`<span class="v-interim">${escapeHtml(interim)}</span>`);
+    }
+    if (!hasText) {
+      pieces.push(
+        state.vaporBusyChunks > 0
+          ? `<span class="v-interim">transcribing voice...</span>`
+          : `<span class="v-interim">listening above box — speak now...</span>`
+      );
+    }
+    wordsEl.innerHTML = pieces.join(" ");
+
+    if (metaLabel) {
+      const trig = (state.voiceTrigger || "VOICE").toUpperCase();
+      const liveTag = state.voiceActive ? "LIVE" : state.vaporBusyChunks > 0 ? "DECODING" : "READY TO SEAL";
+      metaLabel.textContent = `${state.voiceOrigin} ⇐ ${trig} · ${liveTag}`;
+    }
+    if (actionsEl) {
+      actionsEl.classList.toggle("ready", hasText);
+    }
+    positionVapor();
+  }
+
+  function updateMeterBars(level) {
+    const meter = document.getElementById("jcsQcVaporMeter");
+    if (!meter) return;
+    const bars = meter.querySelectorAll("i");
+    const scaled = Math.min(1, level * 7.5);
+    bars.forEach((b, i) => {
+      const wave = state.voiceActive ? Math.max(3, Math.round(3 + scaled * (7 + (i % 3) * 3))) : 3;
+      b.style.height = `${wave}px`;
+    });
+  }
+
+  function clearVapor() {
+    state.vaporCommitted = "";
+    state.vaporInterim = "";
+    renderVapor();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dual-Engine Voice Capture (Local Superwhisper WAV + Browser Web Speech API)
+  // ---------------------------------------------------------------------------
+  async function transcribeChunkViaHub(wavBlob) {
+    const base = getRadioBase();
+    if (!base || !wavBlob) return;
+    state.vaporBusyChunks += 1;
+    renderVapor();
+    try {
+      const headers = { "Content-Type": "audio/wav" };
+      if (state.token) headers["X-JCS-QC-Token"] = state.token;
+      const res = await fetch(`${base}/api/transcribe`, {
+        method: "POST",
+        headers,
+        body: wavBlob,
+      });
+      const data = await res.json().catch(() => ({}));
+      const txt = String((data && data.text) || "").trim();
+      if (res.ok && txt && !state.srProducedWords) {
+        state.vaporCommitted = [state.vaporCommitted.trim(), txt].filter(Boolean).join(" ");
+        setStatus("Voice floated above box — choose action to seal brick");
+      } else if (!res.ok && data && data.error) {
+        setStatus(`Transcribe notice: ${data.error}`);
+      }
+    } catch (_) {
+      if (!state.srProducedWords) setStatus("Hub transcribe unreachable — browser speech fallback only");
+    } finally {
+      state.vaporBusyChunks = Math.max(0, state.vaporBusyChunks - 1);
+      renderVapor();
+    }
+  }
+
+  function flushPcmChunks() {
+    if (!state.pcmChunks.length) return;
+    const chunks = state.pcmChunks.slice();
+    state.pcmChunks = [];
+    state.pcmSpeaking = false;
+    if (state.srProducedWords) return; // Browser Web Speech already delivered live words
+    const wav = encodeWav16k(chunks, state.pcmRate || 48000);
+    if (wav) transcribeChunkViaHub(wav);
+  }
+
+  async function startLocalPcmMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AC();
+      if (ctx.state === "suspended") await ctx.resume();
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const zero = ctx.createGain();
+      zero.gain.value = 0;
+
+      state.micStream = stream;
+      state.audioCtx = ctx;
+      state.micSource = src;
+      state.micProcessor = proc;
+      state.micGainZero = zero;
+      state.pcmRate = ctx.sampleRate || 48000;
+      state.pcmChunks = [];
+      state.pcmSpeaking = false;
+      state.pcmSpeechStartMs = 0;
+      state.pcmLastLoudMs = 0;
+
+      proc.onaudioprocess = (ev) => {
+        if (!state.voiceActive) return;
+        const ch = ev.inputBuffer.getChannelData(0);
+        let sum = 0;
+        for (let i = 0; i < ch.length; i++) sum += ch[i] * ch[i];
+        const rms = Math.sqrt(sum / ch.length);
+        state.micLevel = rms;
+        updateMeterBars(rms);
+
+        state.pcmChunks.push(new Float32Array(ch));
+        const now = performance.now();
+        if (rms > 0.014) {
+          if (!state.pcmSpeaking) {
+            state.pcmSpeaking = true;
+            state.pcmSpeechStartMs = now;
+          }
+          state.pcmLastLoudMs = now;
+        } else if (
+          state.pcmSpeaking &&
+          !state.srProducedWords &&
+          now - state.pcmLastLoudMs > 1050 &&
+          now - state.pcmSpeechStartMs > 600
+        ) {
+          // Natural pause -> ship live phrase chunk to Superwhisper so words float up continuously!
+          flushPcmChunks();
+        }
+      };
+
+      src.connect(proc);
+      proc.connect(zero);
+      zero.connect(ctx.destination);
+      return true;
+    } catch (err) {
+      setStatus(`Mic access denied: ${err.message || err}`);
+      return false;
+    }
+  }
+
+  function stopLocalPcmMic(shouldFlush) {
+    if (shouldFlush) flushPcmChunks();
+    try { if (state.micProcessor) state.micProcessor.disconnect(); } catch (_) {}
+    try { if (state.micSource) state.micSource.disconnect(); } catch (_) {}
+    try { if (state.micGainZero) state.micGainZero.disconnect(); } catch (_) {}
+    try { if (state.micStream) state.micStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+    try { if (state.audioCtx && state.audioCtx.state !== "closed") state.audioCtx.close(); } catch (_) {}
+    state.micProcessor = null;
+    state.micSource = null;
+    state.micGainZero = null;
+    state.micStream = null;
+    state.audioCtx = null;
+    state.micLevel = 0;
+    updateMeterBars(0);
+  }
+
+  async function startVoice(triggerLabel) {
+    if (state.voiceActive) return;
+    state.voiceActive = true;
+    state.voiceTrigger = triggerLabel || "GLASS LENS";
+    state.voiceOrigin = state.open ? "QC BOX" : "QC ORB";
+    state.srProducedWords = false;
+    state.vaporInterim = "";
+
+    const lens = document.getElementById("jcsQcLensBtn");
+    if (lens) lens.classList.add("is-on");
+    renderHeader();
+    renderVapor();
+    playChime("mic-on");
+
+    // 1. Start local 16 kHz PCM Mic (guaranteed Superwhisper engine on Linux/Mesh!)
+    const pcmOk = await startLocalPcmMic();
+
+    // 2. Simultaneously start Browser Web Speech API for zero-latency live word stream when supported
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        const rec = new SR();
+        rec.lang = navigator.language || "en-US";
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.onresult = (ev) => {
+          let interim = "";
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = (ev.results[i][0].transcript || "").trim();
+            if (!txt) continue;
+            state.srProducedWords = true;
+            if (ev.results[i].isFinal) {
+              state.vaporCommitted = [state.vaporCommitted.trim(), txt].filter(Boolean).join(" ");
+            } else {
+              interim += (interim ? " " : "") + txt;
+            }
+          }
+          state.vaporInterim = interim;
+          renderVapor();
+        };
+        rec.onerror = () => {
+          // Silently yield to local Superwhisper PCM engine (standard on Arch/Omarchy Chromium)
+          state.speechRec = null;
+        };
+        rec.onend = () => {
+          state.speechRec = null;
+        };
+        state.speechRec = rec;
+        rec.start();
+      } catch (_) {
+        state.speechRec = null;
+      }
+    }
+
+    if (pcmOk) {
+      setStatus(`VOICE LIVE (${state.voiceTrigger}) · Superwhisper + Live Stream`);
+    } else if (state.speechRec) {
+      setStatus(`VOICE LIVE (${state.voiceTrigger}) · Browser Speech`);
+    } else {
+      state.voiceActive = false;
+      if (lens) lens.classList.remove("is-on");
+      renderHeader();
+      renderVapor();
+      setStatus("No microphone permission — allow mic in browser address bar");
+    }
+  }
+
+  function stopVoice() {
+    if (!state.voiceActive) return;
+    state.voiceActive = false;
+    if (state.vaporInterim.trim()) {
+      state.vaporCommitted = [state.vaporCommitted.trim(), state.vaporInterim.trim()].filter(Boolean).join(" ");
+      state.vaporInterim = "";
+    }
+    if (state.speechRec) {
+      try { state.speechRec.stop(); } catch (_) {}
+      state.speechRec = null;
+    }
+    stopLocalPcmMic(true);
+    const lens = document.getElementById("jcsQcLensBtn");
+    if (lens) lens.classList.remove("is-on");
+    playChime("mic-off");
+    renderHeader();
+    renderVapor();
+  }
+
+  function toggleVoice(triggerLabel) {
+    if (state.voiceActive) stopVoice();
+    else startVoice(triggerLabel || "GLASS LENS");
+  }
+
+  // ---------------------------------------------------------------------------
+  // TUBES & BRICKS ENGINE: Crystallize Floating Vapor -> Linked Black Bricks
+  // ---------------------------------------------------------------------------
+  function getAnchorCenter(el) {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, rect: r };
+  }
+
+  function redrawTubes() {
+    const svg = document.getElementById("jcsTubeSvg");
+    const root = document.getElementById("jcsQcBoxRoot");
+    if (!svg || !root) return;
+    const termPt = getAnchorCenter(root);
+    if (!termPt) return;
+
+    const parts = [];
+    // Terminal -> Brick Emerald Conduit Tubes
+    state.bricks.forEach((b) => {
+      const bPt = getAnchorCenter(b.el);
+      if (!bPt) return;
+      const dx = bPt.x - termPt.x;
+      const dy = bPt.y - termPt.y;
+      const c1x = termPt.x + dx * 0.15;
+      const c1y = termPt.y + dy * 0.65;
+      const c2x = bPt.x - dx * 0.15;
+      const c2y = bPt.y - dy * 0.35;
+      const stroke = b.busy ? "#63e2ff" : "rgba(63, 230, 159, 0.72)";
+      parts.push(
+        `<path d="M ${termPt.x} ${termPt.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${bPt.x} ${bPt.y}" ` +
+        `fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" ` +
+        `style="filter:drop-shadow(0 0 6px rgba(63,230,159,0.55));"/>`,
+        `<circle cx="${termPt.x}" cy="${termPt.y}" r="3.5" fill="#3fe69f"/>`,
+        `<circle cx="${bPt.x}" cy="${bPt.y}" r="3.5" fill="#f3d693"/>`
+      );
+    });
+
+    // Brick <-> Brick Golden Linked Tubes
+    const drawnPairs = new Set();
+    state.bricks.forEach((b) => {
+      const aPt = getAnchorCenter(b.el);
+      if (!aPt) return;
+      (b.linkedTo || []).forEach((tid) => {
+        const key = [b.id, tid].sort().join("|");
+        if (drawnPairs.has(key)) return;
+        drawnPairs.add(key);
+        const other = state.bricks.find((x) => x.id === tid);
+        if (!other) return;
+        const oPt = getAnchorCenter(other.el);
+        if (!oPt) return;
+        const mx = (aPt.x + oPt.x) / 2;
+        const my = Math.min(aPt.y, oPt.y) - 36;
+        parts.push(
+          `<path d="M ${aPt.x} ${aPt.y} Q ${mx} ${my}, ${oPt.x} ${oPt.y}" ` +
+          `fill="none" stroke="rgba(243, 214, 147, 0.85)" stroke-width="2.2" stroke-dasharray="6 4" ` +
+          `style="filter:drop-shadow(0 0 6px rgba(243,214,147,0.55));"/>`
+        );
+      });
+    });
+
+    svg.innerHTML = parts.join("");
+  }
+
+  function gatherLinkedText(brick) {
+    const baseText = (brick.textarea ? brick.textarea.value : brick.text).trim();
+    if (!brick.linkedTo || !brick.linkedTo.length) return baseText;
+    const linkedParts = brick.linkedTo
+      .map((id) => state.bricks.find((x) => x.id === id))
+      .filter(Boolean)
+      .map((other) => `[LINKED BRICK #${other.num}]: ${(other.textarea ? other.textarea.value : other.text).trim()}`);
+    return [baseText, ...linkedParts].filter(Boolean).join("\n\n");
+  }
+
+  async function shipBrick(brick, channel) {
+    const payloadText = gatherLinkedText(brick);
+    if (!payloadText) return;
+    if (!state.authenticated) {
+      setOpen(true);
+      state.pairDrawerOpen = true;
+      renderPairDrawer();
+      setStatus("Pair QC Radio Token to ship bricks");
+      return;
+    }
+    brick.busy = true;
+    brick.el.classList.add("is-busy");
+    redrawTubes();
+    brick.replyEl.classList.add("visible");
+    brick.replyEl.textContent = `Shipping brick tube -> ${channel.toUpperCase()}...`;
+
+    try {
+      const { status, data } = await apiFetch("/api/qc/radio", {
+        method: "POST",
+        headers: qcHeaders(),
+        body: JSON.stringify({
+          message: payloadText,
+          channel,
+          machine: state.machine,
+          domain: window.location.origin + window.location.pathname,
+          input_method: `brick:${brick.trigger}`,
+          attachment_name: state.attachment ? state.attachment.name : "",
+          attachment_sha256: state.attachment ? state.attachment.sha256 : "",
+        }),
+      });
+      if (status === 200 && data && data.entry) {
+        state.log.push(data.entry);
+        renderLog();
+        brick.reply = data.text || data.entry.reply || "CONFIRMED";
+        brick.replyEl.textContent = brick.reply;
+        playChime("tx");
+      } else {
+        brick.replyEl.textContent = `ERR: ${(data && data.error) || status}`;
+      }
+    } catch (err) {
+      brick.replyEl.textContent = `RADIO ERR: ${err.message || err}`;
+    } finally {
+      brick.busy = false;
+      brick.el.classList.remove("is-busy");
+      redrawTubes();
+    }
+  }
+
+  function injectBrickIntoVox(brick) {
+    const text = gatherLinkedText(brick);
+    if (!text) return;
+    const candidates = [
+      document.getElementById("voxWriter"),
+      document.getElementById("pubVoxWriter"),
+      document.getElementById("promptInput"),
+      document.getElementById("boothPrompt"),
+      document.querySelector("textarea:not(#jcsQcInput):not(.jcs-brick-body)"),
+    ].filter(Boolean);
+    if (candidates.length > 0) {
+      const t = candidates[0];
+      const cur = (t.value || "").trim();
+      t.value = cur ? `${cur}\n${text}` : text;
+      t.focus();
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+      brick.replyEl.classList.add("visible");
+      brick.replyEl.textContent = `REDIRECTED INTO ${t.id || "ACTIVE WRITER"}`;
+      playChime("brick");
+    } else {
+      navigator.clipboard && navigator.clipboard.writeText(text);
+      brick.replyEl.classList.add("visible");
+      brick.replyEl.textContent = "COPIED TO CLIPBOARD (no external writer on this page)";
+    }
+  }
+
+  async function sealBrickToVault(brick) {
+    const text = gatherLinkedText(brick);
+    if (!text) return;
+    const base = getRadioBase();
+    if (base && onPrivateHost) {
+      try {
+        const res = await fetch(`${base}/api/immutable/seal`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: `QC Brick #${brick.num} (${brick.origin} ⇐ ${brick.trigger})`,
+            kind: "text",
+            content: text,
+            engine: "qc-brick",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.entry_sha256) {
+          brick.replyEl.classList.add("visible");
+          brick.replyEl.textContent = `SEALED 07 VAULT · SHA-256: ${data.entry_sha256.slice(0, 20)}...`;
+          playChime("brick");
+          return;
+        }
+      } catch (_) {}
+    }
+    const hex = await sha256Hex(new TextEncoder().encode(text));
+    brick.replyEl.classList.add("visible");
+    brick.replyEl.textContent = `LOCAL BRICK SHA-256: ${hex.slice(0, 24)}...`;
+    playChime("brick");
+  }
+
+  function sealVaporIntoBrick(autoAction) {
+    if (state.voiceActive) stopVoice();
+    const text = fullVaporText();
+    if (!text) return null;
+
+    const layer = document.getElementById("jcsBrickLayer");
+    const root = document.getElementById("jcsQcBoxRoot");
+    if (!layer || !root) return null;
+
+    state.brickSeq += 1;
+    const num = String(state.brickSeq).padStart(2, "0");
+    const id = `brick_${Date.now()}_${num}`;
+    const origin = state.voiceOrigin || "QC BOX";
+    const trigger = (state.voiceTrigger || "VOICE").toUpperCase();
+
+    const r = root.getBoundingClientRect();
+    const offset = ((state.brickSeq - 1) % 4) * 24;
+    const bw = Math.min(340, window.innerWidth - 24);
+    const startX = Math.max(12, Math.min(window.innerWidth - bw - 12, r.left - 30 - offset));
+    const startY = Math.max(16, Math.min(window.innerHeight - 210, r.top - 175 - offset));
+
+    const el = document.createElement("div");
+    el.className = "jcs-brick";
+    el.dataset.brickId = id;
+    el.style.left = `${Math.round(startX)}px`;
+    el.style.top = `${Math.round(startY)}px`;
+    el.innerHTML = `
+      <div class="jcs-brick-head">
+        <span class="jcs-brick-tag">BRICK #${num} · ${escapeHtml(origin)} ⇐ ${escapeHtml(trigger)}</span>
+        <button type="button" class="jcs-ba" data-act="close" title="Unhook tube & close">✕</button>
+      </div>
+      <textarea class="jcs-brick-body" spellcheck="false"></textarea>
+      <div class="jcs-brick-reply"></div>
+      <div class="jcs-brick-actions">
+        <button type="button" class="jcs-ba gold" data-act="agy" title="Ship brick to Antigravity">→ AGY</button>
+        <button type="button" class="jcs-ba" data-act="vox" title="Redirect brick into Vox Box / writer">→ VOX</button>
+        <button type="button" class="jcs-ba" data-act="note" title="Log brick to QC Radio Notes">→ NOTE</button>
+        <button type="button" class="jcs-ba" data-act="solo" title="Route brick to Solo-Tech">→ SOLO</button>
+        <button type="button" class="jcs-ba" data-act="link" title="Link two bricks with a golden conduit tube">LINK</button>
+        <button type="button" class="jcs-ba" data-act="speak" title="Read brick aloud">🔊</button>
+        <button type="button" class="jcs-ba" data-act="copy" title="Copy brick text">COPY</button>
+        <button type="button" class="jcs-ba" data-act="seal07" title="Seal SHA-256 to 07 Vault">07 SEAL</button>
+      </div>
+    `;
+
+    const textarea = el.querySelector(".jcs-brick-body");
+    const replyEl = el.querySelector(".jcs-brick-reply");
+    textarea.value = text;
+    layer.appendChild(el);
+
+    const brick = { id, num, text, origin, trigger, el, textarea, replyEl, reply: "", busy: false, linkedTo: [] };
+    state.bricks.push(brick);
+    clearVapor();
+    playChime("brick");
+    redrawTubes();
+
+    // Drag brick anywhere -> SVG tubes stretch live!
+    const head = el.querySelector(".jcs-brick-head");
+    let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+    head.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      const br = el.getBoundingClientRect();
+      ol = br.left; ot = br.top;
+      try { head.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    head.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const nx = Math.max(6, Math.min(window.innerWidth - el.offsetWidth - 6, ol + (e.clientX - sx)));
+      const ny = Math.max(6, Math.min(window.innerHeight - el.offsetHeight - 6, ot + (e.clientY - sy)));
+      el.style.left = `${Math.round(nx)}px`;
+      el.style.top = `${Math.round(ny)}px`;
+      redrawTubes();
+    });
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { head.releasePointerCapture(e.pointerId); } catch (_) {}
+      redrawTubes();
+    };
+    head.addEventListener("pointerup", endDrag);
+    head.addEventListener("pointercancel", endDrag);
+
+    // Clicking another brick while LINK mode is armed welds a golden Brick-to-Brick tube!
+    el.addEventListener("click", () => {
+      if (!state.linkingFromId || state.linkingFromId === brick.id) return;
+      const src = state.bricks.find((x) => x.id === state.linkingFromId);
+      if (src) {
+        if (!src.linkedTo.includes(brick.id)) src.linkedTo.push(brick.id);
+        if (!brick.linkedTo.includes(src.id)) brick.linkedTo.push(src.id);
+        src.el.classList.remove("is-linking");
+        playChime("link");
+      }
+      state.linkingFromId = null;
+      redrawTubes();
+    });
+
+    // Multipurpose Brick Actions
+    el.querySelectorAll("[data-act]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        if (act === "close") {
+          state.bricks = state.bricks.filter((x) => x.id !== brick.id);
+          state.bricks.forEach((x) => { x.linkedTo = (x.linkedTo || []).filter((lid) => lid !== brick.id); });
+          if (state.linkingFromId === brick.id) state.linkingFromId = null;
+          el.remove();
+          redrawTubes();
+        } else if (act === "agy") {
+          shipBrick(brick, "antigravity");
+        } else if (act === "note") {
+          shipBrick(brick, "note");
+        } else if (act === "solo") {
+          shipBrick(brick, "solo-tech");
+        } else if (act === "vox") {
+          injectBrickIntoVox(brick);
+        } else if (act === "link") {
+          if (state.linkingFromId === brick.id) {
+            state.linkingFromId = null;
+            el.classList.remove("is-linking");
+          } else {
+            state.bricks.forEach((x) => x.el.classList.remove("is-linking"));
+            state.linkingFromId = brick.id;
+            el.classList.add("is-linking");
+            setStatus(`LINK ARMED on Brick #${brick.num} — click another brick to weld tube`);
+          }
+        } else if (act === "speak") {
+          speakText(gatherLinkedText(brick));
+        } else if (act === "copy") {
+          navigator.clipboard && navigator.clipboard.writeText(gatherLinkedText(brick));
+          replyEl.classList.add("visible");
+          replyEl.textContent = "BRICK COPIED TO CLIPBOARD";
+        } else if (act === "seal07") {
+          sealBrickToVault(brick);
+        }
+      });
+    });
+
+    if (autoAction === "antigravity" || autoAction === "note" || autoAction === "solo-tech") {
+      shipBrick(brick, autoAction);
+    } else if (autoAction === "vox") {
+      injectBrickIntoVox(brick);
+    }
+    return brick;
+  }
+
+  // ---------------------------------------------------------------------------
+  // QC Box Core Radio & Handshake Logic
+  // ---------------------------------------------------------------------------
   function renderHeader() {
     const orb = document.getElementById("jcsQcOrb");
     const led = document.getElementById("jcsQcLed");
     const sub = document.getElementById("jcsQcSub");
     const roam = document.getElementById("jcsQcRoam");
+    const spkBtn = document.getElementById("jcsQcSpkBtn");
     if (orb) {
       orb.classList.toggle("linked", state.authenticated);
       orb.classList.toggle("locked", !state.authenticated);
@@ -2517,40 +3488,37 @@
     if (led) led.classList.toggle("ok", state.authenticated);
     if (sub) {
       sub.textContent = state.authenticated
-        ? `DIRECT PORT · ${state.via.toUpperCase()} · ${state.radioBase.replace(/^https?:\/\//, "")}`
+        ? `DIRECT PORT · ${state.via.toUpperCase()} · ${getRadioBase().replace(/^https?:\/\//, "")}`
         : "LOCKED · ARCHITECT PAIR REQUIRED";
     }
     if (roam) {
       const gp = window.JCS_UNIVERSAL && window.JCS_UNIVERSAL.getStatus().gamepadConnected ? " · PAD" : "";
       roam.textContent = `${state.activeMachine || state.machine}${gp}`;
     }
+    if (spkBtn) {
+      spkBtn.classList.toggle("on", state.speakerOn);
+      spkBtn.textContent = state.speakerOn ? "🔊" : "🔇";
+    }
     document.querySelectorAll(".qc-chan").forEach((b) => {
       b.classList.toggle("active", b.dataset.ch === state.channel);
     });
-  }
-
-  function escapeHtml(s) {
-    return String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
   }
 
   function renderLog() {
     const feed = document.getElementById("jcsQcFeed");
     if (!feed) return;
     if (!state.authenticated) {
-      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Quality Control Box locked. Click <strong>PAIR</strong> above and paste your private hub QC Radio Key (from Lenovo <code>jcs-qc-radio --pair</code>) to link your direct Antigravity radio line.</div></div>`;
+      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Quality Control Box locked. Click <strong>PAIR</strong> and paste your private QC Radio Token to link your direct Antigravity radio line.</div></div>`;
       return;
     }
     if (!state.log.length) {
-      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Direct Radio Line standing by. Hold <strong>LIVE POLE</strong> (or Xbox LT/A), tap the <strong>hollow green lens</strong> (or Xbox X), or type below to talk straight to Antigravity.</div></div>`;
+      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Command hints &amp; little notes stay here. Voice-to-text floats <strong>above</strong> this box until you seal it into a linked Black Brick.</div></div>`;
       return;
     }
     feed.innerHTML = state.log
-      .slice(-15)
+      .slice(-12)
       .map((item) => {
-        const metaLeft = `${item.machine || "?"} · ${(item.channel || "agy").toUpperCase()} · ${item.input_method || "key"}`;
+        const metaLeft = `${item.machine || "?"} · ${(item.channel || "agy").toUpperCase()} · ${item.input_method || "note"}`;
         const tsShort = (item.ts || "").slice(11, 19);
         const att = item.attachment_name ? `\n[FILE: ${item.attachment_name} · ${(item.attachment_sha256 || "").slice(0, 12)}]` : "";
         const rx = item.reply
@@ -2573,9 +3541,7 @@
     if (!drawer) return;
     drawer.classList.toggle("open", state.pairDrawerOpen);
     const copyRow = document.getElementById("jcsQcLoopbackShare");
-    if (copyRow) {
-      copyRow.style.display = state.pairTokenFromLoopback ? "flex" : "none";
-    }
+    if (copyRow) copyRow.style.display = state.pairTokenFromLoopback ? "flex" : "none";
   }
 
   async function doHandshake() {
@@ -2648,81 +3614,18 @@
     } catch (_) {}
   }
 
-  function startVoice(source) {
-    if (state.voiceActive) return;
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      setStatus("Browser Speech API unavailable — type directly");
+  async function transmitQuickNote(inputMethod) {
+    if (state.busy) return;
+    // If voice words are currently floating above the box, TX seals & ships them as a Brick!
+    if (fullVaporText()) {
+      sealVaporIntoBrick(state.channel);
       return;
     }
-    const input = document.getElementById("jcsQcInput");
-    const lens = document.getElementById("jcsQcLensBtn");
-    const rec = new SR();
-    rec.lang = "en-US";
-    rec.continuous = true;
-    rec.interimResults = true;
-    const seed = input ? input.value.trim() : "";
-    let finalChunk = "";
-
-    rec.onstart = () => {
-      state.voiceActive = true;
-      state.voiceMode = source || "voice";
-      if (lens) lens.classList.add("is-on");
-      renderHeader();
-      setStatus(`LIVE MIC (${state.voiceMode}) — speak now`);
-    };
-    rec.onresult = (ev) => {
-      let interim = "";
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const t = ev.results[i][0].transcript;
-        if (ev.results[i].isFinal) finalChunk += (finalChunk ? " " : "") + t.trim();
-        else interim += t;
-      }
-      if (input) {
-        input.value = [seed, finalChunk, interim.trim()].filter(Boolean).join(" ");
-      }
-    };
-    rec.onerror = (ev) => {
-      setStatus(`Mic notice: ${ev.error || "stopped"}`);
-    };
-    rec.onend = () => {
-      state.voiceActive = false;
-      state.speechRec = null;
-      if (lens) lens.classList.remove("is-on");
-      renderHeader();
-      setStatus("Mic ready");
-    };
-    state.speechRec = rec;
-    try {
-      rec.start();
-    } catch (err) {
-      state.voiceActive = false;
-      setStatus(`Mic start blocked: ${err.message || err}`);
-    }
-  }
-
-  function stopVoice() {
-    if (state.speechRec) {
-      try { state.speechRec.stop(); } catch (_) {}
-    }
-    state.voiceActive = false;
-    const lens = document.getElementById("jcsQcLensBtn");
-    if (lens) lens.classList.remove("is-on");
-    renderHeader();
-  }
-
-  function toggleVoice(source) {
-    if (state.voiceActive) stopVoice();
-    else startVoice(source || "lens-click");
-  }
-
-  async function transmit(inputMethod) {
-    if (state.busy) return;
     const input = document.getElementById("jcsQcInput");
     const sendBtn = document.getElementById("jcsQcSendBtn");
     const msg = input ? input.value.trim() : "";
     if (!msg) {
-      setStatus("Type or speak a QC radio message first");
+      setStatus("Type a command hint / little note, or speak to float words above");
       return;
     }
     if (!state.authenticated) {
@@ -2731,11 +3634,9 @@
       setStatus("Pair your QC Radio Token first");
       return;
     }
-    if (state.voiceActive) stopVoice();
     state.busy = true;
     if (sendBtn) sendBtn.disabled = true;
-    setStatus(`Transmitting on ${state.channel.toUpperCase()}...`);
-
+    setStatus(`Transmitting ${state.channel.toUpperCase()}...`);
     try {
       const { status, data } = await apiFetch("/api/qc/radio", {
         method: "POST",
@@ -2745,7 +3646,7 @@
           channel: state.channel,
           machine: state.machine,
           domain: window.location.origin + window.location.pathname,
-          input_method: inputMethod || state.voiceMode || "keyboard",
+          input_method: inputMethod || "hint-line",
           attachment_name: state.attachment ? state.attachment.name : "",
           attachment_sha256: state.attachment ? state.attachment.sha256 : "",
         }),
@@ -2755,6 +3656,7 @@
         if (input) input.value = "";
         state.attachment = null;
         renderLog();
+        playChime("tx");
         setStatus("Radio receipt confirmed");
       } else {
         setStatus(`TX failed: ${(data && data.error) || status}`);
@@ -2779,15 +3681,12 @@
       root.style.right = "auto";
       root.style.bottom = "auto";
     }
+    positionVapor();
+    redrawTubes();
   }
 
   function enableDrag(handleEl, rootEl, onClickWithoutDrag) {
-    let dragging = false;
-    let moved = false;
-    let startX = 0;
-    let startY = 0;
-    let origLeft = 0;
-    let origTop = 0;
+    let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
     handleEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
@@ -2810,14 +3709,14 @@
       if (!moved) return;
       const w = rootEl.offsetWidth || 54;
       const h = rootEl.offsetHeight || 54;
-      const nx = Math.max(6, Math.min(window.innerWidth - w - 6, origLeft + dx));
-      const ny = Math.max(6, Math.min(window.innerHeight - h - 6, origTop + dy));
-      state.posX = Math.round(nx);
-      state.posY = Math.round(ny);
+      state.posX = Math.round(Math.max(6, Math.min(window.innerWidth - w - 6, origLeft + dx)));
+      state.posY = Math.round(Math.max(6, Math.min(window.innerHeight - h - 6, origTop + dy)));
       rootEl.style.left = `${state.posX}px`;
       rootEl.style.top = `${state.posY}px`;
       rootEl.style.right = "auto";
       rootEl.style.bottom = "auto";
+      positionVapor();
+      redrawTubes();
     });
 
     const finish = (e) => {
@@ -2830,6 +3729,8 @@
       } else if (onClickWithoutDrag) {
         onClickWithoutDrag();
       }
+      positionVapor();
+      redrawTubes();
     };
     handleEl.addEventListener("pointerup", finish);
     handleEl.addEventListener("pointercancel", finish);
@@ -2840,10 +3741,55 @@
     ensureStyles();
     state.mounted = true;
 
+    // 1. Live SVG Conduit Tubes + Sealed Black Bricks Layer
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.id = "jcsTubeSvg";
+    document.body.appendChild(svg);
+
+    const brickLayer = document.createElement("div");
+    brickLayer.id = "jcsBrickLayer";
+    document.body.appendChild(brickLayer);
+
+    // 2. Floating Unboxed Word-for-Word Voice Vapor ABOVE the QC Box
+    const vapor = document.createElement("div");
+    vapor.id = "jcsQcVapor";
+    vapor.innerHTML = `
+      <div id="jcsQcVaporWords"></div>
+      <div id="jcsQcVaporMeta">
+        <span id="jcsQcVaporMeter"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="jcsQcVaporTag">QC BOX · VOICE</span>
+      </div>
+      <div id="jcsQcVaporActions">
+        <button type="button" class="qc-va-btn seal" data-vact="seal">SEAL BRICK</button>
+        <button type="button" class="qc-va-btn gold" data-vact="antigravity">→ AGY</button>
+        <button type="button" class="qc-va-btn" data-vact="vox">→ VOX</button>
+        <button type="button" class="qc-va-btn" data-vact="note">→ NOTE</button>
+        <button type="button" class="qc-va-btn" data-vact="solo-tech">→ SOLO</button>
+        <button type="button" class="qc-va-btn dim" data-vact="clear">✕</button>
+      </div>
+    `;
+    document.body.appendChild(vapor);
+
+    vapor.querySelectorAll("[data-vact]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.vact;
+        if (act === "clear") {
+          if (state.voiceActive) stopVoice();
+          clearVapor();
+        } else if (act === "seal") {
+          sealVaporIntoBrick(null);
+        } else {
+          sealVaporIntoBrick(act);
+        }
+      });
+    });
+
+    // 3. Quality Control Box Root (Orb + Compact Command-Hints/Notes Panel)
     const root = document.createElement("div");
     root.id = "jcsQcBoxRoot";
     root.innerHTML = `
-      <div id="jcsQcOrb" title="Quality Control Box — Direct Radio Line (Drag anywhere or click to open)">
+      <div id="jcsQcOrb" title="Quality Control Box — Left-click open · Right-click instant floating voice · Drag anywhere">
         <span class="qc-tag">QC</span>
         <span class="qc-dot"></span>
       </div>
@@ -2857,9 +3803,15 @@
             </div>
           </div>
           <div class="qc-head-btns">
+            <button type="button" class="qc-mini-btn on" id="jcsQcSpkBtn" title="Toggle Speaker Readback & Harmonic Chimes">🔊</button>
             <button type="button" class="qc-mini-btn" id="jcsQcPairToggle">PAIR</button>
             <button type="button" class="qc-mini-btn" id="jcsQcMinBtn" title="Dock to floating orb">−</button>
           </div>
+        </div>
+
+        <div class="qc-hint-strip">
+          <span>VOICE FLOATS ABOVE → ACTION SEALS BLACK BRICK + TUBE</span>
+          <span>R-CLICK = MIC</span>
         </div>
 
         <div class="qc-pair-drawer" id="jcsQcPairDrawer">
@@ -2893,14 +3845,14 @@
         <div class="qc-feed" id="jcsQcFeed"></div>
 
         <div class="qc-composer" id="jcsQcComposer">
-          <textarea id="jcsQcInput" placeholder="Direct radio to Antigravity terminal... (drop file to attach hash)"></textarea>
+          <input id="jcsQcInput" type="text" placeholder="Command hint or quick note... (voice floats above box)"/>
           <div class="qc-controls">
-            <button type="button" id="jcsQcHoldBtn" data-jcs-hold="1" title="Click & Hold, Touch & Hold, or Xbox Hold LT/A">HOLD · LIVE POLE</button>
-            <button type="button" id="jcsQcLensBtn" class="jcs-lens-mic" title="Manual Hollow Green Glass-Lens Toggle (Click / Tap / Xbox X)"></button>
-            <button type="button" id="jcsQcSendBtn" title="Transmit to Direct Radio Line (Ctrl+Enter or Xbox Y)">TX</button>
+            <button type="button" id="jcsQcHoldBtn" data-jcs-hold="1" title="Hold Left-Click / Touch / Xbox LT or A -> float voice above">HOLD · LIVE POLE</button>
+            <button type="button" id="jcsQcLensBtn" class="jcs-lens-mic" title="Manual Hollow Green Glass-Lens (Left or Right Click / Xbox X)"></button>
+            <button type="button" id="jcsQcSendBtn" title="Send Note or Seal Floating Vapor (Enter / Xbox Y)">TX</button>
           </div>
           <div class="qc-status-line">
-            <span id="jcsQcStatus">Direct port standby</span>
+            <span id="jcsQcStatus">Superwhisper + Web Speech standby</span>
             <span>Ctrl+Shift+Q · Xbox Menu</span>
           </div>
         </div>
@@ -2912,6 +3864,7 @@
     const orb = document.getElementById("jcsQcOrb");
     const head = document.getElementById("jcsQcDragHead");
     const minBtn = document.getElementById("jcsQcMinBtn");
+    const spkBtn = document.getElementById("jcsQcSpkBtn");
     const pairToggle = document.getElementById("jcsQcPairToggle");
     const savePairBtn = document.getElementById("jcsQcSavePairBtn");
     const copyPixelBtn = document.getElementById("jcsQcCopyPixelBtn");
@@ -2925,14 +3878,34 @@
     enableDrag(orb, root, () => setOpen(true));
     enableDrag(head, root, null);
 
+    // Right-click on the floating QC Orb OR Green Glass-Lens toggles floating voice instantly!
+    orb.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      toggleVoice("ORB R-CLICK");
+    });
+    lensBtn.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      toggleVoice("LENS R-CLICK");
+    });
+    holdBtn.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      toggleVoice("POLE R-CLICK");
+    });
+
     minBtn.addEventListener("click", () => setOpen(false));
+    spkBtn.addEventListener("click", () => {
+      state.speakerOn = !state.speakerOn;
+      saveConfig({ speakerOn: state.speakerOn });
+      renderHeader();
+      if (state.speakerOn) playChime("tx");
+    });
     pairToggle.addEventListener("click", () => {
       state.pairDrawerOpen = !state.pairDrawerOpen;
       renderPairDrawer();
     });
 
     savePairBtn.addEventListener("click", async () => {
-      state.radioBase = (document.getElementById("jcsQcUrlIn").value || "").trim().replace(/\/+$/, "") || window.location.origin;
+      state.radioBase = (document.getElementById("jcsQcUrlIn").value || "").trim().replace(/\/+$/, "") || (onPrivateHost ? window.location.origin : "");
       state.token = (document.getElementById("jcsQcTokIn").value || "").trim();
       state.machine = (document.getElementById("jcsQcMachIn").value || "").trim() || detectMachineLabel();
       saveConfig({ radioBase: state.radioBase, token: state.token, machine: state.machine, summoned: true });
@@ -2951,7 +3924,7 @@
       copyPixelBtn.addEventListener("click", () => {
         if (state.pixelPairUrl && navigator.clipboard) {
           navigator.clipboard.writeText(state.pixelPairUrl);
-          setStatus("Pixel 10 Tailscale Pair URL copied");
+          setStatus("Pixel 10 Pair URL copied");
         }
       });
     }
@@ -2973,28 +3946,26 @@
       });
     });
 
-    // Bind universal Hold-to-Talk + Manual Hollow Green Glass-Lens
     if (window.JCS_UNIVERSAL) {
       window.JCS_UNIVERSAL.bindHoldAndLens({
         holdEl: holdBtn,
         lensEl: lensBtn,
-        onStart: (src) => startVoice(src),
+        onStart: (src) => startVoice(src === "touch-hold" ? "TOUCH HOLD" : "LIVE POLE"),
         onStop: () => stopVoice(),
-        onToggle: (src) => toggleVoice(src),
+        onToggle: () => toggleVoice("GLASS LENS"),
       });
     } else {
-      lensBtn.addEventListener("click", () => toggleVoice("lens-click"));
+      lensBtn.addEventListener("click", () => toggleVoice("GLASS LENS"));
     }
 
-    sendBtn.addEventListener("click", () => transmit("button"));
+    sendBtn.addEventListener("click", () => transmitQuickNote("button"));
     inputEl.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      if (e.key === "Enter") {
         e.preventDefault();
-        transmit("keyboard");
+        transmitQuickNote("hint-line");
       }
     });
 
-    // Drag & drop any file onto the QC Box to attach its local SHA-256 receipt
     composer.addEventListener("dragover", (e) => {
       e.preventDefault();
       composer.classList.add("dragover");
@@ -3014,6 +3985,11 @@
       }
     });
 
+    window.addEventListener("resize", () => {
+      positionVapor();
+      redrawTubes();
+    });
+
     doHandshake();
     setInterval(() => {
       if (state.authenticated) sendPing();
@@ -3031,8 +4007,6 @@
     if (state.open) {
       if (!state.authenticated) doHandshake();
       else fetchLog();
-      const inp = document.getElementById("jcsQcInput");
-      if (inp) setTimeout(() => inp.focus(), 40);
     }
     sendPing();
   }
@@ -3047,7 +4021,6 @@
     }
   }
 
-  // Hotkeys: Ctrl+Shift+Q (private mesh) or Ctrl+Alt+Shift+Q (stealth summon on public domain)
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "q") {
       if (stealthMode && !state.mounted && !e.altKey) return;
@@ -3057,7 +4030,6 @@
     }
   });
 
-  // Mobile/Touch Stealth Summon on Public Domain: 3 quick taps on [data-jcs-keystone]
   let tapCount = 0;
   let tapTimer = null;
   document.addEventListener("click", (e) => {
@@ -3081,13 +4053,18 @@
     open() { setOpen(true); },
     close() { setOpen(false); },
     isOpen() { return state.open; },
+    sealBrick(action) { return sealVaporIntoBrick(action || null); },
     _surface: {
-      startPtt: (src) => startVoice(src),
+      startPtt: () => startVoice("XBOX PAD"),
       stopPtt: () => stopVoice(),
-      toggleLens: (src) => toggleVoice(src),
-      transmit: (src) => transmit(src),
+      toggleLens: () => toggleVoice("XBOX X"),
+      transmit: () => {
+        if (fullVaporText()) sealVaporIntoBrick(state.channel);
+        else transmitQuickNote("gamepad");
+      },
       cancel: () => {
         if (state.voiceActive) stopVoice();
+        else if (fullVaporText()) clearVapor();
         else setOpen(false);
       },
       bumper: (dir) => {
@@ -3101,8 +4078,6 @@
   };
 
   function boot() {
-    // On private mesh (Lenovo / mechlad / Tailscale Pixel 10), mount automatically.
-    // On public domains, stay 100% invisible unless already paired by the Architect.
     if (onPrivateHost || pairedFromUrl || (cfg.summoned && cfg.token)) {
       mountUi();
       if (pairedFromUrl) setOpen(true);
