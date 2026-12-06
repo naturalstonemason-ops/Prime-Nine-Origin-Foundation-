@@ -697,9 +697,9 @@
     <div class="facia-slab">
       <header class="facia-head">
         <div class="brand-group">
-          <span class="brand-mark">J.C.S.</span>
+          <span class="brand-mark" data-jcs-keystone="1">J.C.S.</span>
           <span class="brand-title">JiminiCrikitS · Keystone Archidonx Public Vox Box</span>
-          <span class="brand-sub">CLIENT-SIDE GLASS DROP · MANUAL VOICE LENS · IMMUTABLE SHA-256 REPOSITORY</span>
+          <span class="brand-sub">UNIVERSAL HOLD / MANUAL VOICE LENS · XBOX/TOUCH READY · IMMUTABLE SHA-256 REPOSITORY</span>
         </div>
         <div class="head-actions">
           <button class="ctrl on" id="btnNeonGuide" type="button">? Neon Guide</button>
@@ -747,8 +747,8 @@
                 <span class="ng-v">Drag-and-drop, Ctrl+V paste, or browse any file (images, text, JSON, code, audio, video, PDF). Everything stays 100% inside your local browser with an instant client-side SHA-256 fingerprint — zero uploads.</span>
               </div>
               <div class="ng-item">
-                <span class="ng-k">02 · HOLLOW GREEN GLASS-LENS VOICE</span>
-                <span class="ng-v">Click the hollow green glass circle in the lower-right corner to toggle voice dictation ON (glowing emerald iris) or OFF (hollow glass lens). Uses your browser's local SpeechRecognition when supported.</span>
+                <span class="ng-k">02 · UNIVERSAL VOICE POLES &amp; XBOX CONTROLLER</span>
+                <span class="ng-v">Click-and-hold (or touch-and-hold on Android) the glass to dictate live, OR click the hollow green glass lens in the corner for manual ON/OFF toggle. Standard USB/Bluetooth Xbox controllers also work: Hold LT/A (live voice), X (green lens), Y (hash &amp; copy), B (stop).</span>
               </div>
               <div class="ng-item">
                 <span class="ng-k">03 · RIGHT-CLICK &amp; QUICK COMMANDS</span>
@@ -828,7 +828,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T13:34:52-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T14:27:03-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -1487,21 +1487,22 @@
         setNeonGuide(false);
       };
 
-      // Manual Hollow Green Glass-Lens Voice Toggle (Client-Side Web Speech API)
+      // Universal Dual-Pole Voice (Manual Hollow Green Glass-Lens + Click/Touch Hold + Xbox LT/A/X)
       let pubMicRec = null;
       let pubMicOn = false;
+      let pubHoldTimer = null;
+      let pubHoldStarted = false;
+
       function stopPubMic() {
         pubMicOn = false;
+        pubHoldStarted = false;
         pubVoxMicBtn.classList.remove("on");
         pubVoxStage.classList.remove("dictating");
         if (pubMicRec) { try { pubMicRec.stop(); } catch (_) {} pubMicRec = null; }
       }
-      pubVoxMicBtn.addEventListener("click", () => {
-        if (pubMicOn) {
-          stopPubMic();
-          pubVoxStatus.textContent = "VOICE LENS OFF · READY";
-          return;
-        }
+
+      function startPubMic(modeLabel) {
+        if (pubMicOn) return;
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
           pubVoxStatus.textContent = "VOICE LENS: Browser SpeechRecognition unavailable here (use Chromium/Chrome/Edge or type/drop files)";
@@ -1527,14 +1528,1594 @@
           pubMicOn = true;
           pubVoxMicBtn.classList.add("on");
           pubVoxStage.classList.add("dictating");
-          pubVoxStatus.textContent = "VOICE LENS ON · SPEAK NOW (CLICK GREEN LENS AGAIN TO STOP)";
+          pubVoxStatus.textContent = `VOICE LIVE (${modeLabel || "LENS"}) · SPEAK NOW`;
           rec.start();
         } catch (_) {
           stopPubMic();
           pubVoxStatus.textContent = "VOICE LENS UNAVAILABLE";
         }
+      }
+
+      pubVoxMicBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pubMicOn) {
+          stopPubMic();
+          pubVoxStatus.textContent = "VOICE LENS OFF · READY";
+        } else {
+          startPubMic("MANUAL LENS");
+        }
+      });
+
+      // Universal Click-and-Hold / Android Touch-and-Hold Live Pole on the Vox Glass
+      pubVoxStage.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest("#pubVoxMicBtn, #neonGuide, button, label")) return;
+        clearTimeout(pubHoldTimer);
+        pubHoldStarted = false;
+        pubHoldTimer = setTimeout(() => {
+          pubHoldStarted = true;
+          startPubMic(e.pointerType === "touch" ? "TOUCH HOLD" : "MOUSE HOLD");
+        }, 340);
+      });
+      ["pointerup", "pointercancel"].forEach(ev => {
+        window.addEventListener(ev, () => {
+          clearTimeout(pubHoldTimer);
+          if (pubHoldStarted && pubMicOn) {
+            stopPubMic();
+            pubVoxStatus.textContent = "HOLD POLE RELEASED · READY";
+          }
+          pubHoldStarted = false;
+        });
+      });
+
+      window.addEventListener("load", () => {
+        if (window.JCS_UNIVERSAL) {
+          window.JCS_UNIVERSAL.registerSurface({
+            startPtt: () => startPubMic("XBOX PAD"),
+            stopPtt: () => { stopPubMic(); pubVoxStatus.textContent = "XBOX PAD RELEASED · READY"; },
+            toggleLens: () => pubVoxMicBtn.click(),
+            transmit: () => document.getElementById("btnHashVox").click(),
+            cancel: () => stopPubMic(),
+          });
+        }
       });
     })();
+  </script>
+  <script>
+/* =============================================================================
+ * JiminiCrikitS (J.C.S.) — Universal Xbox-Controller & Cross-OS Input Layer
+ * (`jcs_universal_control.js`)
+ *
+ * Designed after the universal Xbox controller standard:
+ *  - Works identically across Omarchy Linux, Dell Linux Mint, Windows, macOS,
+ *    and Android (Pixel 10 Pro Fold).
+ *  - Dual universal voice poles on every box:
+ *      1) Live Pole: Click-and-Hold / Touch-and-Hold / Xbox Hold [LT] or [A]
+ *      2) Manual Fallback: Hollow Green Glass-Lens Toggle / Xbox Tap [X]
+ *  - Full HTML5 Gamepad API standard mapping for relative Vortex steering
+ *    (Left Stick / D-Pad), analog tilt/scroll (Right Stick), Transmit [Y],
+ *    Bounce-Back / Cancel [B], Layer/Room Switch [LB/RB], and QC Box [Menu].
+ * ============================================================================= */
+(() => {
+  if (window.JCS_UNIVERSAL) return;
+
+  const STYLE_ID = "jcs-universal-ctrl-style";
+  const DEADZONE = 0.26;
+  const NAV_COOLDOWN_MS = 230;
+
+  const state = {
+    gamepadConnected: false,
+    gamepadId: "",
+    activeIndex: -1,
+    pttHeld: false,
+    prevButtons: {},
+    lastNavMs: 0,
+    legendOpen: false,
+    activeSurface: null, // optional registered { startPtt, stopPtt, toggleLens, transmit, cancel, bumper }
+  };
+
+  function ensureStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    const st = document.createElement("style");
+    st.id = STYLE_ID;
+    st.textContent = `
+      [data-jcs-hold], .jcs-hold-pole {
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #jcsGamepadPill {
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        z-index: 9400;
+        display: none;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: rgba(5, 8, 12, 0.90);
+        border: 1px solid rgba(86, 214, 163, 0.55);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(86, 214, 163, 0.16);
+        color: #8af0c4;
+        font: 600 11px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+      }
+      #jcsGamepadPill.visible { display: inline-flex; }
+      #jcsGamepadPill .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3fe69f;
+        box-shadow: 0 0 8px rgba(63, 230, 159, 0.9);
+      }
+      #jcsGamepadLegend {
+        position: fixed;
+        left: 14px;
+        bottom: 52px;
+        z-index: 9401;
+        width: min(330px, calc(100vw - 28px));
+        display: none;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(5, 8, 12, 0.96);
+        border: 1px solid rgba(86, 214, 163, 0.45);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+        color: #dce7ec;
+        font: 11px/1.55 ui-monospace, "JetBrains Mono", monospace;
+      }
+      #jcsGamepadLegend.open { display: block; }
+      #jcsGamepadLegend h4 {
+        margin: 0 0 6px;
+        color: #56d6a3;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      #jcsGamepadLegend .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 3px 0;
+      }
+      #jcsGamepadLegend .k { color: #f3d693; font-weight: 700; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function ensurePill() {
+    ensureStyles();
+    let pill = document.getElementById("jcsGamepadPill");
+    if (!pill && document.body) {
+      pill = document.createElement("button");
+      pill.id = "jcsGamepadPill";
+      pill.type = "button";
+      pill.title = "Xbox / Universal Controller Connected — Click for bindings";
+      pill.innerHTML = `<span class="dot"></span><span id="jcsGpLabel">XBOX LINKED</span>`;
+      pill.addEventListener("click", () => {
+        state.legendOpen = !state.legendOpen;
+        const leg = document.getElementById("jcsGamepadLegend");
+        if (leg) leg.classList.toggle("open", state.legendOpen);
+      });
+      document.body.appendChild(pill);
+
+      const leg = document.createElement("div");
+      leg.id = "jcsGamepadLegend";
+      leg.innerHTML = `
+        <h4>Universal Xbox / HID Mapping</h4>
+        <div class="row"><span class="k">L-Stick / D-Pad</span><span>Vortex Steer / 5×5 Grid</span></div>
+        <div class="row"><span class="k">R-Stick</span><span>Tilt / Zoom / Scroll</span></div>
+        <div class="row"><span class="k">Hold LT or A</span><span>Live Pole Push-to-Talk</span></div>
+        <div class="row"><span class="k">Tap X</span><span>Manual Green Glass-Lens</span></div>
+        <div class="row"><span class="k">Tap Y</span><span>Transmit / Imprint</span></div>
+        <div class="row"><span class="k">Tap B</span><span>Bounce-Back / Cancel</span></div>
+        <div class="row"><span class="k">LB / RB</span><span>Cycle Channel / Layer</span></div>
+        <div class="row"><span class="k">Menu / Start</span><span>Toggle Quality Control Box</span></div>
+      `;
+      document.body.appendChild(leg);
+    }
+    return pill;
+  }
+
+  function updatePill() {
+    const pill = ensurePill();
+    if (!pill) return;
+    pill.classList.toggle("visible", state.gamepadConnected);
+    const lbl = document.getElementById("jcsGpLabel");
+    if (lbl) {
+      const shortName = (state.gamepadId || "XBOX").slice(0, 18).toUpperCase();
+      lbl.textContent = state.pttHeld ? "PAD LIVE POLE ●" : `PAD: ${shortName}`;
+    }
+  }
+
+  function dispatch(name, detail) {
+    window.dispatchEvent(new CustomEvent(name, { detail }));
+  }
+
+  function isQcOpen() {
+    return Boolean(window.JCS_QC_BOX && typeof window.JCS_QC_BOX.isOpen === "function" && window.JCS_QC_BOX.isOpen());
+  }
+
+  function getActiveTarget() {
+    if (isQcOpen() && window.JCS_QC_BOX && window.JCS_QC_BOX._surface) {
+      return window.JCS_QC_BOX._surface;
+    }
+    if (state.activeSurface) return state.activeSurface;
+    return null;
+  }
+
+  function fallbackLensToggle() {
+    const lenses = Array.from(document.querySelectorAll(".jcs-lens-mic")).filter(
+      (el) => el.offsetParent !== null && !el.closest("#jcsQcBoxRoot")
+    );
+    if (lenses.length > 0) {
+      lenses[0].click();
+      return true;
+    }
+    return false;
+  }
+
+  function handleNav(dx, dy) {
+    dispatch("jcs:gamepad-nav", { dx, dy });
+    if (typeof window.JCS_DRYSTACK_STEER === "function") {
+      window.JCS_DRYSTACK_STEER(dx, dy, false);
+      return;
+    }
+    if (typeof window.goGrid === "function") {
+      window.goGrid(dx, dy);
+      return;
+    }
+    const key = dx < 0 ? "ArrowLeft" : dx > 0 ? "ArrowRight" : dy < 0 ? "ArrowUp" : "ArrowDown";
+    window.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+  }
+
+  function handleRightStick(rx, ry, precision) {
+    dispatch("jcs:gamepad-stick2", { rx, ry, precision });
+    if (typeof window.JCS_DRYSTACK_ANALOG === "function") {
+      window.JCS_DRYSTACK_ANALOG(rx, ry, precision);
+      return;
+    }
+    if (Math.abs(ry) > DEADZONE) {
+      window.scrollBy({ top: ry * (precision ? 6 : 16), behavior: "auto" });
+    }
+  }
+
+  function btnPressed(gp, idx) {
+    const b = gp.buttons && gp.buttons[idx];
+    if (!b) return false;
+    return Boolean(b.pressed || (typeof b.value === "number" && b.value > 0.45));
+  }
+
+  function pollGamepads() {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    let gp = null;
+    for (let i = 0; i < pads.length; i++) {
+      if (pads[i] && pads[i].connected) {
+        gp = pads[i];
+        state.activeIndex = i;
+        break;
+      }
+    }
+
+    if (!gp) {
+      if (state.gamepadConnected) {
+        state.gamepadConnected = false;
+        state.gamepadId = "";
+        if (state.pttHeld) {
+          state.pttHeld = false;
+          const tgt = getActiveTarget();
+          if (tgt && tgt.stopPtt) tgt.stopPtt("gamepad");
+          dispatch("jcs:gamepad-ptt", { active: false });
+        }
+        updatePill();
+      }
+      return;
+    }
+
+    if (!state.gamepadConnected || state.gamepadId !== gp.id) {
+      state.gamepadConnected = true;
+      state.gamepadId = gp.id || "Xbox Controller";
+      updatePill();
+      dispatch("jcs:gamepad-status", { connected: true, id: state.gamepadId });
+    }
+
+    const now = performance.now();
+    const axes = gp.axes || [];
+    const lx = axes[0] || 0;
+    const ly = axes[1] || 0;
+    const rx = axes[2] || 0;
+    const ry = axes[3] || 0;
+
+    // D-Pad + Left Stick directional steering
+    let dx = 0;
+    let dy = 0;
+    if (btnPressed(gp, 14) || lx < -DEADZONE) dx = -1;
+    else if (btnPressed(gp, 15) || lx > DEADZONE) dx = 1;
+    if (btnPressed(gp, 12) || ly < -DEADZONE) dy = -1;
+    else if (btnPressed(gp, 13) || ly > DEADZONE) dy = 1;
+
+    if ((dx !== 0 || dy !== 0) && now - state.lastNavMs >= NAV_COOLDOWN_MS) {
+      state.lastNavMs = now;
+      handleNav(dx, dy);
+    }
+
+    // Right Stick continuous analog control
+    const precision = btnPressed(gp, 7); // RT precision / Phi lock
+    if (Math.abs(rx) > DEADZONE || Math.abs(ry) > DEADZONE) {
+      handleRightStick(Math.abs(rx) > DEADZONE ? rx : 0, Math.abs(ry) > DEADZONE ? ry : 0, precision);
+    }
+
+    // Live Pole Hold-to-Talk: Hold LT (6) or Hold A (0)
+    const pttNow = btnPressed(gp, 6) || btnPressed(gp, 0);
+    if (pttNow !== state.pttHeld) {
+      state.pttHeld = pttNow;
+      updatePill();
+      const tgt = getActiveTarget();
+      if (pttNow) {
+        if (tgt && tgt.startPtt) tgt.startPtt("gamepad");
+        dispatch("jcs:gamepad-ptt", { active: true });
+      } else {
+        if (tgt && tgt.stopPtt) tgt.stopPtt("gamepad");
+        dispatch("jcs:gamepad-ptt", { active: false });
+      }
+    }
+
+    // Edge-triggered taps
+    const edge = (idx) => {
+      const cur = btnPressed(gp, idx);
+      const prev = Boolean(state.prevButtons[idx]);
+      state.prevButtons[idx] = cur;
+      return cur && !prev;
+    };
+
+    if (edge(2)) {
+      // X -> Manual Hollow Green Glass-Lens Toggle
+      const tgt = getActiveTarget();
+      if (tgt && tgt.toggleLens) tgt.toggleLens("gamepad");
+      else fallbackLensToggle();
+      dispatch("jcs:gamepad-action", { button: "X", action: "toggle-lens" });
+    }
+    if (edge(3)) {
+      // Y -> Transmit / Imprint
+      const tgt = getActiveTarget();
+      if (tgt && tgt.transmit) tgt.transmit("gamepad");
+      dispatch("jcs:gamepad-tx", { source: "gamepad" });
+    }
+    if (edge(1)) {
+      // B -> Bounce-Back / Cancel
+      const tgt = getActiveTarget();
+      if (tgt && tgt.cancel) tgt.cancel("gamepad");
+      dispatch("jcs:gamepad-cancel", { source: "gamepad" });
+    }
+    if (edge(4)) {
+      // LB -> Previous layer / channel
+      const tgt = getActiveTarget();
+      if (tgt && tgt.bumper) tgt.bumper(-1);
+      dispatch("jcs:gamepad-bumper", { dir: -1 });
+    }
+    if (edge(5)) {
+      // RB -> Next layer / channel
+      const tgt = getActiveTarget();
+      if (tgt && tgt.bumper) tgt.bumper(1);
+      dispatch("jcs:gamepad-bumper", { dir: 1 });
+    }
+    if (edge(9)) {
+      // Menu / Start -> Summon or Toggle Quality Control Box
+      if (window.JCS_QC_BOX && typeof window.JCS_QC_BOX.toggle === "function") {
+        window.JCS_QC_BOX.toggle();
+      }
+      dispatch("jcs:gamepad-action", { button: "MENU", action: "toggle-qc" });
+    }
+  }
+
+  let rafRunning = false;
+  function startLoop() {
+    if (rafRunning) return;
+    rafRunning = true;
+    const tick = () => {
+      pollGamepads();
+      if (state.gamepadConnected) {
+        requestAnimationFrame(tick);
+      } else {
+        rafRunning = false;
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("gamepadconnected", (e) => {
+    state.gamepadConnected = true;
+    state.gamepadId = (e.gamepad && e.gamepad.id) || "Xbox Controller";
+    updatePill();
+    startLoop();
+  });
+
+  window.addEventListener("gamepaddisconnected", () => {
+    pollGamepads();
+  });
+
+  // Gentle 1 Hz scan for browsers that enumerate gamepads lazily after wake
+  setInterval(() => {
+    if (!rafRunning && navigator.getGamepads) {
+      const pads = navigator.getGamepads();
+      for (let i = 0; i < pads.length; i++) {
+        if (pads[i] && pads[i].connected) {
+          startLoop();
+          break;
+        }
+      }
+    }
+  }, 1000);
+
+  /**
+   * Bind universal Hold-to-Talk (Mouse + Android Touch Pointer Capture)
+   * paired with the Manual Hollow Green Glass-Lens toggle fallback.
+   */
+  function bindHoldAndLens(opts) {
+    const holdEl = opts && opts.holdEl;
+    const lensEl = opts && opts.lensEl;
+    const onStart = (opts && opts.onStart) || (() => {});
+    const onStop = (opts && opts.onStop) || (() => {});
+    const onToggle = (opts && opts.onToggle) || (() => {});
+
+    if (holdEl) {
+      holdEl.classList.add("jcs-hold-pole");
+      let activePointerId = null;
+
+      holdEl.addEventListener("contextmenu", (e) => {
+        if (activePointerId !== null) e.preventDefault();
+      });
+
+      holdEl.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        try { holdEl.setPointerCapture(e.pointerId); } catch (_) {}
+        holdEl.classList.add("is-holding");
+        onStart(e.pointerType === "touch" ? "touch-hold" : "mouse-hold");
+      });
+
+      const release = (e) => {
+        if (activePointerId === null) return;
+        if (e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        holdEl.classList.remove("is-holding");
+        try { holdEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        onStop(e.pointerType === "touch" ? "touch-hold" : "mouse-hold");
+      };
+
+      holdEl.addEventListener("pointerup", release);
+      holdEl.addEventListener("pointercancel", release);
+      holdEl.addEventListener("lostpointercapture", release);
+    }
+
+    if (lensEl) {
+      lensEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        onToggle("lens-click");
+      });
+    }
+  }
+
+  window.JCS_UNIVERSAL = {
+    bindHoldAndLens,
+    registerSurface(surface) {
+      state.activeSurface = surface || null;
+    },
+    getStatus() {
+      return {
+        gamepadConnected: state.gamepadConnected,
+        gamepadId: state.gamepadId,
+        pttHeld: state.pttHeld,
+      };
+    },
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensurePill);
+  } else {
+    ensurePill();
+  }
+})();
+
+  </script>
+  <script>
+/* =============================================================================
+ * JiminiCrikitS (J.C.S.) — Personal "Quality Control Box" (QC Box)
+ * (`jcs_qc_box.js`)
+ *
+ * Floating personal "wireless mouse" & direct radio line to the hub terminal
+ * across private workstations, mobile mesh peers, and public domains in 100%
+ * stealth mode (invisible to visitors; summons only for the paired Architect
+ * via Ctrl+Alt+Shift+Q or triple-tap on the Keystone crest, and unlocks only
+ * with a valid private hub radio token + live ping).
+ * ============================================================================= */
+(() => {
+  if (window.JCS_QC_BOX) return;
+
+  const STYLE_ID = "jcs-qc-box-style";
+  const STORAGE_KEY = "jcs_qc_radio_v1";
+
+  function isPrivateHost(host) {
+    return (
+      host === "127.0.0.1" ||
+      host === "localhost" ||
+      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/.test(host)
+    );
+  }
+
+  function detectMachineLabel() {
+    const ua = navigator.userAgent || "";
+    const host = window.location.hostname || "";
+    if (/Android/i.test(ua)) return "Android Mobile";
+    if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/.test(host)) return "Mesh Peer";
+    if (host === "127.0.0.1" || host === "localhost") {
+      return /Linux/i.test(ua) ? "Local Linux Hub" : "Local Desktop";
+    }
+    return `Remote (${host || "web"})`;
+  }
+
+  function loadConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return {};
+  }
+
+  function saveConfig(patch) {
+    try {
+      const merged = Object.assign(loadConfig(), patch || {});
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      return merged;
+    } catch (_) {
+      return patch || {};
+    }
+  }
+
+  // Handle one-click ?qc_pair=<token>&qc_url=<base> pairing and immediately strip from URL bar
+  function ingestPairParams() {
+    try {
+      const url = new URL(window.location.href);
+      const pairTok = url.searchParams.get("qc_pair");
+      const pairUrl = url.searchParams.get("qc_url");
+      if (pairTok) {
+        const patch = { token: pairTok.trim(), summoned: true };
+        if (pairUrl) patch.radioBase = pairUrl.trim().replace(/\/+$/, "");
+        else if (isPrivateHost(window.location.hostname)) patch.radioBase = window.location.origin;
+        saveConfig(patch);
+        url.searchParams.delete("qc_pair");
+        url.searchParams.delete("qc_url");
+        window.history.replaceState({}, document.title, url.pathname + (url.search || "") + (url.hash || ""));
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  const pairedFromUrl = ingestPairParams();
+  const cfg = loadConfig();
+  const onPrivateHost = isPrivateHost(window.location.hostname);
+  const stealthMode = !onPrivateHost;
+
+  const state = {
+    mounted: false,
+    open: false,
+    authenticated: false,
+    via: "",
+    radioBase: cfg.radioBase || (onPrivateHost ? window.location.origin : ""),
+    token: cfg.token || "",
+    pairTokenFromLoopback: "",
+    pixelPairUrl: "",
+    channel: cfg.channel || "antigravity",
+    machine: cfg.machine || detectMachineLabel(),
+    activeMachine: "",
+    presence: null,
+    log: [],
+    busy: false,
+    voiceActive: false,
+    voiceMode: "",
+    speechRec: null,
+    attachment: null, // { name, sha256 }
+    posX: typeof cfg.x === "number" ? cfg.x : null,
+    posY: typeof cfg.y === "number" ? cfg.y : null,
+    pairDrawerOpen: false,
+  };
+
+  function ensureStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    const st = document.createElement("style");
+    st.id = STYLE_ID;
+    st.textContent = `
+      #jcsQcBoxRoot {
+        position: fixed;
+        z-index: 9800;
+        right: 18px;
+        bottom: 18px;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        color: #e6eff4;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #jcsQcOrb {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(86, 214, 163, 0.72);
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.03) 34%, transparent 52%),
+          radial-gradient(circle at 50% 50%, #0b1014 0%, #020406 100%);
+        box-shadow:
+          0 10px 28px rgba(0, 0, 0, 0.72),
+          0 0 18px rgba(86, 214, 163, 0.24),
+          inset 0 0 12px rgba(86, 214, 163, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+        touch-action: none;
+        transition: transform 140ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+      #jcsQcOrb:active { cursor: grabbing; transform: scale(0.96); }
+      #jcsQcOrb.locked {
+        border-color: rgba(240, 179, 92, 0.65);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 14px rgba(240, 179, 92, 0.22);
+      }
+      #jcsQcOrb.live {
+        border-color: #3fe69f;
+        box-shadow: 0 0 24px rgba(63, 230, 159, 0.55), inset 0 0 14px rgba(63, 230, 159, 0.28);
+      }
+      #jcsQcOrb .qc-tag {
+        font: 800 11px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.12em;
+        color: #f3d693;
+      }
+      #jcsQcOrb .qc-dot {
+        width: 7px;
+        height: 7px;
+        margin-top: 4px;
+        border-radius: 50%;
+        border: 1.5px solid #56d6a3;
+        background: transparent;
+      }
+      #jcsQcOrb.linked .qc-dot {
+        background: #3fe69f;
+        box-shadow: 0 0 8px rgba(63, 230, 159, 0.95);
+      }
+      #jcsQcOrb.locked .qc-dot {
+        border-color: #f0b35c;
+      }
+
+      #jcsQcPanel {
+        display: none;
+        width: min(390px, calc(100vw - 24px));
+        max-height: min(610px, calc(100vh - 28px));
+        flex-direction: column;
+        border-radius: 16px;
+        overflow: hidden;
+        background: linear-gradient(165deg, rgba(8, 12, 16, 0.97) 0%, rgba(3, 5, 7, 0.985) 100%);
+        border: 1.5px solid rgba(86, 214, 163, 0.48);
+        box-shadow:
+          0 22px 60px rgba(0, 0, 0, 0.86),
+          0 0 30px rgba(86, 214, 163, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(14px);
+      }
+      #jcsQcBoxRoot.is-open #jcsQcOrb { display: none; }
+      #jcsQcBoxRoot.is-open #jcsQcPanel { display: flex; }
+
+      .qc-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        background: linear-gradient(90deg, rgba(86, 214, 163, 0.12), rgba(212, 175, 55, 0.08));
+        border-bottom: 1px solid rgba(86, 214, 163, 0.24);
+        cursor: grab;
+        touch-action: none;
+      }
+      .qc-head:active { cursor: grabbing; }
+      .qc-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+      .qc-led {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: 1.5px solid #f0b35c;
+        flex-shrink: 0;
+      }
+      .qc-led.ok {
+        border-color: #3fe69f;
+        background: #3fe69f;
+        box-shadow: 0 0 9px rgba(63, 230, 159, 0.95);
+      }
+      .qc-title {
+        font: 700 11px/1.15 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.11em;
+        color: #f3d693;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .qc-sub {
+        font: 500 10px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        color: #8bb5a6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 195px;
+      }
+      .qc-head-btns {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .qc-mini-btn {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.05);
+        color: #d6e4ea;
+        border-radius: 7px;
+        padding: 4px 7px;
+        font: 600 10px/1 ui-monospace, "JetBrains Mono", monospace;
+        cursor: pointer;
+      }
+      .qc-mini-btn:hover { border-color: #56d6a3; color: #56d6a3; }
+
+      .qc-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 7px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(0, 0, 0, 0.35);
+      }
+      .qc-chans {
+        display: flex;
+        gap: 4px;
+      }
+      .qc-chan {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        color: #9bb0ba;
+        border-radius: 999px;
+        padding: 4px 8px;
+        font: 700 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.07em;
+        cursor: pointer;
+      }
+      .qc-chan.active {
+        border-color: rgba(86, 214, 163, 0.72);
+        background: rgba(86, 214, 163, 0.16);
+        color: #7ef2c2;
+      }
+      .qc-roam {
+        font: 600 9.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        color: #c8b27c;
+        letter-spacing: 0.05em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .qc-feed {
+        flex: 1;
+        min-height: 120px;
+        max-height: 225px;
+        overflow-y: auto;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .qc-msg {
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .qc-msg-meta {
+        font: 600 9.5px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        color: #79a79a;
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .qc-msg-tx { color: #f4f8fa; white-space: pre-wrap; word-break: break-word; }
+      .qc-msg-rx {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed rgba(86, 214, 163, 0.22);
+        color: #9beed0;
+        font-family: ui-monospace, "JetBrains Mono", monospace;
+        font-size: 11px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .qc-pair-drawer {
+        display: none;
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(243, 214, 147, 0.22);
+        background: rgba(18, 15, 8, 0.72);
+        font: 11px/1.45 ui-monospace, "JetBrains Mono", monospace;
+        gap: 6px;
+        flex-direction: column;
+      }
+      .qc-pair-drawer.open { display: flex; }
+      .qc-pair-drawer input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 7px 9px;
+        border-radius: 8px;
+        border: 1px solid rgba(243, 214, 147, 0.34);
+        background: rgba(0, 0, 0, 0.7);
+        color: #f3e4be;
+        font: 11px ui-monospace, "JetBrains Mono", monospace;
+      }
+
+      .qc-composer {
+        padding: 10px 12px 12px;
+        border-top: 1px solid rgba(86, 214, 163, 0.22);
+        background: rgba(2, 4, 6, 0.92);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .qc-composer.dragover {
+        box-shadow: inset 0 0 0 2px rgba(86, 214, 163, 0.75);
+      }
+      #jcsQcInput {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 54px;
+        max-height: 120px;
+        resize: vertical;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(86, 214, 163, 0.28);
+        background: rgba(5, 9, 13, 0.95);
+        color: #eef6fa;
+        font: 13px/1.4 ui-sans-serif, system-ui, sans-serif;
+        outline: none;
+      }
+      #jcsQcInput:focus { border-color: #56d6a3; }
+
+      .qc-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      /* Universal Live Pole (Click-Hold / Touch-Hold / Xbox LT or A) */
+      #jcsQcHoldBtn {
+        flex: 1;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(86, 214, 163, 0.45);
+        background: linear-gradient(180deg, rgba(16, 30, 26, 0.95), rgba(7, 14, 12, 0.98));
+        color: #a9f4d7;
+        font: 700 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        text-align: center;
+        touch-action: none;
+      }
+      #jcsQcHoldBtn.is-holding {
+        border-color: #3fe69f;
+        background: rgba(63, 230, 159, 0.24);
+        color: #ffffff;
+        box-shadow: 0 0 18px rgba(63, 230, 159, 0.45);
+      }
+
+      /* Manual Hollow Green Glass-Lens Toggle (Click / Tap / Xbox X) */
+      #jcsQcLensBtn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 2px solid rgba(63, 230, 159, 0.78);
+        background:
+          radial-gradient(circle at 32% 28%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 38%, transparent 58%),
+          rgba(3, 8, 6, 0.55);
+        box-shadow: inset 0 0 10px rgba(63, 230, 159, 0.16), 0 0 8px rgba(63, 230, 159, 0.18);
+        cursor: pointer;
+        position: relative;
+        transition: all 140ms ease;
+      }
+      #jcsQcLensBtn::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(63, 230, 159, 0.55);
+        background: transparent;
+      }
+      #jcsQcLensBtn.is-on {
+        border-color: #7cffc7;
+        background: radial-gradient(circle at 42% 38%, rgba(124, 255, 199, 0.95) 0%, rgba(44, 214, 146, 0.72) 55%, rgba(6, 56, 36, 0.92) 100%);
+        box-shadow: 0 0 18px rgba(63, 230, 159, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.55);
+      }
+      #jcsQcLensBtn.is-on::after {
+        border-color: rgba(255, 255, 255, 0.85);
+        background: rgba(220, 255, 240, 0.45);
+      }
+
+      #jcsQcSendBtn {
+        padding: 9px 13px;
+        border-radius: 10px;
+        border: 1px solid rgba(243, 214, 147, 0.58);
+        background: linear-gradient(180deg, rgba(212, 175, 55, 0.25), rgba(130, 98, 22, 0.28));
+        color: #f8e3ab;
+        font: 800 10.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.09em;
+        cursor: pointer;
+      }
+      #jcsQcSendBtn:hover { background: rgba(212, 175, 55, 0.36); color: #fff6da; }
+      #jcsQcSendBtn:disabled { opacity: 0.48; cursor: wait; }
+
+      .qc-status-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font: 10px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        color: #849ca8;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function qcHeaders(extra) {
+    const h = Object.assign({ "Content-Type": "application/json" }, extra || {});
+    if (state.token) h["X-JCS-QC-Token"] = state.token;
+    return h;
+  }
+
+  async function apiFetch(path, opts) {
+    const base = (state.radioBase || (onPrivateHost ? window.location.origin : "")).replace(/\/+$/, "");
+    if (!base) return { status: 0, data: { ok: false, error: "Set Direct Radio Hub URL in PAIR" } };
+    const res = await fetch(`${base}${path}`, opts);
+    const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    return { status: res.status, data };
+  }
+
+  async function sha256Hex(buf) {
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash))
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+  }
+
+  function setStatus(msg) {
+    const el = document.getElementById("jcsQcStatus");
+    if (el) el.textContent = msg;
+  }
+
+  function renderHeader() {
+    const orb = document.getElementById("jcsQcOrb");
+    const led = document.getElementById("jcsQcLed");
+    const sub = document.getElementById("jcsQcSub");
+    const roam = document.getElementById("jcsQcRoam");
+    if (orb) {
+      orb.classList.toggle("linked", state.authenticated);
+      orb.classList.toggle("locked", !state.authenticated);
+      orb.classList.toggle("live", state.voiceActive);
+    }
+    if (led) led.classList.toggle("ok", state.authenticated);
+    if (sub) {
+      sub.textContent = state.authenticated
+        ? `DIRECT PORT · ${state.via.toUpperCase()} · ${state.radioBase.replace(/^https?:\/\//, "")}`
+        : "LOCKED · ARCHITECT PAIR REQUIRED";
+    }
+    if (roam) {
+      const gp = window.JCS_UNIVERSAL && window.JCS_UNIVERSAL.getStatus().gamepadConnected ? " · PAD" : "";
+      roam.textContent = `${state.activeMachine || state.machine}${gp}`;
+    }
+    document.querySelectorAll(".qc-chan").forEach((b) => {
+      b.classList.toggle("active", b.dataset.ch === state.channel);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function renderLog() {
+    const feed = document.getElementById("jcsQcFeed");
+    if (!feed) return;
+    if (!state.authenticated) {
+      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Quality Control Box locked. Click <strong>PAIR</strong> above and paste your private hub QC Radio Key (from Lenovo <code>jcs-qc-radio --pair</code>) to link your direct Antigravity radio line.</div></div>`;
+      return;
+    }
+    if (!state.log.length) {
+      feed.innerHTML = `<div class="qc-msg"><div class="qc-msg-tx">Direct Radio Line standing by. Hold <strong>LIVE POLE</strong> (or Xbox LT/A), tap the <strong>hollow green lens</strong> (or Xbox X), or type below to talk straight to Antigravity.</div></div>`;
+      return;
+    }
+    feed.innerHTML = state.log
+      .slice(-15)
+      .map((item) => {
+        const metaLeft = `${item.machine || "?"} · ${(item.channel || "agy").toUpperCase()} · ${item.input_method || "key"}`;
+        const tsShort = (item.ts || "").slice(11, 19);
+        const att = item.attachment_name ? `\n[FILE: ${item.attachment_name} · ${(item.attachment_sha256 || "").slice(0, 12)}]` : "";
+        const rx = item.reply
+          ? `<div class="qc-msg-rx">${escapeHtml(item.reply)}</div>`
+          : item.error
+            ? `<div class="qc-msg-rx" style="color:#ff9b9b;">ERR: ${escapeHtml(item.error)}</div>`
+            : "";
+        return `<div class="qc-msg">
+          <div class="qc-msg-meta"><span>${escapeHtml(metaLeft)}</span><span>${escapeHtml(tsShort)}</span></div>
+          <div class="qc-msg-tx">${escapeHtml(item.message || "")}${escapeHtml(att)}</div>
+          ${rx}
+        </div>`;
+      })
+      .join("");
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function renderPairDrawer() {
+    const drawer = document.getElementById("jcsQcPairDrawer");
+    if (!drawer) return;
+    drawer.classList.toggle("open", state.pairDrawerOpen);
+    const copyRow = document.getElementById("jcsQcLoopbackShare");
+    if (copyRow) {
+      copyRow.style.display = state.pairTokenFromLoopback ? "flex" : "none";
+    }
+  }
+
+  async function doHandshake() {
+    try {
+      const { status, data } = await apiFetch("/api/qc/handshake", {
+        method: "GET",
+        headers: state.token ? { "X-JCS-QC-Token": state.token } : {},
+      });
+      if (status === 200 && data && data.authenticated) {
+        state.authenticated = true;
+        state.via = data.via || "direct";
+        state.presence = data.presence || null;
+        state.activeMachine = (data.presence && data.presence.active_machine) || state.machine;
+        if (data.pair_token) state.pairTokenFromLoopback = data.pair_token;
+        if (data.pixel_pair_url) state.pixelPairUrl = data.pixel_pair_url;
+        renderHeader();
+        renderPairDrawer();
+        await fetchLog();
+        sendPing();
+        return true;
+      }
+      state.authenticated = false;
+      renderHeader();
+      renderLog();
+      return false;
+    } catch (_) {
+      state.authenticated = false;
+      renderHeader();
+      setStatus("Hub radio port unreachable");
+      return false;
+    }
+  }
+
+  async function fetchLog() {
+    if (!state.authenticated) return;
+    try {
+      const { status, data } = await apiFetch("/api/qc/log", {
+        method: "GET",
+        headers: state.token ? { "X-JCS-QC-Token": state.token } : {},
+      });
+      if (status === 200 && data && Array.isArray(data.items)) {
+        state.log = data.items;
+        renderLog();
+      }
+    } catch (_) {}
+  }
+
+  async function sendPing() {
+    if (!state.authenticated) return;
+    const gp = window.JCS_UNIVERSAL ? window.JCS_UNIVERSAL.getStatus().gamepadConnected : false;
+    try {
+      const { status, data } = await apiFetch("/api/qc/ping", {
+        method: "POST",
+        headers: qcHeaders(),
+        body: JSON.stringify({
+          machine: state.machine,
+          domain: window.location.origin + window.location.pathname,
+          x: state.posX,
+          y: state.posY,
+          open: state.open,
+          channel: state.channel,
+          gamepad_connected: gp,
+        }),
+      });
+      if (status === 200 && data && data.presence) {
+        state.presence = data.presence;
+        state.activeMachine = data.presence.active_machine || state.machine;
+        renderHeader();
+      }
+    } catch (_) {}
+  }
+
+  function startVoice(source) {
+    if (state.voiceActive) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      setStatus("Browser Speech API unavailable — type directly");
+      return;
+    }
+    const input = document.getElementById("jcsQcInput");
+    const lens = document.getElementById("jcsQcLensBtn");
+    const rec = new SR();
+    rec.lang = "en-US";
+    rec.continuous = true;
+    rec.interimResults = true;
+    const seed = input ? input.value.trim() : "";
+    let finalChunk = "";
+
+    rec.onstart = () => {
+      state.voiceActive = true;
+      state.voiceMode = source || "voice";
+      if (lens) lens.classList.add("is-on");
+      renderHeader();
+      setStatus(`LIVE MIC (${state.voiceMode}) — speak now`);
+    };
+    rec.onresult = (ev) => {
+      let interim = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const t = ev.results[i][0].transcript;
+        if (ev.results[i].isFinal) finalChunk += (finalChunk ? " " : "") + t.trim();
+        else interim += t;
+      }
+      if (input) {
+        input.value = [seed, finalChunk, interim.trim()].filter(Boolean).join(" ");
+      }
+    };
+    rec.onerror = (ev) => {
+      setStatus(`Mic notice: ${ev.error || "stopped"}`);
+    };
+    rec.onend = () => {
+      state.voiceActive = false;
+      state.speechRec = null;
+      if (lens) lens.classList.remove("is-on");
+      renderHeader();
+      setStatus("Mic ready");
+    };
+    state.speechRec = rec;
+    try {
+      rec.start();
+    } catch (err) {
+      state.voiceActive = false;
+      setStatus(`Mic start blocked: ${err.message || err}`);
+    }
+  }
+
+  function stopVoice() {
+    if (state.speechRec) {
+      try { state.speechRec.stop(); } catch (_) {}
+    }
+    state.voiceActive = false;
+    const lens = document.getElementById("jcsQcLensBtn");
+    if (lens) lens.classList.remove("is-on");
+    renderHeader();
+  }
+
+  function toggleVoice(source) {
+    if (state.voiceActive) stopVoice();
+    else startVoice(source || "lens-click");
+  }
+
+  async function transmit(inputMethod) {
+    if (state.busy) return;
+    const input = document.getElementById("jcsQcInput");
+    const sendBtn = document.getElementById("jcsQcSendBtn");
+    const msg = input ? input.value.trim() : "";
+    if (!msg) {
+      setStatus("Type or speak a QC radio message first");
+      return;
+    }
+    if (!state.authenticated) {
+      state.pairDrawerOpen = true;
+      renderPairDrawer();
+      setStatus("Pair your QC Radio Token first");
+      return;
+    }
+    if (state.voiceActive) stopVoice();
+    state.busy = true;
+    if (sendBtn) sendBtn.disabled = true;
+    setStatus(`Transmitting on ${state.channel.toUpperCase()}...`);
+
+    try {
+      const { status, data } = await apiFetch("/api/qc/radio", {
+        method: "POST",
+        headers: qcHeaders(),
+        body: JSON.stringify({
+          message: msg,
+          channel: state.channel,
+          machine: state.machine,
+          domain: window.location.origin + window.location.pathname,
+          input_method: inputMethod || state.voiceMode || "keyboard",
+          attachment_name: state.attachment ? state.attachment.name : "",
+          attachment_sha256: state.attachment ? state.attachment.sha256 : "",
+        }),
+      });
+      if (status === 200 && data && data.entry) {
+        state.log.push(data.entry);
+        if (input) input.value = "";
+        state.attachment = null;
+        renderLog();
+        setStatus("Radio receipt confirmed");
+      } else {
+        setStatus(`TX failed: ${(data && data.error) || status}`);
+      }
+    } catch (err) {
+      setStatus(`Radio error: ${err.message || err}`);
+    } finally {
+      state.busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+    }
+  }
+
+  function applyPosition(root) {
+    if (!root) return;
+    if (typeof state.posX === "number" && typeof state.posY === "number") {
+      const maxX = Math.max(8, window.innerWidth - 64);
+      const maxY = Math.max(8, window.innerHeight - 64);
+      const x = Math.max(8, Math.min(maxX, state.posX));
+      const y = Math.max(8, Math.min(maxY, state.posY));
+      root.style.left = `${x}px`;
+      root.style.top = `${y}px`;
+      root.style.right = "auto";
+      root.style.bottom = "auto";
+    }
+  }
+
+  function enableDrag(handleEl, rootEl, onClickWithoutDrag) {
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let origLeft = 0;
+    let origTop = 0;
+
+    handleEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = rootEl.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      try { handleEl.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    handleEl.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      if (!moved) return;
+      const w = rootEl.offsetWidth || 54;
+      const h = rootEl.offsetHeight || 54;
+      const nx = Math.max(6, Math.min(window.innerWidth - w - 6, origLeft + dx));
+      const ny = Math.max(6, Math.min(window.innerHeight - h - 6, origTop + dy));
+      state.posX = Math.round(nx);
+      state.posY = Math.round(ny);
+      rootEl.style.left = `${state.posX}px`;
+      rootEl.style.top = `${state.posY}px`;
+      rootEl.style.right = "auto";
+      rootEl.style.bottom = "auto";
+    });
+
+    const finish = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { handleEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (moved) {
+        saveConfig({ x: state.posX, y: state.posY });
+        sendPing();
+      } else if (onClickWithoutDrag) {
+        onClickWithoutDrag();
+      }
+    };
+    handleEl.addEventListener("pointerup", finish);
+    handleEl.addEventListener("pointercancel", finish);
+  }
+
+  function mountUi() {
+    if (state.mounted || !document.body) return;
+    ensureStyles();
+    state.mounted = true;
+
+    const root = document.createElement("div");
+    root.id = "jcsQcBoxRoot";
+    root.innerHTML = `
+      <div id="jcsQcOrb" title="Quality Control Box — Direct Radio Line (Drag anywhere or click to open)">
+        <span class="qc-tag">QC</span>
+        <span class="qc-dot"></span>
+      </div>
+      <div id="jcsQcPanel" role="dialog" aria-label="Quality Control Box">
+        <div class="qc-head" id="jcsQcDragHead">
+          <div class="qc-title-wrap">
+            <span class="qc-led" id="jcsQcLed"></span>
+            <div>
+              <div class="qc-title">Quality Control Box</div>
+              <div class="qc-sub" id="jcsQcSub">Checking direct radio port...</div>
+            </div>
+          </div>
+          <div class="qc-head-btns">
+            <button type="button" class="qc-mini-btn" id="jcsQcPairToggle">PAIR</button>
+            <button type="button" class="qc-mini-btn" id="jcsQcMinBtn" title="Dock to floating orb">−</button>
+          </div>
+        </div>
+
+        <div class="qc-pair-drawer" id="jcsQcPairDrawer">
+          <div id="jcsQcLoopbackShare" style="display:none;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <button type="button" class="qc-mini-btn" id="jcsQcCopyPixelBtn">Copy Pixel 10 Pair Link</button>
+            <button type="button" class="qc-mini-btn" id="jcsQcCopyTokBtn">Copy Private Token</button>
+          </div>
+          <label>Direct Radio Hub URL
+            <input id="jcsQcUrlIn" type="text" value="${escapeHtml(state.radioBase)}" placeholder="https:// or local hub URL"/>
+          </label>
+          <label>Private QC Radio Token
+            <input id="jcsQcTokIn" type="password" value="${escapeHtml(state.token)}" placeholder="jcs_qc_..."/>
+          </label>
+          <label>Machine Name
+            <input id="jcsQcMachIn" type="text" value="${escapeHtml(state.machine)}" placeholder="Hub / Workstation / Mobile"/>
+          </label>
+          <div style="display:flex;gap:6px;justify-content:flex-end;">
+            <button type="button" class="qc-mini-btn" id="jcsQcSavePairBtn">Link Direct Port</button>
+          </div>
+        </div>
+
+        <div class="qc-bar">
+          <div class="qc-chans">
+            <button type="button" class="qc-chan" data-ch="antigravity">ANTIGRAVITY</button>
+            <button type="button" class="qc-chan" data-ch="note">QC NOTE</button>
+            <button type="button" class="qc-chan" data-ch="solo-tech">SOLO-TECH</button>
+          </div>
+          <div class="qc-roam" id="jcsQcRoam">${escapeHtml(state.machine)}</div>
+        </div>
+
+        <div class="qc-feed" id="jcsQcFeed"></div>
+
+        <div class="qc-composer" id="jcsQcComposer">
+          <textarea id="jcsQcInput" placeholder="Direct radio to Antigravity terminal... (drop file to attach hash)"></textarea>
+          <div class="qc-controls">
+            <button type="button" id="jcsQcHoldBtn" data-jcs-hold="1" title="Click & Hold, Touch & Hold, or Xbox Hold LT/A">HOLD · LIVE POLE</button>
+            <button type="button" id="jcsQcLensBtn" class="jcs-lens-mic" title="Manual Hollow Green Glass-Lens Toggle (Click / Tap / Xbox X)"></button>
+            <button type="button" id="jcsQcSendBtn" title="Transmit to Direct Radio Line (Ctrl+Enter or Xbox Y)">TX</button>
+          </div>
+          <div class="qc-status-line">
+            <span id="jcsQcStatus">Direct port standby</span>
+            <span>Ctrl+Shift+Q · Xbox Menu</span>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(root);
+    applyPosition(root);
+
+    const orb = document.getElementById("jcsQcOrb");
+    const head = document.getElementById("jcsQcDragHead");
+    const minBtn = document.getElementById("jcsQcMinBtn");
+    const pairToggle = document.getElementById("jcsQcPairToggle");
+    const savePairBtn = document.getElementById("jcsQcSavePairBtn");
+    const copyPixelBtn = document.getElementById("jcsQcCopyPixelBtn");
+    const copyTokBtn = document.getElementById("jcsQcCopyTokBtn");
+    const holdBtn = document.getElementById("jcsQcHoldBtn");
+    const lensBtn = document.getElementById("jcsQcLensBtn");
+    const sendBtn = document.getElementById("jcsQcSendBtn");
+    const inputEl = document.getElementById("jcsQcInput");
+    const composer = document.getElementById("jcsQcComposer");
+
+    enableDrag(orb, root, () => setOpen(true));
+    enableDrag(head, root, null);
+
+    minBtn.addEventListener("click", () => setOpen(false));
+    pairToggle.addEventListener("click", () => {
+      state.pairDrawerOpen = !state.pairDrawerOpen;
+      renderPairDrawer();
+    });
+
+    savePairBtn.addEventListener("click", async () => {
+      state.radioBase = (document.getElementById("jcsQcUrlIn").value || "").trim().replace(/\/+$/, "") || window.location.origin;
+      state.token = (document.getElementById("jcsQcTokIn").value || "").trim();
+      state.machine = (document.getElementById("jcsQcMachIn").value || "").trim() || detectMachineLabel();
+      saveConfig({ radioBase: state.radioBase, token: state.token, machine: state.machine, summoned: true });
+      setStatus("Verifying direct port...");
+      const ok = await doHandshake();
+      if (ok) {
+        state.pairDrawerOpen = false;
+        renderPairDrawer();
+        setStatus("Direct Radio Line linked");
+      } else {
+        setStatus("Handshake rejected — check token/URL");
+      }
+    });
+
+    if (copyPixelBtn) {
+      copyPixelBtn.addEventListener("click", () => {
+        if (state.pixelPairUrl && navigator.clipboard) {
+          navigator.clipboard.writeText(state.pixelPairUrl);
+          setStatus("Pixel 10 Tailscale Pair URL copied");
+        }
+      });
+    }
+    if (copyTokBtn) {
+      copyTokBtn.addEventListener("click", () => {
+        if (state.pairTokenFromLoopback && navigator.clipboard) {
+          navigator.clipboard.writeText(state.pairTokenFromLoopback);
+          setStatus("Private QC Radio Token copied");
+        }
+      });
+    }
+
+    document.querySelectorAll(".qc-chan").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.channel = btn.dataset.ch;
+        saveConfig({ channel: state.channel });
+        renderHeader();
+        sendPing();
+      });
+    });
+
+    // Bind universal Hold-to-Talk + Manual Hollow Green Glass-Lens
+    if (window.JCS_UNIVERSAL) {
+      window.JCS_UNIVERSAL.bindHoldAndLens({
+        holdEl: holdBtn,
+        lensEl: lensBtn,
+        onStart: (src) => startVoice(src),
+        onStop: () => stopVoice(),
+        onToggle: (src) => toggleVoice(src),
+      });
+    } else {
+      lensBtn.addEventListener("click", () => toggleVoice("lens-click"));
+    }
+
+    sendBtn.addEventListener("click", () => transmit("button"));
+    inputEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        transmit("keyboard");
+      }
+    });
+
+    // Drag & drop any file onto the QC Box to attach its local SHA-256 receipt
+    composer.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      composer.classList.add("dragover");
+    });
+    composer.addEventListener("dragleave", () => composer.classList.remove("dragover"));
+    composer.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      composer.classList.remove("dragover");
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      try {
+        const hash = await sha256Hex(await file.arrayBuffer());
+        state.attachment = { name: file.name, sha256: hash };
+        setStatus(`Attached ${file.name} (${hash.slice(0, 12)})`);
+      } catch (_) {
+        setStatus("Could not hash dropped file");
+      }
+    });
+
+    doHandshake();
+    setInterval(() => {
+      if (state.authenticated) sendPing();
+    }, 20000);
+  }
+
+  function setOpen(flag) {
+    if (!state.mounted) mountUi();
+    state.open = Boolean(flag);
+    const root = document.getElementById("jcsQcBoxRoot");
+    if (root) {
+      root.classList.toggle("is-open", state.open);
+      applyPosition(root);
+    }
+    if (state.open) {
+      if (!state.authenticated) doHandshake();
+      else fetchLog();
+      const inp = document.getElementById("jcsQcInput");
+      if (inp) setTimeout(() => inp.focus(), 40);
+    }
+    sendPing();
+  }
+
+  function summonStealth() {
+    saveConfig({ summoned: true });
+    if (!state.mounted) mountUi();
+    setOpen(true);
+    if (!state.authenticated) {
+      state.pairDrawerOpen = true;
+      renderPairDrawer();
+    }
+  }
+
+  // Hotkeys: Ctrl+Shift+Q (private mesh) or Ctrl+Alt+Shift+Q (stealth summon on public domain)
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "q") {
+      if (stealthMode && !state.mounted && !e.altKey) return;
+      e.preventDefault();
+      if (!state.mounted) summonStealth();
+      else setOpen(!state.open);
+    }
+  });
+
+  // Mobile/Touch Stealth Summon on Public Domain: 3 quick taps on [data-jcs-keystone]
+  let tapCount = 0;
+  let tapTimer = null;
+  document.addEventListener("click", (e) => {
+    if (!stealthMode || state.mounted) return;
+    if (!e.target.closest("[data-jcs-keystone], .keystone-crest")) return;
+    tapCount += 1;
+    clearTimeout(tapTimer);
+    if (tapCount >= 3) {
+      tapCount = 0;
+      summonStealth();
+    } else {
+      tapTimer = setTimeout(() => { tapCount = 0; }, 750);
+    }
+  });
+
+  window.JCS_QC_BOX = {
+    toggle() {
+      if (!state.mounted) summonStealth();
+      else setOpen(!state.open);
+    },
+    open() { setOpen(true); },
+    close() { setOpen(false); },
+    isOpen() { return state.open; },
+    _surface: {
+      startPtt: (src) => startVoice(src),
+      stopPtt: () => stopVoice(),
+      toggleLens: (src) => toggleVoice(src),
+      transmit: (src) => transmit(src),
+      cancel: () => {
+        if (state.voiceActive) stopVoice();
+        else setOpen(false);
+      },
+      bumper: (dir) => {
+        const order = ["antigravity", "note", "solo-tech"];
+        const idx = (order.indexOf(state.channel) + dir + order.length) % order.length;
+        state.channel = order[idx];
+        saveConfig({ channel: state.channel });
+        renderHeader();
+      },
+    },
+  };
+
+  function boot() {
+    // On private mesh (Lenovo / mechlad / Tailscale Pixel 10), mount automatically.
+    // On public domains, stay 100% invisible unless already paired by the Architect.
+    if (onPrivateHost || pairedFromUrl || (cfg.summoned && cfg.token)) {
+      mountUi();
+      if (pairedFromUrl) setOpen(true);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
   </script>
 </body>
 </html>
