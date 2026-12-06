@@ -828,7 +828,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:02:35-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:18:12-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -2278,7 +2278,8 @@
         z-index: 9785;
       }
 
-      /* Floating Unboxed Word-for-Word Vapor ABOVE the QC Box (NO BOX BORDER!) */
+      /* Floating Jet Text .3xs — OPEN BOTTOM until final Architect action is taken!
+         No continuity, no cohort, no biosymmetry placement until saved (partial) or sealed (full). */
       #jcsQcVapor {
         position: fixed;
         z-index: 9810;
@@ -2287,13 +2288,25 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        width: min(460px, calc(100vw - 24px));
-        background: transparent;
-        border: none;
+        width: min(470px, calc(100vw - 24px));
+        background: linear-gradient(180deg, rgba(4, 8, 11, 0.56) 0%, rgba(4, 8, 11, 0.14) 72%, rgba(4, 8, 11, 0) 100%);
+        border-top: 1px dashed rgba(86, 214, 163, 0.55);
+        border-left: 1px dashed rgba(86, 214, 163, 0.34);
+        border-right: 1px dashed rgba(86, 214, 163, 0.34);
+        border-bottom: none;
+        border-radius: 14px 14px 0 0;
         box-shadow: none;
-        padding: 0 6px;
+        padding: 10px 14px 12px;
       }
       #jcsQcVapor.visible { display: flex; }
+      #jcsQcVapor.is-open-bottom::after {
+        content: "OPEN BOTTOM · UNSEALED · ZERO CONTINUITY UNTIL ARCHITECT SAVES / SEALS";
+        margin-top: 6px;
+        font: 700 8.5px/1.2 ui-monospace, "JetBrains Mono", monospace;
+        letter-spacing: 0.12em;
+        color: rgba(243, 214, 147, 0.86);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.98);
+      }
       #jcsQcVaporWords {
         font: 600 17px/1.42 ui-sans-serif, system-ui, -apple-system, sans-serif;
         color: #f4fff9;
@@ -2389,9 +2402,34 @@
         overflow: hidden;
         animation: jcsBrickSnap 210ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
       }
+      .jcs-brick.is-partial {
+        border-color: rgba(243, 214, 147, 0.68);
+        border-bottom-style: dashed;
+      }
       .jcs-brick.is-linking {
         border-color: #f3d693;
         box-shadow: 0 0 26px rgba(243, 214, 147, 0.45), 0 18px 46px rgba(0, 0, 0, 0.88);
+      }
+      .jcs-brick-subbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 4px 10px;
+        background: rgba(0, 0, 0, 0.55);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font: 700 8.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        color: #7ef2c2;
+      }
+      .jcs-brick-chamber {
+        background: rgba(12, 20, 24, 0.95);
+        color: #f3d693;
+        border: 1px solid rgba(243, 214, 147, 0.35);
+        border-radius: 6px;
+        padding: 2px 5px;
+        font: 700 8.5px/1 ui-monospace, "JetBrains Mono", monospace;
+        outline: none;
+        cursor: pointer;
       }
       .jcs-brick.is-busy { border-color: #63e2ff; }
       @keyframes jcsBrickSnap {
@@ -2906,9 +2944,10 @@
 
     if (metaLabel) {
       const trig = (state.voiceTrigger || "VOICE").toUpperCase();
-      const liveTag = state.voiceActive ? "LIVE" : state.vaporBusyChunks > 0 ? "DECODING" : "READY TO SEAL";
-      metaLabel.textContent = `${state.voiceOrigin} ⇐ ${trig} · ${liveTag}`;
+      const liveTag = state.voiceActive ? "LIVE" : state.vaporBusyChunks > 0 ? "DECODING" : "OPEN BOTTOM";
+      metaLabel.textContent = `JET TEXT .3xs · ${state.voiceOrigin} ⇐ ${trig} · ${liveTag}`;
     }
+    vapor.classList.add("is-open-bottom");
     if (actionsEl) {
       actionsEl.classList.toggle("ready", hasText);
     }
@@ -3323,9 +3362,145 @@
     playChime("brick");
   }
 
-  function sealVaporIntoBrick(autoAction) {
+  // ---------------------------------------------------------------------------
+  // Jet Text .3xs Portable Cylinder UUID + Optional AES-GCM-256 Architect Key
+  // ---------------------------------------------------------------------------
+  async function generate3xsUuid(text) {
+    const raw = `OriginFoundation3.3XS|MechLadEnterprize|${Date.now()}|${Math.random()}|${text}`;
+    const hex = await sha256Hex(new TextEncoder().encode(raw));
+    return `3XS-${hex.slice(0, 8).toUpperCase()}-${hex.slice(8, 12).toUpperCase()}`;
+  }
+
+  function b64EncodeBytes(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function b64DecodeBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function derive3xsKey(passphrase, saltBytes) {
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: saltBytes, iterations: 120000, hash: "SHA-256" },
+      baseKey,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["encrypt", "decrypt"]
+    );
+  }
+
+  async function exportBrickAs3xs(brick) {
+    const text = gatherLinkedText(brick);
+    if (!text) return;
+    const pass = window.prompt(
+      "Optional Architect .3xs Encryption Key (leave blank for open Read-All / Show-All portable .3xs cylinder):",
+      ""
+    );
+    if (pass === null) return; // cancelled
+    const contentSha = await sha256Hex(new TextEncoder().encode(text));
+    const envelope = {
+      format: "Origin Foundation 3.3 XS",
+      tag: "Jet Text .3xs",
+      trademark: "Mech Lad Enterprize · SoC Software Integration",
+      uuid: brick.uuid,
+      brick_num: brick.num,
+      seal_state: brick.sealState || "sealed",
+      continuity: true,
+      read_all_show_all: true,
+      fresh_swipe_placement: true,
+      chamber: brick.chamber || "CHECK GLASS",
+      origin_terminal: brick.origin,
+      trigger: brick.trigger,
+      linked_uuids: (brick.linkedTo || [])
+        .map((id) => state.bricks.find((x) => x.id === id))
+        .filter(Boolean)
+        .map((x) => x.uuid),
+      created_at: new Date().toISOString(),
+      content_sha256: contentSha,
+      encrypted: false,
+      payload: text,
+    };
+
+    if (pass.trim() && window.crypto && window.crypto.subtle) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await derive3xsKey(pass.trim(), salt);
+      const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text));
+      envelope.encrypted = true;
+      envelope.cipher = "AES-GCM-256/PBKDF2";
+      envelope.salt_b64 = b64EncodeBytes(salt);
+      envelope.iv_b64 = b64EncodeBytes(iv);
+      envelope.payload = b64EncodeBytes(new Uint8Array(cipherBuf));
+    }
+
+    const blob = new Blob([JSON.stringify(envelope, null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    const slug = (brick.chamber || "jet-text").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${slug}_${brick.uuid.toLowerCase()}.3xs`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      URL.revokeObjectURL(a.href);
+      a.remove();
+    }, 300);
+    brick.replyEl.classList.add("visible");
+    brick.replyEl.textContent = `EXPORTED PORTABLE ${a.download}${envelope.encrypted ? " (AES-GCM-256 KEY LOCKED)" : " (READ-ALL / SHOW-ALL)"}`;
+    playChime("brick");
+  }
+
+  async function import3xsFile(file) {
+    try {
+      const env = JSON.parse(await file.text());
+      let payload = String(env.payload || "");
+      if (env.encrypted) {
+        const pass = window.prompt(`Unlock .3xs Cylinder (${env.uuid || file.name}) — enter Architect key:`, "");
+        if (!pass) return;
+        const salt = b64DecodeBytes(env.salt_b64);
+        const iv = b64DecodeBytes(env.iv_b64);
+        const key = await derive3xsKey(pass.trim(), salt);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, b64DecodeBytes(payload));
+        payload = new TextDecoder().decode(plainBuf);
+      }
+      spawn3xsBrick({
+        text: payload,
+        origin: env.origin_terminal || "FRESH SWIPE",
+        trigger: env.trigger || ".3XS PLUG-IN",
+        uuid: env.uuid || "",
+        chamber: env.chamber || "CHECK GLASS",
+        sealState: env.seal_state || "sealed",
+      });
+      setStatus(`Plugged in portable ${file.name} (${env.uuid || ".3xs"})`);
+    } catch (err) {
+      setStatus(`Could not open .3xs cylinder: ${err.message || err}`);
+    }
+  }
+
+  function sealVaporIntoBrick(autoAction, sealStateOverride) {
     if (state.voiceActive) stopVoice();
     const text = fullVaporText();
+    if (!text) return null;
+    const brick = spawn3xsBrick({
+      text,
+      origin: state.voiceOrigin || "QC BOX",
+      trigger: (state.voiceTrigger || "VOICE").toUpperCase(),
+      chamber: "CHECK GLASS",
+      sealState: sealStateOverride || "sealed",
+      autoAction,
+    });
+    clearVapor();
+    return brick;
+  }
+
+  function spawn3xsBrick(opts) {
+    const text = String((opts && opts.text) || "").trim();
     if (!text) return null;
 
     const layer = document.getElementById("jcsBrickLayer");
@@ -3335,49 +3510,95 @@
     state.brickSeq += 1;
     const num = String(state.brickSeq).padStart(2, "0");
     const id = `brick_${Date.now()}_${num}`;
-    const origin = state.voiceOrigin || "QC BOX";
-    const trigger = (state.voiceTrigger || "VOICE").toUpperCase();
+    const origin = (opts && opts.origin) || "QC BOX";
+    const trigger = (opts && opts.trigger) || "VOICE";
+    const sealState = (opts && opts.sealState) === "partial" ? "partial" : "sealed";
+    const chamber = (opts && opts.chamber) || "CHECK GLASS";
+    const provisionalUuid = (opts && opts.uuid) || `3XS-${Math.random().toString(16).slice(2, 10).toUpperCase()}`;
 
     const r = root.getBoundingClientRect();
     const offset = ((state.brickSeq - 1) % 4) * 24;
-    const bw = Math.min(340, window.innerWidth - 24);
-    const startX = Math.max(12, Math.min(window.innerWidth - bw - 12, r.left - 30 - offset));
-    const startY = Math.max(16, Math.min(window.innerHeight - 210, r.top - 175 - offset));
+    const bw = Math.min(352, window.innerWidth - 24);
+    const startX = Math.max(12, Math.min(window.innerWidth - bw - 12, r.left - 34 - offset));
+    const startY = Math.max(16, Math.min(window.innerHeight - 230, r.top - 190 - offset));
 
     const el = document.createElement("div");
-    el.className = "jcs-brick";
+    el.className = `jcs-brick${sealState === "partial" ? " is-partial" : ""}`;
     el.dataset.brickId = id;
     el.style.left = `${Math.round(startX)}px`;
     el.style.top = `${Math.round(startY)}px`;
     el.innerHTML = `
       <div class="jcs-brick-head">
-        <span class="jcs-brick-tag">BRICK #${num} · ${escapeHtml(origin)} ⇐ ${escapeHtml(trigger)}</span>
+        <span class="jcs-brick-tag">JET TEXT .3xs #${num} · ${escapeHtml(origin)} ⇐ ${escapeHtml(trigger)}</span>
         <button type="button" class="jcs-ba" data-act="close" title="Unhook tube & close">✕</button>
+      </div>
+      <div class="jcs-brick-subbar">
+        <span class="jcs-brick-uuid">${escapeHtml(provisionalUuid)} · ${sealState === "partial" ? "PARTIAL SAVE" : "SEALED CONTINUITY"}</span>
+        <select class="jcs-brick-chamber" title="Plug .3xs cylinder into chamber">
+          <option value="CHECK GLASS"${chamber === "CHECK GLASS" ? " selected" : ""}>CHECK GLASS</option>
+          <option value="MAGIC MINION CYLINDER"${chamber === "MAGIC MINION CYLINDER" ? " selected" : ""}>MAGIC MINION</option>
+          <option value="MAGIC ROOM"${chamber === "MAGIC ROOM" ? " selected" : ""}>MAGIC ROOM</option>
+          <option value="CONDUIT"${chamber === "CONDUIT" ? " selected" : ""}>CONDUIT</option>
+        </select>
       </div>
       <textarea class="jcs-brick-body" spellcheck="false"></textarea>
       <div class="jcs-brick-reply"></div>
       <div class="jcs-brick-actions">
-        <button type="button" class="jcs-ba gold" data-act="agy" title="Ship brick to Antigravity">→ AGY</button>
-        <button type="button" class="jcs-ba" data-act="vox" title="Redirect brick into Vox Box / writer">→ VOX</button>
+        <button type="button" class="jcs-ba gold" data-act="agy" title="Ship .3xs brick to Antigravity">→ AGY</button>
+        <button type="button" class="jcs-ba" data-act="vox" title="Redirect .3xs brick into Vox Box / writer">→ VOX</button>
         <button type="button" class="jcs-ba" data-act="note" title="Log brick to QC Radio Notes">→ NOTE</button>
         <button type="button" class="jcs-ba" data-act="solo" title="Route brick to Solo-Tech">→ SOLO</button>
         <button type="button" class="jcs-ba" data-act="link" title="Link two bricks with a golden conduit tube">LINK</button>
+        <button type="button" class="jcs-ba gold" data-act="export3xs" title="Export portable .3xs cylinder (optional AES-256 key)">.3xs SAVE</button>
         <button type="button" class="jcs-ba" data-act="speak" title="Read brick aloud">🔊</button>
         <button type="button" class="jcs-ba" data-act="copy" title="Copy brick text">COPY</button>
-        <button type="button" class="jcs-ba" data-act="seal07" title="Seal SHA-256 to 07 Vault">07 SEAL</button>
+        <button type="button" class="jcs-ba" data-act="seal07" title="Full Seal SHA-256 to 07 Vault">07 SEAL</button>
       </div>
     `;
 
     const textarea = el.querySelector(".jcs-brick-body");
     const replyEl = el.querySelector(".jcs-brick-reply");
+    const uuidSpan = el.querySelector(".jcs-brick-uuid");
+    const chamberSel = el.querySelector(".jcs-brick-chamber");
     textarea.value = text;
     layer.appendChild(el);
 
-    const brick = { id, num, text, origin, trigger, el, textarea, replyEl, reply: "", busy: false, linkedTo: [] };
+    const brick = {
+      id,
+      num,
+      uuid: provisionalUuid,
+      sealState,
+      chamber,
+      text,
+      origin,
+      trigger,
+      el,
+      textarea,
+      replyEl,
+      reply: "",
+      busy: false,
+      linkedTo: [],
+    };
     state.bricks.push(brick);
-    clearVapor();
     playChime("brick");
     redrawTubes();
+
+    // Upgrade provisional UUID to full SHA-256 .3xs UUID immediately
+    if (!opts || !opts.uuid) {
+      generate3xsUuid(text).then((u) => {
+        brick.uuid = u;
+        if (uuidSpan) {
+          uuidSpan.textContent = `${u} · ${brick.sealState === "partial" ? "PARTIAL SAVE" : "SEALED CONTINUITY"}`;
+        }
+      }).catch(() => {});
+    }
+
+    chamberSel.addEventListener("change", () => {
+      brick.chamber = chamberSel.value;
+      brick.replyEl.classList.add("visible");
+      brick.replyEl.textContent = `CYLINDER PLUGGED INTO: ${brick.chamber}`;
+      playChime("link");
+    });
 
     // Drag brick anywhere -> SVG tubes stretch live!
     const head = el.querySelector(".jcs-brick-head");
@@ -3434,13 +3655,21 @@
           el.remove();
           redrawTubes();
         } else if (act === "agy") {
+          brick.sealState = "sealed";
+          el.classList.remove("is-partial");
+          if (uuidSpan) uuidSpan.textContent = `${brick.uuid} · SEALED CONTINUITY`;
           shipBrick(brick, "antigravity");
         } else if (act === "note") {
+          brick.sealState = "sealed";
+          el.classList.remove("is-partial");
+          if (uuidSpan) uuidSpan.textContent = `${brick.uuid} · SEALED CONTINUITY`;
           shipBrick(brick, "note");
         } else if (act === "solo") {
           shipBrick(brick, "solo-tech");
         } else if (act === "vox") {
           injectBrickIntoVox(brick);
+        } else if (act === "export3xs") {
+          exportBrickAs3xs(brick);
         } else if (act === "link") {
           if (state.linkingFromId === brick.id) {
             state.linkingFromId = null;
@@ -3449,20 +3678,24 @@
             state.bricks.forEach((x) => x.el.classList.remove("is-linking"));
             state.linkingFromId = brick.id;
             el.classList.add("is-linking");
-            setStatus(`LINK ARMED on Brick #${brick.num} — click another brick to weld tube`);
+            setStatus(`LINK ARMED on ${brick.uuid} — click another .3xs brick to weld tube`);
           }
         } else if (act === "speak") {
           speakText(gatherLinkedText(brick));
         } else if (act === "copy") {
           navigator.clipboard && navigator.clipboard.writeText(gatherLinkedText(brick));
           replyEl.classList.add("visible");
-          replyEl.textContent = "BRICK COPIED TO CLIPBOARD";
+          replyEl.textContent = "JET TEXT .3xs COPIED TO CLIPBOARD";
         } else if (act === "seal07") {
+          brick.sealState = "sealed";
+          el.classList.remove("is-partial");
+          if (uuidSpan) uuidSpan.textContent = `${brick.uuid} · SEALED CONTINUITY`;
           sealBrickToVault(brick);
         }
       });
     });
 
+    const autoAction = opts && opts.autoAction;
     if (autoAction === "antigravity" || autoAction === "note" || autoAction === "solo-tech") {
       shipBrick(brick, autoAction);
     } else if (autoAction === "vox") {
@@ -3760,12 +3993,13 @@
         <span id="jcsQcVaporTag">QC BOX · VOICE</span>
       </div>
       <div id="jcsQcVaporActions">
-        <button type="button" class="qc-va-btn seal" data-vact="seal">SEAL BRICK</button>
+        <button type="button" class="qc-va-btn gold" data-vact="partial" title="Partial Save -> enters continuity with open editability">PARTIAL .3xs</button>
+        <button type="button" class="qc-va-btn seal" data-vact="seal" title="Full Seal -> closes bottom rail into a portable Jet Text .3xs Cylinder">SEAL .3xs</button>
         <button type="button" class="qc-va-btn gold" data-vact="antigravity">→ AGY</button>
         <button type="button" class="qc-va-btn" data-vact="vox">→ VOX</button>
         <button type="button" class="qc-va-btn" data-vact="note">→ NOTE</button>
         <button type="button" class="qc-va-btn" data-vact="solo-tech">→ SOLO</button>
-        <button type="button" class="qc-va-btn dim" data-vact="clear">✕</button>
+        <button type="button" class="qc-va-btn dim" data-vact="clear" title="Discard unsealed vapor (zero continuity)">✕</button>
       </div>
     `;
     document.body.appendChild(vapor);
@@ -3777,10 +4011,12 @@
         if (act === "clear") {
           if (state.voiceActive) stopVoice();
           clearVapor();
+        } else if (act === "partial") {
+          sealVaporIntoBrick(null, "partial");
         } else if (act === "seal") {
-          sealVaporIntoBrick(null);
+          sealVaporIntoBrick(null, "sealed");
         } else {
-          sealVaporIntoBrick(act);
+          sealVaporIntoBrick(act, "sealed");
         }
       });
     });
@@ -3810,8 +4046,8 @@
         </div>
 
         <div class="qc-hint-strip">
-          <span>VOICE FLOATS ABOVE → ACTION SEALS BLACK BRICK + TUBE</span>
-          <span>R-CLICK = MIC</span>
+          <span>JET TEXT .3xs · OPEN BOTTOM UNTIL SAVED / SEALED</span>
+          <span>DROP .3xs = PLUG IN</span>
         </div>
 
         <div class="qc-pair-drawer" id="jcsQcPairDrawer">
@@ -3976,12 +4212,26 @@
       composer.classList.remove("dragover");
       const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       if (!file) return;
+      if (file.name.toLowerCase().endsWith(".3xs")) {
+        await import3xsFile(file);
+        return;
+      }
       try {
         const hash = await sha256Hex(await file.arrayBuffer());
         state.attachment = { name: file.name, sha256: hash };
         setStatus(`Attached ${file.name} (${hash.slice(0, 12)})`);
       } catch (_) {
         setStatus("Could not hash dropped file");
+      }
+    });
+
+    // Fresh-swipe .3xs drop straight onto the floating QC Orb too!
+    orb.addEventListener("dragover", (e) => { e.preventDefault(); });
+    orb.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file && file.name.toLowerCase().endsWith(".3xs")) {
+        await import3xsFile(file);
       }
     });
 
@@ -4053,7 +4303,8 @@
     open() { setOpen(true); },
     close() { setOpen(false); },
     isOpen() { return state.open; },
-    sealBrick(action) { return sealVaporIntoBrick(action || null); },
+    sealBrick(action, sealState) { return sealVaporIntoBrick(action || null, sealState || "sealed"); },
+    import3xs(file) { return import3xsFile(file); },
     _surface: {
       startPtt: () => startVoice("XBOX PAD"),
       stopPtt: () => stopVoice(),
