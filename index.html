@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JiminiCrikitS · Jet Text Vox Box · Public Fascia</title>
+  <title>JiminiCrikitS · JetTexS Vox Box · Public Fascia</title>
   <style>
     :root {
       --jet-0: #040507;
@@ -712,15 +712,37 @@
     html.jcs-seal-broken .facia-slab {
       filter: grayscale(1);
     }
+    /* Full-Screen Locked Ocular Pebble Hero (1 page up above intact JetTexS Vox Box fascia) */
+    .pebble-hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #090d12 0%, #040608 58%, #010204 100%);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .pebble-hero-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      touch-action: pan-y;
+    }
   </style>
 </head>
 <body>
+  <section class="pebble-hero-stage" id="pebbleHeroStage" aria-label="Ocular Pebble">
+    <canvas id="pebbleHeroCanvas"></canvas>
+  </section>
   <div class="facia-shell">
     <div class="facia-slab">
       <header class="facia-head">
         <div class="brand-group">
           <span class="brand-mark" data-jcs-keystone="1">J.C.S.</span>
-          <span class="brand-title">JiminiCrikitS · Jet Text Vox Box</span>
+          <span class="brand-title">JiminiCrikitS · JetTexS Vox Box</span>
           <span class="brand-sub">KEYSTONE ARCHIDONX · NEON PRINT · UNIVERSAL CONTROLS · IMMUTABLE SHA-256 REPOSITORY</span>
         </div>
         <div class="head-actions">
@@ -731,11 +753,11 @@
         </div>
       </header>
 
-      <!-- TOP MAIN STAGE: PUBLIC-FACING JET TEXT VOX BOX -->
-      <section class="vox-hero" aria-label="Jet Text Vox Box">
+      <!-- TOP MAIN STAGE: PUBLIC-FACING JetTexS VOX BOX -->
+      <section class="vox-hero" aria-label="JetTexS Vox Box">
         <div class="arch-strip">
           <div class="arch-stones" id="archStones"></div>
-          <span class="arch-readout" id="archReadout">KEYSTONE ARCHIDONX · JET TEXT VOX BOX · RIGHT-CLICK GLASS FOR NEON PRINT</span>
+          <span class="arch-readout" id="archReadout">KEYSTONE ARCHIDONX · JetTexS VOX BOX · RIGHT-CLICK GLASS FOR NEON PRINT</span>
         </div>
 
         <div class="pub-vox-stage" id="pubVoxStage">
@@ -769,8 +791,8 @@
                 <span class="ng-v">Drag-and-drop, Ctrl+V paste, or browse any file (images, text, JSON, code, audio, video, PDF). Everything stays 100% inside your local browser with an instant client-side SHA-256 fingerprint — zero uploads.</span>
               </div>
               <div class="ng-item">
-                <span class="ng-k">02 · UNIVERSAL VOICE POLES &amp; XBOX CONTROLLER</span>
-                <span class="ng-v">Click-and-hold (or touch-and-hold on Android) the glass to dictate live, OR click the hollow green glass lens in the corner for manual ON/OFF toggle. Standard USB/Bluetooth Xbox controllers also work: Hold LT/A (live voice), X (green lens), Y (hash &amp; copy), B (stop).</span>
+                <span class="ng-k">02 · UNIVERSAL VOICE POLES &amp; JetTexS MENU</span>
+                <span class="ng-v">Click-and-hold (or touch-and-hold on Android) the glass to dictate live, OR click the hollow green glass lens in the corner for manual ON/OFF toggle. Universal HID gamepads also work via the JetTexS Menu: Hold LT/A (live voice), X (green lens), Y (hash &amp; copy), B (stop).</span>
               </div>
               <div class="ng-item">
                 <span class="ng-k">03 · RIGHT-CLICK &amp; QUICK COMMANDS</span>
@@ -850,7 +872,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-06T15:30:41-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-07T16:36:44-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -860,7 +882,7 @@
   <script>
 /* =============================================================================
  * JiminiCrikitS (J.C.S.) — Dynamic Display & Auto-Aspect Engine
- * Shared across index.html (5x5 Vox Grid), blair-booth.html (.3x Vault), and ocular_form.html.
+ * Shared across index.html (5x5 Vox Grid), blair-booth.html (JetTexS Vault), and ocular_form.html.
  *
  * Handles extra-wide high-res touch displays (Dell 27"), 4K, 21:9, 32:9, 16:10, 4:3,
  * vertical/portrait displays, Pixel 10 mobile screens, and mini/floating windows.
@@ -1522,7 +1544,7 @@
         setNeonGuide(false);
       };
 
-      // Universal Dual-Pole Voice (Manual Hollow Green Glass-Lens + Click/Touch Hold + Xbox LT/A/X)
+      // Universal Dual-Pole Voice (Manual Hollow Green Glass-Lens + Click/Touch Hold + JetTexS Pad LT/A/X)
       let pubMicRec = null;
       let pubMicOn = false;
       let pubHoldTimer = null;
@@ -1606,8 +1628,8 @@
       window.addEventListener("load", () => {
         if (window.JCS_UNIVERSAL) {
           window.JCS_UNIVERSAL.registerSurface({
-            startPtt: () => startPubMic("XBOX PAD"),
-            stopPtt: () => { stopPubMic(); pubVoxStatus.textContent = "XBOX PAD RELEASED · READY"; },
+            startPtt: () => startPubMic("JetTexS PAD"),
+            stopPtt: () => { stopPubMic(); pubVoxStatus.textContent = "JetTexS PAD RELEASED · READY"; },
             toggleLens: () => pubVoxMicBtn.click(),
             transmit: () => document.getElementById("btnHashVox").click(),
             cancel: () => stopPubMic(),
@@ -1618,15 +1640,15 @@
   </script>
   <script>
 /* =============================================================================
- * JiminiCrikitS (J.C.S.) — Universal Xbox-Controller & Cross-OS Input Layer
+ * JiminiCrikitS (J.C.S.) — Universal JetTexS Control & Cross-OS Input Layer
  * (`jcs_universal_control.js`)
  *
- * Designed after the universal Xbox controller standard:
+ * Designed for seamless cross-device JetTexS control:
  *  - Works identically across Omarchy Linux, Dell Linux Mint, Windows, macOS,
  *    and Android (Pixel 10 Pro Fold).
  *  - Dual universal voice poles on every box:
- *      1) Live Pole: Click-and-Hold / Touch-and-Hold / Xbox Hold [LT] or [A]
- *      2) Manual Fallback: Hollow Green Glass-Lens Toggle / Xbox Tap [X]
+ *      1) Live Pole: Click-and-Hold / Touch-and-Hold / Pad Hold [LT] or [A]
+ *      2) Manual Fallback: Hollow Green Glass-Lens Toggle / Pad Tap [X]
  *  - Full HTML5 Gamepad API standard mapping for relative Vortex steering
  *    (Left Stick / D-Pad), analog tilt/scroll (Right Stick), Transmit [Y],
  *    Bounce-Back / Cancel [B], Layer/Room Switch [LB/RB], and QC Box [Menu].
@@ -1737,11 +1759,10 @@
       }
       #jcsGamepadLegend.open { display: block; }
       #jcsGamepadLegend h4 {
-        margin: 0 0 6px;
+        margin: 0 0 4px;
         color: #56d6a3;
         font-size: 11px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+        letter-spacing: 0.08em;
       }
       #jcsGamepadLegend .row {
         display: flex;
@@ -1762,8 +1783,8 @@
       pill = document.createElement("button");
       pill.id = "jcsGamepadPill";
       pill.type = "button";
-      pill.title = "Xbox / Universal Controller Connected — Click for bindings";
-      pill.innerHTML = `<span class="dot"></span><span id="jcsGpLabel">XBOX LINKED</span>`;
+      pill.title = "JetTexS Menu — Universal Controls Connected (Click for bindings)";
+      pill.innerHTML = `<span class="dot"></span><span id="jcsGpLabel">JetTexS Menu</span>`;
       pill.addEventListener("click", () => {
         state.legendOpen = !state.legendOpen;
         const leg = document.getElementById("jcsGamepadLegend");
@@ -1774,7 +1795,8 @@
       const leg = document.createElement("div");
       leg.id = "jcsGamepadLegend";
       leg.innerHTML = `
-        <h4>Universal Xbox · Numpad · F-Key Matrix</h4>
+        <h4>JetTexS Menu · Numpad · F-Key Matrix</h4>
+        <div style="font-size:9px;color:#8ba0ac;margin-bottom:6px;line-height:1.35;">Universal HID gamepad (Xbox-standard layout), Numpad spawn cylinder &amp; F-Key bindings</div>
         <div class="row"><span class="k">L-Stick / Numpad 8-4-6-2 / Arrows</span><span>Vortex Steer</span></div>
         <div class="row"><span class="k">Numpad 7-9-1-3 / 5</span><span>Diagonals / Center</span></div>
         <div class="row"><span class="k">R-Stick / Numpad + -</span><span>Tilt / Zoom / Scroll</span></div>
@@ -1797,8 +1819,8 @@
     pill.classList.toggle("visible", state.gamepadConnected);
     const lbl = document.getElementById("jcsGpLabel");
     if (lbl) {
-      const shortName = (state.gamepadId || "XBOX").slice(0, 18).toUpperCase();
-      lbl.textContent = state.pttHeld ? "PAD LIVE POLE ●" : `PAD: ${shortName}`;
+      const shortName = (state.gamepadId || "JetTexS").slice(0, 18);
+      lbl.textContent = state.pttHeld ? "JetTexS LIVE POLE ●" : `JetTexS Menu · ${shortName}`;
     }
   }
 
@@ -1888,7 +1910,7 @@
 
     if (!state.gamepadConnected || state.gamepadId !== gp.id) {
       state.gamepadConnected = true;
-      state.gamepadId = gp.id || "Xbox Controller";
+      state.gamepadId = gp.id || "JetTexS Controller";
       updatePill();
       dispatch("jcs:gamepad-status", { connected: true, id: state.gamepadId });
     }
@@ -1999,7 +2021,7 @@
 
   window.addEventListener("gamepadconnected", (e) => {
     state.gamepadConnected = true;
-    state.gamepadId = (e.gamepad && e.gamepad.id) || "Xbox Controller";
+    state.gamepadId = (e.gamepad && e.gamepad.id) || "JetTexS Controller";
     updatePill();
     startLoop();
   });
@@ -2238,6 +2260,960 @@
   } else {
     ensurePill();
   }
+})();
+
+  </script>
+  <script>
+/* =============================================================================
+ * JiminiCrikitS (J.C.S.) — Locked Non-Interactive Ocular Pebble Hero Display
+ * Mounted 1 viewport (100vw x 100vh) above the intact JetTexS Vox Box fascia.
+ * Exact Verified Locked Settings:
+ *   PEBBLE LOCK: ON | SPRING: ELASTIC | BOUNCE BACK: ON | GYRO: ON
+ *   VIEW TILT: 85° | DEPTH: 1.00 | FLOW: 2.00 | CHORDS: 20 | DIAL RING: 100%
+ *   GYRO SIZE: 44% | TORUS SCALE: 100% | TORUS TILT: 70° | ZENITH CHARGE: 59%
+ *   HORIZON ROLL: 0° | X-FACTOR PINK: 30% | LENS / GLOBE: 100% (GLOBE)
+ *   LAYERS ON: Crosshairs & Hollow Black Globe (100%) + Ocular Form 3-6-9 (96%)
+ * ============================================================================= */
+(() => {
+  const stage = document.getElementById("pebbleHeroStage");
+  const canvas = document.getElementById("pebbleHeroCanvas");
+  if (!stage || !canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const PHI = 1.61803398875;
+  const INV_PHI = 1 / PHI;
+  const SQRT2 = Math.SQRT2;
+  const SQRT3 = Math.sqrt(3);
+
+  const LOCKED = Object.freeze({
+    pebbleLock: true,
+    springElastic: true,
+    bounceBack: true,
+    gyroOn: true,
+    polarity: 1,
+    viewTiltDeg: 85,
+    depth: 1.00,
+    flowSpeed: 2.00,
+    chords: 20,
+    dialRing: 1.00,
+    gyroSize: 0.44,
+    torusScale: 1.00,
+    torusTiltDeg: 70,
+    zenithCharge: 0.59,
+    horizonRollDeg: 0,
+    xFactorPink: 0.30,
+    pebbleRadius: 100,
+    crosshairAlpha: 1.00,
+    ocular369Alpha: 0.96
+  });
+
+  const trailCanvas = document.createElement("canvas");
+  const trailCtx = trailCanvas.getContext("2d");
+
+  let dpr = Math.min(2, window.devicePixelRatio || 1);
+  let cw = 1, ch = 1;
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cw = Math.max(1, stage.clientWidth || window.innerWidth);
+    ch = Math.max(1, stage.clientHeight || window.innerHeight);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    trailCanvas.width = Math.round(cw * dpr);
+    trailCanvas.height = Math.round(ch * dpr);
+    trailCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let torusYaw = 0;
+  let ocular369Heat = 0.0;
+  let opalGreenGlow = 0.0;
+  let opalTeslaSurge = 0.0;
+  let opalTeslaAge = 0.0;
+  let opalTeslaSeed = 0.42;
+  let opalDischargeEq = "zenith_pocket_reach";
+  let swarmDisperse = 0.0;
+
+  const SEEKER_EQUATIONS = {
+    runWeights: {
+      agile_run:         0.28,
+      dive_graze:        0.22,
+      tight_pocket_spin: 0.14,
+      pocket_fig8:       0.14,
+      levitate_freeze:   0.12,
+      dive_pocket:       0.10
+    },
+    hoverWeights: {
+      tight_pocket_spin:  0.26,
+      pocket_fig8:        0.22,
+      agile_run:          0.22,
+      pole_shoot_through: 0.15,
+      hover_to_6:         0.15
+    },
+    dischargeWeights: {
+      zenith_pocket_reach:       0.76,
+      pocket_spark_leap:         0.16,
+      pocket_micro_tessellation: 0.08
+    },
+    params: {
+      polePull: 0.045,
+      tightSpinRate: 4.65,
+      fig8Rate: 2.95,
+      pocketRadiusMul: 1.75,
+      surgeDecayEarly: 0.18,
+      surgeDecayLate: 0.28
+    },
+    pickWeighted(table) {
+      const entries = Object.entries(table).filter(([, w]) => w > 0);
+      const total = entries.reduce((acc, [, w]) => acc + w, 0) || 1;
+      let r = Math.random() * total;
+      for (const [key, w] of entries) {
+        r -= w;
+        if (r <= 0) return key;
+      }
+      return entries[0] ? entries[0][0] : "agile_run";
+    },
+    trigger(eqName, dischargeEq) {
+      const S = ocular369Seeker;
+      const rNow = Math.hypot(S.nx, S.ny, S.nz);
+      if (dischargeEq) opalDischargeEq = dischargeEq;
+      if (eqName === "pole_shoot_through") {
+        const inv = 1 / Math.max(0.08, rNow);
+        S.vx = -S.nx * inv * 4.25; S.vy = -S.ny * inv * 4.25; S.vz = -S.nz * inv * 4.25;
+        S.launchPierced = false; S.mode = "launch_through_opal"; S.timer = 1.15;
+      } else if (eqName === "hover_to_6") {
+        S.mode = "hover_to_6"; S.timer = 2.4;
+      } else if (eqName === "tight_pocket_spin") {
+        S.orbitPhase = Math.atan2(S.ny, S.nx); S.orbitDir = Math.random() < 0.5 ? 1 : -1;
+        S.orbitIncl = (Math.random() - 0.5) * 1.35; S.mode = "tight_pocket_spin"; S.timer = 1.8 + Math.random() * 1.4;
+      } else if (eqName === "pocket_fig8") {
+        S.orbitPhase = Math.atan2(S.ny, S.nx); S.orbitDir = Math.random() < 0.5 ? 1 : -1;
+        S.orbitIncl = (Math.random() - 0.5) * 1.25; S.mode = "pocket_fig8"; S.timer = 2.4 + Math.random() * 1.8;
+      } else if (eqName === "levitate_freeze") {
+        S.mode = "levitate_freeze"; S.timer = 1.2 + Math.random() * 2.0;
+      } else if (eqName === "dive_graze") {
+        S.mode = "dive_graze"; S.timer = 2.2;
+      } else if (eqName === "dive_pocket") {
+        S.mode = "dive_pocket"; S.timer = 2.0;
+      } else {
+        S.orbitPhase = Math.atan2(S.ny, S.nx);
+        S.runStyle = Math.random() < 0.62 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+        S.orbitDir = Math.random() > 0.35 ? S.orbitDir : -S.orbitDir;
+        S.orbitIncl = (Math.random() - 0.5) * 1.45;
+        S.speedTarget = 1.78 + Math.random() * 0.48;
+        S.mode = "agile_run"; S.timer = 6.0 + Math.random() * 3.8;
+      }
+    }
+  };
+
+  const ocular369Sparks = [];
+  const ocular369Beacons = Array.from({ length: 6 }, (_, i) => {
+    const ratios = [PHI, SQRT2 + 1, SQRT3 + 0.5, PHI * PHI, INV_PHI + 2, SQRT2 * PHI];
+    return {
+      u: (i * 2.399963) % (Math.PI * 2),
+      v: (i * 1.17) % (Math.PI * 2),
+      du: (0.008 + (i % 5) * 0.0017) * (i % 2 === 0 ? 1 : -1),
+      dv: 0.013 * ratios[i % ratios.length],
+      color: "#56d6a3",
+      r: 4.0,
+      lastSpark: 0
+    };
+  });
+
+  const ocular369Seeker = {
+    nx: 1.06, ny: -0.24, nz: 0.10,
+    vx: -0.36, vy: -1.52, vz: 0.22,
+    mode: "agile_run",
+    timer: 3.4,
+    runStyle: 0,
+    orbitDir: 1,
+    orbitIncl: 0.36,
+    orbitPhase: 0.2,
+    speedTarget: 1.78,
+    emergeAng: 0,
+    launchPierced: false,
+    flicker: 0,
+    visible: true,
+    leadAng: 0,
+    leadSpeed: 1.55,
+    lastPx: null, lastPy: null,
+    x: 0, y: 0, color: "#c7a659", r: 5.8
+  };
+
+  function projOcularToroidal(u, v, R_eq, cx, cy, tiltRad, yw, flat, clearance = 0.38, lens = 0.24, rScale = 1.0) {
+    const R_eff = R_eq * rScale;
+    const R_maj = R_eff * (0.5 + clearance * 0.5);
+    const r_min = R_eff * (0.5 - clearance * 0.5);
+    const rho = R_maj + r_min * Math.cos(v);
+    const x0 = rho * Math.cos(u + yw);
+    const z0 = rho * Math.sin(u + yw);
+    const y0 = -r_min * 1.42 * Math.sin(v) * (flat ? 0.56 : 1.0) * LOCKED.polarity;
+    const cT = Math.cos(tiltRad), sT = Math.sin(tiltRad);
+    const y1 = y0 * cT - z0 * sT;
+    const z1 = y0 * sT + z0 * cT;
+    const p = 720 / (720 - z1);
+    let dx = x0 * p, dy = y1 * p;
+    const rE = R_eq * lens;
+    if (rE > 0) {
+      const d = Math.hypot(dx, dy);
+      const lensed = 0.5 * (d + Math.hypot(d, 2 * rE));
+      if (d > 1e-4) { const k = lensed / d; dx *= k; dy *= k; }
+      else { dx = rE * Math.cos(u + yw); dy = rE * Math.sin(u + yw); }
+    }
+    return { x: cx + dx, y: cy + dy, z: z1, s: p };
+  }
+
+  function projOcularBaseFloor(ang, R_base, yFloor, cx, cy, tiltRad, yw) {
+    const x0 = R_base * Math.cos(ang + yw);
+    const z0 = R_base * Math.sin(ang + yw);
+    const fTilt = Math.max(0.32, Math.min(0.54, Math.abs(tiltRad) * 0.55 + 0.24));
+    const cT = Math.cos(fTilt), sT = Math.sin(fTilt);
+    const y1 = yFloor * cT * LOCKED.polarity + z0 * sT;
+    const z1 = -yFloor * sT + z0 * cT;
+    const p = 720 / (720 - z1);
+    return { x: cx + x0 * p, y: cy + y1 * p, z: z1, s: p };
+  }
+
+  function drawOcularOpalNode(x, y, rad, elapsed) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (opalTeslaSurge > 0.015) {
+      const pulse = 0.90 + 0.10 * Math.sin(elapsed * 16.0);
+      const sAmt = Math.min(1.0, opalTeslaSurge * pulse);
+      const tR = rad * (2.6 + sAmt * 2.0);
+      const tGlow = ctx.createRadialGradient(0, 0, rad * 0.15, 0, 0, tR);
+      tGlow.addColorStop(0.0, `rgba(226, 242, 255, ${(0.48 * sAmt).toFixed(3)})`);
+      tGlow.addColorStop(0.32, `rgba(112, 206, 255, ${(0.30 * sAmt).toFixed(3)})`);
+      tGlow.addColorStop(0.64, `rgba(150, 88, 255, ${(0.16 * sAmt).toFixed(3)})`);
+      tGlow.addColorStop(1.0, "rgba(120, 62, 230, 0.0)");
+      ctx.fillStyle = tGlow;
+      ctx.beginPath(); ctx.arc(0, 0, tR, 0, Math.PI * 2); ctx.fill();
+    }
+    if (opalGreenGlow > 0.02) {
+      const gR = rad * (2.6 + opalGreenGlow * 1.8);
+      const gGlow = ctx.createRadialGradient(0, 0, rad * 0.4, 0, 0, gR);
+      gGlow.addColorStop(0.0, `rgba(74, 255, 178, ${(0.72 * opalGreenGlow).toFixed(3)})`);
+      gGlow.addColorStop(0.45, `rgba(52, 245, 163, ${(0.34 * opalGreenGlow).toFixed(3)})`);
+      gGlow.addColorStop(1.0, "rgba(52, 245, 163, 0.0)");
+      ctx.fillStyle = gGlow;
+      ctx.beginPath(); ctx.arc(0, 0, gR, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2);
+    const baseG = ctx.createRadialGradient(-rad * 0.3, -rad * 0.3, rad * 0.08, 0, 0, rad);
+    baseG.addColorStop(0.0, opalTeslaSurge > 0.16 ? "#4eb8ec" : (opalGreenGlow > 0.15 ? "#1b4434" : "#1c222d"));
+    baseG.addColorStop(0.5, opalTeslaSurge > 0.16 ? "#211142" : "#06080d");
+    baseG.addColorStop(1.0, "#000000");
+    ctx.fillStyle = baseG; ctx.fill();
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, rad * 0.92, 0, Math.PI * 2); ctx.clip();
+    const fire = ["#34f5a3", "#4cd4ff", "#c46bff", "#ff5ec8", "#ffd466", "#58ffda"];
+    fire.forEach((col, i) => {
+      const ang = elapsed * (0.85 + i * 0.16) + i * (Math.PI / 3) + torusYaw * 0.6;
+      const fx = Math.cos(ang) * rad * 0.38, fy = Math.sin(ang) * rad * 0.36;
+      const fr = rad * (0.48 + 0.12 * Math.sin(elapsed * 2.0 + i));
+      const fg = ctx.createRadialGradient(fx, fy, 0.2, fx, fy, fr);
+      fg.addColorStop(0.0, col); fg.addColorStop(1.0, "rgba(0,0,0,0)");
+      ctx.globalAlpha = 0.65;
+      ctx.fillStyle = fg;
+      ctx.beginPath(); ctx.arc(fx, fy, fr, 0, Math.PI * 2); ctx.fill();
+    });
+    if (opalGreenGlow > 0.04) {
+      ctx.globalAlpha = Math.min(0.85, opalGreenGlow * 0.78);
+      ctx.fillStyle = "#4affb2";
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.85, 0, Math.PI * 2); ctx.fill();
+    }
+    if (opalTeslaSurge > 0.04) {
+      ctx.globalAlpha = Math.min(0.88, opalTeslaSurge * 0.82);
+      const innerT = ctx.createRadialGradient(0, 0, 0.2, 0, 0, rad * 0.9);
+      innerT.addColorStop(0.0, "#eef9ff");
+      innerT.addColorStop(0.5, "#6dd4ff");
+      innerT.addColorStop(1.0, "rgba(154, 82, 255, 0.3)");
+      ctx.fillStyle = innerT;
+      ctx.beginPath(); ctx.arc(0, 0, rad * 0.86, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.92)";
+    ctx.lineWidth = 1.25; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawOpalGPocketDischarge(cx, cy, opalRad, nowSec, pass, vPts) {
+    if (opalTeslaSurge <= 0.012) return;
+    const surge = opalTeslaSurge;
+    const pocketR = opalRad * (1.85 + surge * 1.75);
+    const spinY = nowSec * 1.15 + opalTeslaSeed;
+    const spinX = 0.50 + Math.sin(nowSec * 0.75 + opalTeslaSeed) * 0.24;
+    const cY = Math.cos(spinY), sY = Math.sin(spinY);
+    const cX = Math.cos(spinX), sX = Math.sin(spinX);
+
+    const proj3D = (x, y, z) => {
+      const x1 = x * cY - z * sY;
+      const z1 = x * sY + z * cY;
+      const y2 = y * cX - z1 * sX;
+      const z2 = y * sX + z1 * cX;
+      const p = 180 / (180 - z2);
+      return { x: cx + x1 * p, y: cy + y2 * p, z: z2, s: p };
+    };
+
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    if (pass === "back") {
+      const hazeR = opalRad * (2.8 + surge * 2.1 + Math.min(1.2, opalTeslaAge * 0.45));
+      const haze = ctx.createRadialGradient(cx, cy, opalRad * 0.2, cx, cy, hazeR);
+      haze.addColorStop(0.00, `rgba(226, 244, 255, ${(0.28 * surge).toFixed(3)})`);
+      haze.addColorStop(0.28, `rgba(116, 210, 255, ${(0.22 * surge).toFixed(3)})`);
+      haze.addColorStop(0.58, `rgba(148, 86, 255, ${(0.14 * surge).toFixed(3)})`);
+      haze.addColorStop(0.84, `rgba(122, 68, 232, ${(0.05 * surge).toFixed(3)})`);
+      haze.addColorStop(1.00, "rgba(110, 56, 220, 0.0)");
+      ctx.fillStyle = haze;
+      ctx.beginPath(); ctx.arc(cx, cy, hazeR, 0, Math.PI * 2); ctx.fill();
+
+      if (opalTeslaAge < 1.15) {
+        const pT = Math.min(1.0, opalTeslaAge / 1.15);
+        const pAlpha = Math.pow(1.0 - pT, 1.55) * surge;
+        const pulseR = opalRad * (1.05 + pT * 3.15);
+        ctx.strokeStyle = `rgba(198, 234, 255, ${(0.30 * pAlpha).toFixed(3)})`;
+        ctx.lineWidth = 0.85 * (1.0 - pT * 0.45);
+        ctx.beginPath(); ctx.arc(cx, cy, pulseR, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+
+    const chargeDelay = Math.min(1.0, Math.max(0.0, (opalTeslaAge - 0.05) / 0.25));
+    if (chargeDelay > 0.02) {
+      const arcCount = 9;
+      for (let i = 0; i < arcCount; i++) {
+        const phase = i * 2.39996 + opalTeslaSeed;
+        const flick = 0.5 + 0.5 * Math.sin(nowSec * (14 + (i % 4) * 3.6) + i * 2.9);
+        if (flick < 0.24 && surge < 0.50) continue;
+
+        const th1 = phase + Math.sin(nowSec * 1.2 + i) * 0.42;
+        const ph1 = Math.acos(Math.max(-0.92, Math.min(0.92, Math.sin(i * 1.618 + nowSec * 0.65))));
+        const th2 = th1 + 0.88 + (i % 3) * 0.30;
+        const ph2 = ph1 + (i % 2 === 0 ? 0.48 : -0.48);
+
+        const r1 = opalRad * (0.76 + (i % 3) * 0.28);
+        const r2 = pocketR * (0.64 + 0.34 * flick);
+        const a3 = { x: r1 * Math.sin(ph1) * Math.cos(th1), y: r1 * Math.cos(ph1), z: r1 * Math.sin(ph1) * Math.sin(th1) };
+        const b3 = { x: r2 * Math.sin(ph2) * Math.cos(th2), y: r2 * Math.cos(ph2), z: r2 * Math.sin(ph2) * Math.sin(th2) };
+
+        const waveBend = Math.sin(nowSec * 11.0 + i * 2.1) * opalRad * 0.24;
+        const m3 = {
+          x: (a3.x + b3.x) * 0.56 + waveBend + (Math.random() - 0.5) * opalRad * 0.16,
+          y: (a3.y + b3.y) * 0.56 - waveBend * 0.7 + (Math.random() - 0.5) * opalRad * 0.16,
+          z: (a3.z + b3.z) * 0.56 + (Math.random() - 0.5) * opalRad * 0.18
+        };
+        const pA = proj3D(a3.x, a3.y, a3.z);
+        const pM = proj3D(m3.x, m3.y, m3.z);
+        const pB = proj3D(b3.x, b3.y, b3.z);
+        const avgZ = (pA.z + pM.z + pB.z) / 3;
+
+        if (pass === "back" && avgZ >= 0) continue;
+        if (pass === "front" && avgZ < 0) continue;
+
+        const depthFade = avgZ < 0 ? 0.55 : 0.92;
+        const e = surge * chargeDelay * (0.48 + 0.52 * flick) * depthFade;
+
+        ctx.strokeStyle = `rgba(154, 88, 255, ${(e * 0.36).toFixed(3)})`;
+        ctx.lineWidth = (1.45 * pM.s) * (0.65 + surge * 0.3);
+        ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.quadraticCurveTo(pM.x, pM.y, pB.x, pB.y); ctx.stroke();
+
+        ctx.strokeStyle = `rgba(116, 214, 255, ${(e * 0.58).toFixed(3)})`;
+        ctx.lineWidth = 0.72 * pM.s;
+        ctx.stroke();
+
+        if (e > 0.32) {
+          ctx.strokeStyle = `rgba(236, 248, 255, ${(e * 0.68).toFixed(3)})`;
+          ctx.lineWidth = 0.38 * pM.s;
+          ctx.stroke();
+        }
+      }
+
+      if (pass === "front" && vPts && vPts.length >= 10) {
+        const maxReach = opalRad * (2.35 + surge * 1.45);
+        for (let k = 0; k < 3; k++) {
+          const anchor = [3, 6, 9][k];
+          const tgt = vPts[anchor];
+          if (!tgt) continue;
+          const flick = 0.5 + 0.5 * Math.sin(nowSec * (15 + k * 4.1) + opalTeslaSeed + k * 2.1);
+          if (flick < 0.38) continue;
+          const ang = Math.atan2(tgt.y - cy, tgt.x - cx);
+          const reach = maxReach * (0.60 + 0.40 * flick);
+          const sX0 = cx + Math.cos(ang) * opalRad * 0.85;
+          const sY0 = cy + Math.sin(ang) * opalRad * 0.85;
+          const perpX = -Math.sin(ang), perpY = Math.cos(ang);
+          const sway = Math.sin(nowSec * 9.5 + k * 1.9) * opalRad * 0.28;
+          const mX = cx + Math.cos(ang) * (reach * 0.55) + perpX * sway;
+          const mY = cy + Math.sin(ang) * (reach * 0.55) + perpY * sway;
+          const eX = cx + Math.cos(ang) * reach + perpX * (sway * 0.45);
+          const eY = cy + Math.sin(ang) * reach + perpY * (sway * 0.45);
+          const e = surge * chargeDelay * (0.38 + 0.52 * flick);
+
+          const wGrad = ctx.createLinearGradient(sX0, sY0, eX, eY);
+          wGrad.addColorStop(0.0, `rgba(154, 88, 255, ${(e * 0.42).toFixed(3)})`);
+          wGrad.addColorStop(0.55, `rgba(116, 214, 255, ${(e * 0.34).toFixed(3)})`);
+          wGrad.addColorStop(1.0, "rgba(116, 214, 255, 0.0)");
+          ctx.strokeStyle = wGrad;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath(); ctx.moveTo(sX0, sY0); ctx.quadraticCurveTo(mX, mY, eX, eY); ctx.stroke();
+
+          const coreGrad = ctx.createLinearGradient(sX0, sY0, eX, eY);
+          coreGrad.addColorStop(0.0, `rgba(236, 248, 255, ${(e * 0.62).toFixed(3)})`);
+          coreGrad.addColorStop(0.65, `rgba(128, 222, 255, ${(e * 0.36).toFixed(3)})`);
+          coreGrad.addColorStop(1.0, "rgba(128, 222, 255, 0.0)");
+          ctx.strokeStyle = coreGrad;
+          ctx.lineWidth = 0.48;
+          ctx.stroke();
+        }
+      }
+
+      if (pass === "front" && opalDischargeEq === "pocket_micro_tessellation") {
+        const rings = 2, segs = 6;
+        const ringPts = [];
+        for (let ri = 1; ri <= rings; ri++) {
+          const rr = opalRad * (1.25 + ri * (0.85 + surge * 0.55));
+          const pts = [];
+          for (let s = 0; s < segs; s++) {
+            const a = (s / segs) * Math.PI * 2 + ri * (Math.PI / segs) + opalTeslaSeed + nowSec * 0.32;
+            pts.push(proj3D(Math.cos(a) * rr, Math.sin(a) * rr * 0.88, Math.sin(a * 2 + ri) * rr * 0.35));
+          }
+          ringPts.push(pts);
+        }
+        const tE = surge * chargeDelay * 0.48;
+        ctx.strokeStyle = `rgba(154, 88, 255, ${(tE * 0.42).toFixed(3)})`;
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        for (let ri = 0; ri < rings; ri++) {
+          const pts = ringPts[ri];
+          for (let s = 0; s < segs; s++) {
+            const p1 = pts[s], p2 = pts[(s + 1) % segs];
+            ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+            if (ri === 1) {
+              const pa = ringPts[0][s], pb = ringPts[0][(s + 1) % segs];
+              ctx.moveTo(pa.x, pa.y); ctx.lineTo(p1.x, p1.y);
+              ctx.moveTo(pb.x, pb.y); ctx.lineTo(p1.x, p1.y);
+            }
+          }
+        }
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(130, 224, 255, ${(tE * 0.62).toFixed(3)})`;
+        ctx.lineWidth = 0.52;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawOcularForm369Layer(cx, cy, U, w, h, now, nowSec) {
+    const R_eq = U * 0.88 * LOCKED.torusScale;
+    const R_base = R_eq * 1.04;
+    const yFloor = R_eq * 0.52;
+    const tiltRad = ((LOCKED.torusTiltDeg - 46) * Math.PI) / 180;
+    const flat = false;
+
+    trailCtx.globalCompositeOperation = "destination-out";
+    trailCtx.fillStyle = "rgba(0,0,0,0.09)";
+    trailCtx.fillRect(0, 0, trailCanvas.width, trailCanvas.height);
+    trailCtx.globalCompositeOperation = "source-over";
+
+    const vPts = [];
+    for (let d = 1; d <= 9; d++) {
+      const a = ((d - 1) / 9) * Math.PI * 2 - Math.PI / 2;
+      vPts[d] = projOcularBaseFloor(a, R_base, yFloor, cx, cy, tiltRad, torusYaw * 0.5);
+    }
+    ctx.strokeStyle = "rgba(86, 214, 163, 0.24)";
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    [1, 2, 4, 8, 7, 5, 1].forEach((n, idx) => idx ? ctx.lineTo(vPts[n].x, vPts[n].y) : ctx.moveTo(vPts[n].x, vPts[n].y));
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(199, 166, 89, 0.62)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    [3, 6, 9, 3].forEach((n, idx) => idx ? ctx.lineTo(vPts[n].x, vPts[n].y) : ctx.moveTo(vPts[n].x, vPts[n].y));
+    ctx.stroke();
+
+    for (let d = 1; d <= 9; d++) {
+      const p = vPts[d], hi = d === 3 || d === 6 || d === 9;
+      ctx.beginPath(); ctx.arc(p.x, p.y, (hi ? 9.8 : 6.6) * p.s, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(4, 6, 9, 0.78)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#c7a659" : "rgba(86, 214, 163, 0.54)";
+      ctx.lineWidth = hi ? 1.35 : 1.0; ctx.stroke();
+      ctx.fillStyle = hi ? "#c7a659" : "rgba(126, 216, 178, 0.82)";
+      ctx.font = `600 ${Math.round((hi ? 9.5 : 7.8) * p.s)}px monospace`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(d), p.x, p.y + 0.5);
+    }
+
+    const drawList = [];
+    const S = ocular369Seeker;
+    const dtS = 0.016 * LOCKED.flowSpeed;
+    const globinNormR = 1.18;
+    const dead6Y = 0.54;
+    const dead6Z = 0.56;
+    S.flicker = Math.max(0, S.flicker * 0.90);
+
+    const steerZeroMass = (desX, desY, desZ, spd, agility) => {
+      const dLen = Math.hypot(desX, desY, desZ) || 1;
+      const ux = desX / dLen, uy = desY / dLen, uz = desZ / dLen;
+      const vLen = Math.hypot(S.vx, S.vy, S.vz);
+      const curX = vLen > 0.001 ? S.vx / vLen : ux;
+      const curY = vLen > 0.001 ? S.vy / vLen : uy;
+      const curZ = vLen > 0.001 ? S.vz / vLen : uz;
+      const blend = 1 - Math.exp(-agility * dtS);
+      let bx = curX + (ux - curX) * blend;
+      let by = curY + (uy - curY) * blend;
+      let bz = curZ + (uz - curZ) * blend;
+      const bLen = Math.hypot(bx, by, bz) || 1;
+      const nextSpd = vLen + (spd - vLen) * (1 - Math.exp(-7.5 * dtS));
+      S.vx = (bx / bLen) * nextSpd;
+      S.vy = (by / bLen) * nextSpd;
+      S.vz = (bz / bLen) * nextSpd;
+    };
+
+    S.timer -= dtS;
+    const rNow = Math.hypot(S.nx, S.ny, S.nz);
+
+    if (S.mode === "agile_run") {
+      const rSphere = globinNormR * 0.98;
+      S.orbitPhase += dtS * (S.runStyle === 1 ? 1.52 : 1.34) * S.orbitDir;
+      let tx, ty, tz, agility;
+      if (S.runStyle === 0) {
+        const th = S.orbitPhase;
+        const latWave = Math.sin(th * INV_PHI + S.orbitIncl * 2.0) * 1.02 + Math.cos(th * 0.37) * 0.28;
+        const rSurf = rSphere * (0.94 + 0.09 * Math.sin(th * 0.5));
+        const cLat = Math.cos(latWave);
+        tx = Math.cos(th) * cLat * rSurf;
+        ty = Math.sin(latWave) * rSurf * 0.92;
+        tz = Math.sin(th) * cLat * rSurf * 0.82;
+        agility = 6.6;
+      } else if (S.runStyle === 1) {
+        const p = S.orbitPhase;
+        tx = Math.cos(p) * rSphere * 0.96;
+        ty = Math.sin(p * 1.5) * rSphere * 0.80;
+        tz = Math.sin(p * 0.85 + 0.6) * rSphere * 0.48;
+        agility = 8.4;
+      } else {
+        const p = S.orbitPhase * 0.90;
+        tx = Math.sin(p) * rSphere * 1.00;
+        ty = Math.sin(p * 2.0) * 0.56 * rSphere;
+        tz = Math.cos(p) * rSphere * 0.54 * Math.sin(S.orbitIncl || 0.55);
+        agility = 7.8;
+      }
+      let dx = tx - S.nx, dy = ty - S.ny, dz = tz - S.nz;
+      if (rNow < 0.30) {
+        const invR = 1 / Math.max(0.04, rNow);
+        dx += (S.nx * invR * 0.42) - (S.ny * invR * 0.55 * S.orbitDir);
+        dy += (S.ny * invR * 0.42) + (S.nx * invR * 0.55 * S.orbitDir);
+      }
+      steerZeroMass(dx, dy, dz, S.speedTarget, agility);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (S.timer <= 0) SEEKER_EQUATIONS.trigger(SEEKER_EQUATIONS.pickWeighted(SEEKER_EQUATIONS.runWeights));
+    } else if (S.mode === "tight_pocket_spin") {
+      S.orbitPhase += dtS * SEEKER_EQUATIONS.params.tightSpinRate * S.orbitDir;
+      const tightR = 0.24 + 0.08 * Math.sin(S.orbitPhase * 0.7);
+      const tx = Math.cos(S.orbitPhase) * tightR;
+      const ty = Math.sin(S.orbitPhase) * tightR * Math.cos(S.orbitIncl);
+      const tz = Math.sin(S.orbitPhase) * tightR * Math.sin(S.orbitIncl);
+      steerZeroMass(tx - S.nx, ty - S.ny, tz - S.nz, 2.35, 13.5);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (S.timer <= 0) {
+        const nextR = Math.random();
+        if (nextR < 0.30) SEEKER_EQUATIONS.trigger("pocket_fig8");
+        else if (nextR < 0.46) SEEKER_EQUATIONS.trigger("levitate_freeze");
+        else {
+          const outA = Math.atan2(S.vy, S.vx);
+          S.vx = Math.cos(outA) * 2.45; S.vy = Math.sin(outA) * 2.45;
+          S.mode = "emerge_radial"; S.timer = 1.25;
+        }
+      }
+    } else if (S.mode === "pocket_fig8") {
+      S.orbitPhase += dtS * SEEKER_EQUATIONS.params.fig8Rate * S.orbitDir;
+      const p = S.orbitPhase;
+      const tx = Math.sin(p) * 0.46;
+      const ty = Math.sin(p * 2.0) * 0.28;
+      const tz = Math.cos(p) * 0.34 * Math.cos(S.orbitIncl * 0.5);
+      let dx = tx - S.nx, dy = ty - S.ny, dz = tz - S.nz;
+      if (rNow < 0.14) {
+        const invR = 1 / Math.max(0.04, rNow);
+        dx += S.nx * invR * 0.35; dy += S.ny * invR * 0.35;
+      }
+      steerZeroMass(dx, dy, dz, 2.15, 12.0);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (S.timer <= 0) {
+        const nextR = Math.random();
+        if (nextR < 0.25) SEEKER_EQUATIONS.trigger("tight_pocket_spin");
+        else if (nextR < 0.40) SEEKER_EQUATIONS.trigger("pole_shoot_through");
+        else SEEKER_EQUATIONS.trigger("agile_run");
+      }
+    } else if (S.mode === "levitate_freeze") {
+      S.vx *= 0.84; S.vy *= 0.84; S.vz *= 0.84;
+      const invR = 1 / Math.max(0.12, rNow);
+      const pull = SEEKER_EQUATIONS.params.polePull;
+      S.vx += (-S.nx * invR * pull + Math.cos(nowSec * 1.9 + S.orbitPhase) * 0.04) * dtS;
+      S.vy += (-S.ny * invR * pull + Math.sin(nowSec * 2.3 + S.orbitPhase) * 0.04) * dtS;
+      S.vz += (-S.nz * invR * pull + Math.sin(nowSec * 1.5) * 0.03) * dtS;
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (S.timer <= 0) SEEKER_EQUATIONS.trigger(SEEKER_EQUATIONS.pickWeighted(SEEKER_EQUATIONS.hoverWeights));
+    } else if (S.mode === "hover_to_6") {
+      const dx = 0 - S.nx, dy = dead6Y - S.ny, dz = dead6Z - S.nz;
+      const dist6 = Math.hypot(dx, dy, dz);
+      const hoverSpd = Math.min(1.55, Math.max(0.16, dist6 * 2.65));
+      if (dist6 > 0.024 && S.timer > 0) {
+        S.vx = (dx / dist6) * hoverSpd; S.vy = (dy / dist6) * hoverSpd; S.vz = (dz / dist6) * hoverSpd;
+        S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      } else {
+        S.nx = 0; S.ny = dead6Y; S.nz = dead6Z; S.vx = 0; S.vy = 0; S.vz = 0;
+        S.mode = "poise_6"; S.timer = 0.62 + Math.random() * 0.28;
+      }
+      S.visible = true;
+    } else if (S.mode === "poise_6") {
+      S.nx = 0; S.ny = dead6Y; S.nz = dead6Z; S.vx = 0; S.vy = 0; S.vz = 0;
+      S.visible = true;
+      if (S.timer <= 0) {
+        const dLen = Math.hypot(dead6Y, dead6Z) || 1;
+        S.mode = "launch_through_opal"; S.launchPierced = false;
+        S.vx = 0; S.vy = -(dead6Y / dLen) * 4.4; S.vz = -(dead6Z / dLen) * 4.4;
+        S.timer = 1.15;
+      }
+    } else if (S.mode === "launch_through_opal") {
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (!S.launchPierced && rNow <= 0.11) {
+        S.launchPierced = true;
+        opalDischargeEq = SEEKER_EQUATIONS.pickWeighted(SEEKER_EQUATIONS.dischargeWeights);
+        opalTeslaSurge = 1.0; opalTeslaAge = 0.0; opalTeslaSeed = Math.random() * Math.PI * 2;
+        swarmDisperse = 0.85; ocular369Heat = Math.min(1.0, ocular369Heat + 0.45); S.flicker = 0.85;
+        if (opalDischargeEq === "pocket_spark_leap") {
+          const pick = [3, 6, 9][Math.floor(Math.random() * 3)];
+          if (vPts[pick]) ocular369Sparks.push({ x1: cx, y1: cy, x2: vPts[pick].x, y2: vPts[pick].y, hi: true, l: 0.92 });
+        }
+        if (Math.random() < 0.38) {
+          S.emergeAng = Math.atan2(S.vy, S.vx);
+          S.nx = 0; S.ny = 0; S.nz = 0; S.vx = 0; S.vy = 0; S.vz = 0;
+          S.visible = false; S.lastPx = null; S.lastPy = null;
+          S.mode = "inside_pocket"; S.timer = 0.32 + Math.random() * 0.32;
+        }
+      }
+      if ((S.launchPierced && rNow >= globinNormR * 0.86) || S.timer <= 0) {
+        S.orbitDir = Math.random() < 0.5 ? 1 : -1;
+        S.orbitPhase = Math.atan2(S.ny, S.nx);
+        S.runStyle = Math.random() < 0.68 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+        S.orbitIncl = (Math.random() - 0.5) * 1.15;
+        S.speedTarget = 1.85 + Math.random() * 0.44;
+        const bankA = Math.atan2(S.vy, S.vx) + S.orbitDir * 0.55;
+        S.vx = Math.cos(bankA) * 2.15; S.vy = Math.sin(bankA) * 2.15; S.vz = (Math.random() - 0.5) * 0.4;
+        S.mode = "agile_run"; S.timer = 5.8 + Math.random() * 3.4;
+      }
+    } else if (S.mode === "dive_graze") {
+      const invR = 1 / Math.max(0.05, rNow);
+      const rx = S.nx * invR, ry = S.ny * invR, rz = S.nz * invR;
+      const tx = -ry * S.orbitDir, ty = rx * S.orbitDir;
+      steerZeroMass(-rx * 0.82 + tx * 0.72, -ry * 0.82 + ty * 0.72, -rz * 0.75, 2.45, 10.5);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (rNow < 0.15 || S.timer <= 0) {
+        const exitAng = Math.atan2(S.vy, S.vx) + S.orbitDir * 0.28;
+        S.emergeAng = exitAng;
+        const boost = 2.65 + Math.random() * 0.50;
+        S.vx = Math.cos(exitAng) * boost; S.vy = Math.sin(exitAng) * boost; S.vz = (Math.random() - 0.5) * 0.50;
+        S.flicker = Math.random() < 0.35 ? 0.65 : 0.0;
+        ocular369Heat = Math.min(1.0, ocular369Heat + 0.30);
+        if (Math.random() < 0.38) { opalGreenGlow = 1.0; swarmDisperse = 1.0; }
+        S.mode = "emerge_radial"; S.timer = 1.45;
+      }
+    } else if (S.mode === "dive_pocket") {
+      const invR = 1 / Math.max(0.015, rNow);
+      steerZeroMass(-S.nx * invR, -S.ny * invR, -S.nz * invR, 2.95, 12.5);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (rNow < 0.055 || S.timer <= 0) {
+        S.emergeAng = Math.atan2(S.vy, S.vx);
+        S.nx = 0; S.ny = 0; S.nz = 0; S.vx = 0; S.vy = 0; S.vz = 0;
+        S.visible = false; S.lastPx = null; S.lastPy = null;
+        opalDischargeEq = SEEKER_EQUATIONS.pickWeighted(SEEKER_EQUATIONS.dischargeWeights);
+        opalTeslaSurge = 0.82; opalTeslaAge = 0.0; opalTeslaSeed = Math.random() * Math.PI * 2;
+        if (Math.random() < 0.55) { opalGreenGlow = 1.0; swarmDisperse = 1.0; }
+        S.mode = "inside_pocket"; S.timer = 0.36 + Math.random() * 0.36;
+      }
+    } else if (S.mode === "inside_pocket") {
+      S.visible = false; S.lastPx = null; S.lastPy = null;
+      if (S.timer <= 0) {
+        if (Math.random() < 0.68) {
+          const th = Math.random() * Math.PI * 2;
+          const lat = (Math.random() - 0.5) * 1.65;
+          const rSurf = globinNormR * 0.98;
+          const cLat = Math.cos(lat);
+          S.nx = Math.cos(th) * cLat * rSurf;
+          S.ny = Math.sin(lat) * rSurf * 0.92;
+          S.nz = Math.sin(th) * cLat * rSurf * 0.82;
+          S.orbitDir = Math.random() < 0.5 ? 1 : -1;
+          const surfSpd = 2.15 + Math.random() * 0.45;
+          S.vx = -Math.sin(th) * S.orbitDir * surfSpd;
+          S.vy = Math.cos(lat) * (Math.random() - 0.5) * 1.1;
+          S.vz = Math.cos(th) * S.orbitDir * surfSpd * 0.65;
+          S.orbitPhase = th; S.orbitIncl = (Math.random() - 0.5) * 1.35;
+          S.runStyle = 0; S.speedTarget = 1.88 + Math.random() * 0.45;
+          S.mode = "agile_run"; S.timer = 5.8 + Math.random() * 3.4;
+        } else {
+          const outAng = S.emergeAng + (Math.random() - 0.5) * 0.35;
+          const outSpd = 2.75 + Math.random() * 0.55;
+          S.nx = Math.cos(outAng) * 0.08; S.ny = Math.sin(outAng) * 0.08; S.nz = 0.02;
+          S.vx = Math.cos(outAng) * outSpd; S.vy = Math.sin(outAng) * outSpd; S.vz = (Math.random() - 0.5) * 0.45;
+          S.mode = "emerge_radial"; S.timer = 1.45;
+        }
+        S.visible = true; S.flicker = 0.72;
+        ocular369Heat = Math.min(1.0, ocular369Heat + 0.38);
+      }
+    } else if (S.mode === "emerge_radial") {
+      const invR = 1 / Math.max(0.05, rNow);
+      const tx = -(S.ny * invR) * S.orbitDir, ty = (S.nx * invR) * S.orbitDir;
+      const curveMix = Math.min(1.0, Math.max(0.0, (rNow - 0.22) / Math.max(0.35, globinNormR * 0.72)));
+      const desX = (S.nx * invR) * (1 - curveMix * 0.82) + tx * (0.62 + curveMix * 1.45);
+      const desY = (S.ny * invR) * (1 - curveMix * 0.82) + ty * (0.62 + curveMix * 1.45);
+      steerZeroMass(desX, desY, Math.sin(nowSec * 1.8) * 0.35 - S.nz * 0.25, 2.30 - curveMix * 0.36, 6.2);
+      S.nx += S.vx * dtS; S.ny += S.vy * dtS; S.nz += S.vz * dtS;
+      S.visible = true;
+      if (rNow >= globinNormR * 0.90 || S.timer <= 0) {
+        S.orbitPhase = Math.atan2(S.ny, S.nx);
+        S.orbitIncl = (Math.random() - 0.5) * 1.25;
+        S.runStyle = Math.random() < 0.72 ? 0 : (Math.random() < 0.5 ? 1 : 2);
+        S.speedTarget = 1.82 + Math.random() * 0.46;
+        S.mode = "agile_run"; S.timer = 5.8 + Math.random() * 3.6;
+      }
+    }
+
+    ocular369Heat = Math.max(0, ocular369Heat * 0.994);
+    opalGreenGlow = Math.max(0, opalGreenGlow * 0.968);
+    swarmDisperse = Math.max(0, swarmDisperse * 0.974);
+    if (opalTeslaSurge > 0.004) {
+      opalTeslaAge += dtS;
+      const decayRate = opalTeslaAge < 1.3 ? SEEKER_EQUATIONS.params.surgeDecayEarly : SEEKER_EQUATIONS.params.surgeDecayLate;
+      opalTeslaSurge = Math.max(0, opalTeslaSurge - dtS * decayRate);
+    } else {
+      opalTeslaSurge = 0;
+    }
+
+    const z1S = S.nz * R_eq;
+    const perspS = 720 / (720 - z1S);
+    const currS = { x: cx + S.nx * R_eq * perspS, y: cy + S.ny * R_eq * perspS, z: z1S, s: perspS };
+    S.x = currS.x; S.y = currS.y;
+    S.leadAng = Math.atan2(S.ny, S.nx);
+    S.leadSpeed = Math.hypot(S.vx, S.vy, S.vz);
+
+    if (S.visible) {
+      if (S.lastPx !== null && Math.hypot(currS.x - S.lastPx, currS.y - S.lastPy) < R_eq * 0.62) {
+        const hotTrail = S.mode === "launch_through_opal" || S.mode === "emerge_radial" || S.leadSpeed > 1.75;
+        trailCtx.strokeStyle = hotTrail ? "#f5d77f" : S.color;
+        trailCtx.lineWidth = (hotTrail ? 2.2 : 1.7) * currS.s;
+        trailCtx.lineCap = "round";
+        trailCtx.beginPath(); trailCtx.moveTo(S.lastPx, S.lastPy); trailCtx.lineTo(currS.x, currS.y); trailCtx.stroke();
+      }
+      S.lastPx = currS.x; S.lastPy = currS.y;
+      drawList.push({ b: S, curr: currS, kind: "seeker", idx: 0 });
+    }
+    drawList.push({ b: { r: 7.4 }, curr: { x: cx, y: cy, z: 0, s: 1.0 }, kind: "opal", idx: 0 });
+
+    const extraGhosts = Math.min(3, Math.floor(ocular369Heat * 3.4));
+    const packDraft = S.visible ? Math.min(1.0, 0.25 + S.leadSpeed * 0.42 + ocular369Heat * 0.35) : 0.12;
+    for (let bi = 0; bi < ocular369Beacons.length; bi++) {
+      const b = ocular369Beacons[bi];
+      const dispScale = 1.0 + swarmDisperse * (0.28 + (bi % 3) * 0.12);
+      const prev = projOcularToroidal(b.u, b.v, R_eq, cx, cy, tiltRad, torusYaw, flat, 0.38, 0.24, dispScale);
+      const prevClone = projOcularToroidal(b.u + Math.PI, b.v + Math.PI, R_eq, cx, cy, tiltRad, torusYaw, flat, 0.38, 0.24, dispScale);
+      const angDiff = S.leadAng - (b.u + torusYaw);
+      const slipAlign = 0.5 + 0.5 * Math.cos(angDiff);
+      const torqueMul = 1 + packDraft * (0.28 + 0.34 * slipAlign) + swarmDisperse * 0.45;
+      const leadPullU = S.visible ? Math.sin(angDiff) * 0.0044 * packDraft : 0;
+      const driftU = Math.sin(nowSec * (0.29 + bi * 0.11) * PHI + b.v * 0.7) * 0.0022;
+      const driftV = Math.cos(nowSec * (0.23 + bi * 0.13) * SQRT2 + b.u * 0.5) * 0.0026;
+      b.u += (b.du + driftU + leadPullU) * LOCKED.flowSpeed * torqueMul;
+      b.v += (b.dv + driftV) * LOCKED.flowSpeed * torqueMul;
+      const curr = projOcularToroidal(b.u, b.v, R_eq, cx, cy, tiltRad, torusYaw, flat, 0.38, 0.24, dispScale);
+      const currClone = projOcularToroidal(b.u + Math.PI, b.v + Math.PI, R_eq, cx, cy, tiltRad, torusYaw, flat, 0.38, 0.24, dispScale);
+
+      const midD = Math.hypot((prev.x + curr.x) * 0.5 - cx, (prev.y + curr.y) * 0.5 - cy);
+      if (midD > R_eq * 0.20 && Math.hypot(curr.x - prev.x, curr.y - prev.y) < R_eq * 0.36) {
+        trailCtx.strokeStyle = b.color;
+        trailCtx.lineWidth = 1.55 * curr.s;
+        trailCtx.beginPath(); trailCtx.moveTo(prev.x, prev.y); trailCtx.lineTo(curr.x, curr.y); trailCtx.stroke();
+      }
+      const midCD = Math.hypot((prevClone.x + currClone.x) * 0.5 - cx, (prevClone.y + currClone.y) * 0.5 - cy);
+      if (midCD > R_eq * 0.20 && Math.hypot(currClone.x - prevClone.x, currClone.y - prevClone.y) < R_eq * 0.36) {
+        trailCtx.strokeStyle = "rgba(86, 214, 163, 0.22)";
+        trailCtx.lineWidth = 0.85 * currClone.s;
+        trailCtx.beginPath(); trailCtx.moveTo(prevClone.x, prevClone.y); trailCtx.lineTo(currClone.x, currClone.y); trailCtx.stroke();
+      }
+
+      if (now - b.lastSpark > 1500) {
+        for (let anchor = 1; anchor <= 9; anchor++) {
+          if (Math.hypot(curr.x - vPts[anchor].x, curr.y - vPts[anchor].y) < 30) {
+            b.lastSpark = now;
+            ocular369Heat = Math.min(1.0, ocular369Heat + 0.08);
+            ocular369Sparks.push({ x1: curr.x, y1: curr.y, x2: vPts[anchor].x, y2: vPts[anchor].y, hi: anchor === 3 || anchor === 6 || anchor === 9, l: 1.0 });
+            break;
+          }
+        }
+      }
+      drawList.push({ b, curr, kind: "green", idx: bi });
+      drawList.push({ b, curr: currClone, kind: "ghost", idx: bi, echo: 0 });
+      for (let ec = 1; ec <= extraGhosts; ec++) {
+        const ePos = projOcularToroidal(b.u + Math.PI - ec * 0.22 * Math.sign(b.du || 1), b.v + Math.PI - ec * 0.26, R_eq, cx, cy, tiltRad, torusYaw, flat, 0.38, 0.24, 1.0);
+        drawList.push({ b, curr: ePos, kind: "ghost", idx: bi, echo: ec });
+      }
+    }
+
+    ctx.drawImage(trailCanvas, 0, 0, w, h);
+
+    for (let i = ocular369Sparks.length - 1; i >= 0; i--) {
+      const s = ocular369Sparks[i];
+      s.l -= 0.055;
+      if (s.l <= 0) { ocular369Sparks.splice(i, 1); continue; }
+      const dx = s.x2 - s.x1, dy = s.y2 - s.y1;
+      const j1x = s.x1 + dx * 0.34 + (Math.random() - 0.5) * 14;
+      const j1y = s.y1 + dy * 0.34 + (Math.random() - 0.5) * 14;
+      const j2x = s.x1 + dx * 0.68 + (Math.random() - 0.5) * 14;
+      const j2y = s.y1 + dy * 0.68 + (Math.random() - 0.5) * 14;
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = `rgba(158, 114, 255, ${(s.l * 0.62).toFixed(2)})`; ctx.lineWidth = s.hi ? 4.0 : 2.8;
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(j1x, j1y); ctx.lineTo(j2x, j2y); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      ctx.strokeStyle = `rgba(130, 220, 255, ${(s.l * 0.92).toFixed(2)})`; ctx.lineWidth = s.hi ? 1.9 : 1.4; ctx.stroke();
+      if (s.hi || s.l > 0.52) {
+        ctx.strokeStyle = `rgba(238, 246, 255, ${(Math.min(1, s.l * 1.15)).toFixed(2)})`; ctx.lineWidth = s.hi ? 1.0 : 0.78; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    drawList.sort((a, b) => a.curr.z - b.curr.z);
+    for (const item of drawList) {
+      const { b, curr, kind } = item;
+      const rad = b.r * curr.s;
+      if (kind === "opal") {
+        drawOpalGPocketDischarge(curr.x, curr.y, rad, nowSec, "back", vPts);
+        drawOcularOpalNode(curr.x, curr.y, rad, nowSec);
+        drawOpalGPocketDischarge(curr.x, curr.y, rad, nowSec, "front", vPts);
+      } else if (kind === "ghost") {
+        const ec = item.echo || 0;
+        const fade = ec === 0 ? 1.0 : Math.max(0.28, 0.72 - ec * 0.18);
+        const cRad = rad * (ec === 0 ? 1.08 : 0.96 - ec * 0.08);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(curr.x, curr.y, cRad, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(4, 10, 9, ${(0.52 * fade).toFixed(2)})`; ctx.fill();
+        ctx.strokeStyle = `rgba(86, 214, 163, ${(0.45 * fade).toFixed(2)})`;
+        ctx.lineWidth = 1.05; ctx.stroke();
+        ctx.restore();
+      } else if (kind === "seeker") {
+        const fAmt = ocular369Seeker.flicker;
+        const flickAlpha = fAmt > 0.12 ? (0.78 + 0.22 * Math.abs(Math.sin(nowSec * 36.0))) : 1.0;
+        const sRad = rad * (1 + fAmt * 0.12);
+        ctx.save(); ctx.globalAlpha = flickAlpha;
+        const gOrb = ctx.createRadialGradient(curr.x - sRad * 0.3, curr.y - sRad * 0.32, sRad * 0.1, curr.x, curr.y, sRad);
+        gOrb.addColorStop(0.0, "#fffdf0");
+        gOrb.addColorStop(0.38, "#f5d77f");
+        gOrb.addColorStop(0.78, "#b88a28");
+        gOrb.addColorStop(1.0, "#241906");
+        ctx.beginPath(); ctx.arc(curr.x, curr.y, sRad, 0, Math.PI * 2);
+        ctx.fillStyle = gOrb; ctx.fill();
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.85)";
+        ctx.lineWidth = 1.0; ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(curr.x, curr.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = b.color; ctx.fill();
+        ctx.beginPath(); ctx.arc(curr.x, curr.y, rad * 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+      }
+    }
+  }
+
+  let lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.033, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    const nowSec = now / 1000;
+
+    // Keep continuous real-time clock advancing; pause heavy canvas paint only if scrolled completely out of view
+    const rect = stage.getBoundingClientRect();
+    torusYaw += dt * 0.14 * LOCKED.flowSpeed * LOCKED.polarity;
+    if (rect.bottom < -60) {
+      requestAnimationFrame(frame);
+      return;
+    }
+
+    const w = cw;
+    const h = ch;
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const U = Math.min(w, h) * 0.42;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const crossSpan = Math.min(w * 0.47, h * 0.47);
+    const maxGlobeR = Math.min(w * 0.495, Math.max(crossSpan, U * 1.44));
+    const gr = maxGlobeR;
+
+    ctx.save();
+    ctx.globalAlpha = LOCKED.crosshairAlpha;
+    const jetWell = ctx.createRadialGradient(cx, cy, gr * 0.72, cx, cy, gr);
+    jetWell.addColorStop(0.0, "#000000");
+    jetWell.addColorStop(0.88, "#000000");
+    jetWell.addColorStop(1.0, "rgba(0, 0, 0, 0.92)");
+    ctx.beginPath(); ctx.arc(cx, cy, gr, 0, Math.PI * 2);
+    ctx.fillStyle = jetWell; ctx.fill();
+
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.72)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(cx - maxGlobeR, cy); ctx.lineTo(cx + maxGlobeR, cy);
+    ctx.moveTo(cx, cy - crossSpan); ctx.lineTo(cx, cy + crossSpan);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(0, 0, 0, 0.95)";
+    ctx.fillRect(Math.round(cx), Math.round(cy), 1, 1);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = LOCKED.ocular369Alpha;
+    drawOcularForm369Layer(cx, cy, U, w, h, now, nowSec);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = LOCKED.crosshairAlpha;
+    ctx.beginPath(); ctx.arc(cx, cy, gr, 0, Math.PI * 2);
+    ctx.clip();
+
+    ctx.save();
+    ctx.translate(cx - gr * 0.26, cy - gr * 0.30);
+    ctx.rotate(-Math.PI / 5);
+    ctx.scale(1.25, 0.68);
+    const glossTop = ctx.createRadialGradient(0, 0, gr * 0.01, 0, 0, gr * 0.42);
+    glossTop.addColorStop(0.00, "rgba(230, 245, 255, 0.17)");
+    glossTop.addColorStop(0.40, "rgba(195, 224, 245, 0.06)");
+    glossTop.addColorStop(1.00, "rgba(195, 224, 245, 0.0)");
+    ctx.fillStyle = glossTop;
+    ctx.beginPath(); ctx.arc(0, 0, gr * 0.42, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    const limbG = ctx.createRadialGradient(cx, cy, gr * 0.78, cx, cy, gr);
+    limbG.addColorStop(0.0, "rgba(0, 0, 0, 0.0)");
+    limbG.addColorStop(0.75, "rgba(0, 0, 0, 0.05)");
+    limbG.addColorStop(1.0, "rgba(0, 0, 0, 0.26)");
+    ctx.fillStyle = limbG;
+    ctx.fillRect(cx - gr, cy - gr, gr * 2, gr * 2);
+    ctx.restore();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
   </script>
