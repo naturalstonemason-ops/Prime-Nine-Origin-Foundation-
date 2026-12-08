@@ -8,6 +8,11 @@ This repository hosts the **sanitized static public fascia** for **JiminiCrikitS
 - **Future Custom Domain Target:** `https://git.jiminihicks.net`
 - **License:** Unlicense (Public Domain — see `LICENSE`)
 
+### Quick Start (10 Seconds — Online or 100% Offline)
+1. **Live Constant Screen:** Open the live site to view the full-screen generative **Ocular Pebble** canvas (`Live Screen ▴` returns anytime).
+2. **Scroll Down → JetTexS Vox Box & Proof Repository:** Initiate text in the floating upper-left input (or drop any file locally — zero server uploads), highlight text in vitrescent pink to **Read Aloud** or **Save Private**, and click **Verify All SHA-256** to cryptographically check every sealed record right inside your browser.
+3. **Run Offline Anywhere:** Click **Courtesy Read-All Drop ↓** (or save `index.html`) and double-click it locally on `file://` — zero trackers, zero cookies, zero cloud required.
+
 ### The Structural Lexicon
 - **Column / Pier:** Vertical load-bearing line of authority and truth.
 - **Course / Row:** Horizontal plane of shared context and baseline records.

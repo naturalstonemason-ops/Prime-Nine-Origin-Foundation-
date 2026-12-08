@@ -28,6 +28,8 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(255, 118, 212, 0.19); color: #fff6fc; text-shadow: 0 0 10px rgba(255, 130, 218, 0.36); }
+    ::-moz-selection { background: rgba(255, 118, 212, 0.19); color: #fff6fc; }
     *::-webkit-scrollbar { width: 0; height: 0; display: none; }
     * { scrollbar-width: none; -ms-overflow-style: none; }
 
@@ -261,24 +263,130 @@
       letter-spacing: 0.04em;
     }
 
-    /* Double-Sized Glossy Jet-Black Glass Drop & Voice Stage */
+    /* Wrapper holding the independent upper-left Floating Input Box ABOVE the Vox Box */
+    .vox-stage-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 34px;
+    }
+
+    /* Independent Floating Box anchored at the upper-left outer edge of the Vox Box (NEVER inside it!) */
+    .vox-float-anchor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: min(680px, 100%);
+      width: auto;
+    }
+    .vox-float-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 9px 9px 0 0;
+      border: 1px solid rgba(140, 178, 204, 0.42);
+      border-bottom: none;
+      background: rgba(12, 20, 30, 0.86);
+      color: var(--opal-ice);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .vox-float-trigger:hover, .vox-float-anchor.open .vox-float-trigger {
+      border-color: var(--opal-mint);
+      color: #dffef2;
+      background: rgba(8, 16, 24, 0.95);
+    }
+    .vox-float-caret-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--opal-mint);
+      box-shadow: 0 0 8px rgba(86, 214, 163, 0.85);
+    }
+    .vox-float-box {
+      display: none;
+      width: min(620px, calc(100vw - 64px));
+      margin-top: -1px;
+      border-radius: 0 12px 12px 12px;
+      border: 1.5px solid rgba(86, 214, 163, 0.65);
+      background: rgba(7, 12, 18, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vox-float-anchor.open .vox-float-box {
+      display: flex;
+    }
+    .pub-vox-writer {
+      width: 100%;
+      min-height: 76px;
+      max-height: 190px;
+      background: rgba(3, 6, 10, 0.72);
+      border: 1px solid rgba(59, 74, 76, 0.65);
+      border-radius: 8px;
+      outline: none;
+      resize: vertical;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      padding: 9px 11px;
+      user-select: text;
+    }
+    .pub-vox-writer:focus {
+      border-color: var(--opal-mint);
+      box-shadow: 0 0 12px rgba(86, 214, 163, 0.22);
+    }
+    .pub-vox-writer::placeholder {
+      color: rgba(154, 174, 190, 0.56);
+    }
+    .vox-float-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Vox Box Chamber: Unsealed Translucent Glass by Default -> Sealed Black Box ONLY After Action */
     .pub-vox-stage {
       position: relative;
       width: 100%;
-      min-height: 360px;
-      border-radius: 16px;
-      border: 1px solid rgba(59, 74, 76, 0.85);
-      background: linear-gradient(180deg, #0d121a 0%, #05070b 20%, #020305 100%);
+      min-height: 340px;
+      border-radius: 0 16px 16px 16px;
+      border: 1px dashed rgba(140, 178, 204, 0.42);
+      background: linear-gradient(180deg, rgba(22, 34, 48, 0.44) 0%, rgba(12, 20, 30, 0.34) 55%, rgba(8, 13, 20, 0.46) 100%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.92),
-        0 18px 46px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(210, 236, 255, 0.16),
+        0 14px 36px rgba(0, 0, 0, 0.38);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+      transition: background 240ms ease, border-color 220ms ease, box-shadow 240ms ease;
+    }
+    .pub-vox-stage.sealed-black {
+      border: 1px solid rgba(230, 191, 100, 0.65);
+      background: linear-gradient(180deg, #07090d 0%, #020304 22%, #000000 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.96),
+        0 20px 52px rgba(0, 0, 0, 0.84);
     }
     .pub-vox-stage.drag-over {
+      border-style: solid;
       border-color: var(--opal-mint);
       box-shadow: inset 0 0 0 1px rgba(86, 214, 163, 0.5), 0 0 28px rgba(86, 214, 163, 0.18);
     }
@@ -287,23 +395,49 @@
       box-shadow: inset 0 0 0 1px rgba(86, 214, 163, 0.55), 0 0 24px rgba(86, 214, 163, 0.22);
     }
 
-    .pub-vox-writer {
+    /* Read-Only Information & Speaker Chamber inside Vox Box (ZERO blinking cursor ever inside!) */
+    .pub-vox-display {
       flex: 1;
       width: 100%;
-      min-height: 320px;
-      background: transparent;
-      border: 0;
-      outline: none;
-      resize: none;
+      min-height: 300px;
+      padding: 22px 24px 20px 24px;
       color: var(--ink);
       font-family: var(--mono);
       font-size: 14px;
       line-height: 1.65;
-      padding: 20px 64px 56px 22px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: auto;
       user-select: text;
+      caret-color: transparent;
     }
-    .pub-vox-writer::placeholder {
-      color: rgba(138, 144, 153, 0.52);
+    .pub-vox-display.empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      color: rgba(180, 206, 224, 0.66);
+      font-size: 12.5px;
+      user-select: none;
+    }
+    .vox-chamber-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 178, 204, 0.36);
+      background: rgba(10, 18, 26, 0.55);
+      color: var(--opal-ice);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+    .pub-vox-stage.sealed-black .vox-chamber-badge {
+      border-color: rgba(230, 191, 100, 0.65);
+      background: rgba(230, 191, 100, 0.12);
+      color: #ffe9b0;
     }
 
     .pub-vox-preview {
@@ -366,15 +500,25 @@
       color: var(--opal-mint);
       word-break: break-all;
     }
+    #pubVoxStatus.sent-ok {
+      color: #6df5bd;
+      text-shadow: 0 0 10px rgba(86, 214, 163, 0.55);
+    }
 
-    /* Manual Hollow Green Glass-Lens Voice Button (OFF = hollow glass node | ON = lit emerald iris) */
+    /* Room Voice Lens (Lives in the Room Arch Strip — NEVER inside the Vox Box!) */
+    .room-voice-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--opal-mint);
+    }
     .jcs-lens-mic {
-      position: absolute;
-      right: 18px;
-      bottom: 54px;
-      z-index: 8;
-      width: 32px;
-      height: 32px;
+      position: relative;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 1.8px solid rgba(86, 214, 163, 0.78);
       background: radial-gradient(circle at 32% 30%, rgba(190, 250, 232, 0.14) 0%, rgba(4, 9, 12, 0.25) 48%, rgba(2, 4, 6, 0.08) 100%);
@@ -386,10 +530,10 @@
     .jcs-lens-mic::after {
       content: "";
       position: absolute;
-      top: 5px;
-      left: 6px;
-      width: 8px;
-      height: 4.5px;
+      top: 4px;
+      left: 5px;
+      width: 6px;
+      height: 3.5px;
       border-radius: 50%;
       background: rgba(210, 250, 240, 0.36);
       transform: rotate(-32deg);
@@ -712,6 +856,172 @@
     html.jcs-seal-broken .facia-slab {
       filter: grayscale(1);
     }
+    .uid-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(114, 211, 184, 0.42);
+      background: rgba(114, 211, 184, 0.08);
+      color: var(--opal-mint);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .local-vault-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(114, 211, 184, 0.28);
+      background: #05080d;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink);
+      gap: 6px;
+      flex-direction: column;
+    }
+    .local-vault-drawer.open { display: flex; }
+    .local-vault-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(59, 74, 76, 0.45);
+      flex-wrap: wrap;
+    }
+    /* =========================================================================
+       LOCKED SEMANTIC OPAL OCULUS GEM CURSOR SCHEMA
+       - Center ball is ALWAYS the larger multifaceted Opal Oculus Gem (undetermined until acted upon!)
+       - Default arrow: Neon Blue tip + Opal Oculus Gem ball · NEVER neon green · NEVER solid gold
+       - Over Jet Glass Vox Box exclusively: Reverse / Inside-the-Jet-Glass Opal cabochon (zero I-beam)
+       - Text inputs (floating box): universal text I-beam cursor preserved
+       - Pink = Protected/Private | Orange = Public/Cloud ONLY | Purple = Storage | Red = Cancel/Emergency
+       ========================================================================= */
+    html, body {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2340c8ff' stop-opacity='0.72'/%3E%3Cstop offset='50%25' stop-color='%23b8a6ff' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%23001452' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23ccf0ff'/%3E%3Cstop offset='54%25' stop-color='%23dec6ff'/%3E%3Cstop offset='80%25' stop-color='%23ffcce8'/%3E%3Cstop offset='100%25' stop-color='%23546c88'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='26' fill='url(%23a)'/%3E%3Cpath d='M3 3L27 12L18 18L12 27Z' fill='%231eb4ff' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L21 12L16 15.5Z' fill='%23fff' fill-opacity='0.65'/%3E%3Ccircle cx='30' cy='30' r='13.8' fill='url(%23op)' stroke='%230c1420' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.2' fill='none' stroke='%23ffffff' stroke-opacity='0.78' stroke-width='1.3'/%3E%3Cellipse cx='25.8' cy='24.6' rx='6.2' ry='3.1' transform='rotate(-28 25.8 24.6)' fill='%23fff' fill-opacity='0.94'/%3E%3Cellipse cx='35.2' cy='35.6' rx='3.4' ry='2' transform='rotate(-22 35.2 35.6)' fill='%239eeeff' fill-opacity='0.55'/%3E%3C/svg%3E") 2 2, auto;
+    }
+    input[type="text"], input[type="password"], textarea {
+      cursor: text !important;
+    }
+    a, button, [role="button"], .ctrl {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%234ad6ff' stop-opacity='0.86'/%3E%3Cstop offset='50%25' stop-color='%230070ff' stop-opacity='0.42'/%3E%3Cstop offset='100%25' stop-color='%23001c66' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23d4f4ff'/%3E%3Cstop offset='54%25' stop-color='%23e2ccff'/%3E%3Cstop offset='80%25' stop-color='%23ffd2ec'/%3E%3Cstop offset='100%25' stop-color='%234c6b94'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='27' fill='url(%23a)'/%3E%3Cpath d='M3 3L29 11L19 19L11 29Z' fill='%2332c2ff' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L23 11.5L17 16.5Z' fill='%23fff' fill-opacity='0.72'/%3E%3Ccircle cx='30' cy='30' r='14.2' fill='url(%23op)' stroke='%230a182c' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.4' fill='none' stroke='%238aeaff' stroke-opacity='0.82' stroke-width='1.4'/%3E%3Cellipse cx='25.6' cy='24.4' rx='6.4' ry='3.2' transform='rotate(-28 25.6 24.4)' fill='%23fff' fill-opacity='0.96'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    /* 1. EXCLUSIVELY OVER JET GLASS VOX BOX: Reverse Inside-the-Jet-Glass Ovalish Opal Gem (dark jet rim + inner opal fire, ZERO I-beam!) */
+    #pubVoxStage, #pubVoxDisplay, #pubVoxDisplay *, #pubVoxPreview, #pubVoxPreview * {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='revAura' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23020408' stop-opacity='0.85'/%3E%3Cstop offset='58%25' stop-color='%2388c8ff' stop-opacity='0.28'/%3E%3Cstop offset='82%25' stop-color='%23e8a8ff' stop-opacity='0.22'/%3E%3Cstop offset='100%25' stop-color='%23000000' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='revGem' cx='52%25' cy='56%25' r='64%25'%3E%3Cstop offset='0%25' stop-color='%2304070d' stop-opacity='0.96'/%3E%3Cstop offset='42%25' stop-color='%23162438' stop-opacity='0.88'/%3E%3Cstop offset='68%25' stop-color='%238cd8ff' stop-opacity='0.78'/%3E%3Cstop offset='84%25' stop-color='%23e2b8ff' stop-opacity='0.84'/%3E%3Cstop offset='94%25' stop-color='%23ffc4e6' stop-opacity='0.88'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0.92'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='32' cy='32' rx='24' ry='28' fill='url(%23revAura)'/%3E%3Cpath d='M32 8 C43 8 50 20 50 34 C50 47 42 56 32 56 C22 56 14 47 14 34 C14 20 21 8 32 8 Z' fill='url(%23revGem)' stroke='%23d8ecff' stroke-opacity='0.72' stroke-width='1.8'/%3E%3Cpath d='M32 13 C40 13 45 22 45 34 C45 44 39.5 51 32 51 C24.5 51 19 44 19 34 C19 22 24 13 32 13 Z' fill='none' stroke='%2305080f' stroke-opacity='0.85' stroke-width='2.2'/%3E%3Cellipse cx='36' cy='41' rx='5.4' ry='7.6' transform='rotate(18 36 41)' fill='%23d8f2ff' fill-opacity='0.42'/%3E%3Cellipse cx='27' cy='23' rx='4.4' ry='6.8' transform='rotate(-18 27 23)' fill='%23ffc8eb' fill-opacity='0.34'/%3E%3C/svg%3E") 16 16, default !important;
+    }
+    /* 2. PROTECTED / PRIVATE TRANSACTIONS, PINS, MARKERS, ROOM VOICE & LOCAL ACTIONS: Pink Tip + Opal Oculus Gem */
+    .stone-btn, #btnLiveScreenTop, #btnFloatInitiate, #pubUidPill, .rec-card, a[href="#pocRepository"], #btnActSealVox, #btnCopyVox, #btnCopyRaw, #pubVoxMicBtn, #btnReadAllSpeak, [data-qm="read"], [data-qm="readall"], [data-lv-dl], [data-cur="pin"], [data-cur="private"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff6ad5' stop-opacity='0.84'/%3E%3Cstop offset='50%25' stop-color='%23d61f9a' stop-opacity='0.4'/%3E%3Cstop offset='100%25' stop-color='%234a0636' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23ffe0f6'/%3E%3Cstop offset='54%25' stop-color='%23e0c8ff'/%3E%3Cstop offset='80%25' stop-color='%23ff9ce0'/%3E%3Cstop offset='100%25' stop-color='%2378205c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='27' fill='url(%23a)'/%3E%3Cpath d='M3 3L29 11L19 19L11 29Z' fill='%23ff5ec9' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L23 11.5L17 16.5Z' fill='%23fff' fill-opacity='0.72'/%3E%3Ccircle cx='30' cy='30' r='14.2' fill='url(%23op)' stroke='%2329081f' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.4' fill='none' stroke='%23ffb3ea' stroke-opacity='0.86' stroke-width='1.4'/%3E%3Cellipse cx='25.6' cy='24.4' rx='6.4' ry='3.2' transform='rotate(-28 25.6 24.4)' fill='%23fff' fill-opacity='0.96'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    /* 3. PUBLIC / CLOUD OUTBOUND ONLY: Orange Tip + Opal Oculus Gem */
+    #btnCourtesyReadAllDrop, #btnDownloadProof, a[target="_blank"], [data-cur="public-out"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff8c33' stop-opacity='0.88'/%3E%3Cstop offset='50%25' stop-color='%23e04a0a' stop-opacity='0.44'/%3E%3Cstop offset='100%25' stop-color='%234d1400' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23ffead6'/%3E%3Cstop offset='54%25' stop-color='%23e6d0ff'/%3E%3Cstop offset='80%25' stop-color='%23ffaa66'/%3E%3Cstop offset='100%25' stop-color='%237a2908'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='27' fill='url(%23a)'/%3E%3Cpath d='M3 3L29 11L19 19L11 29Z' fill='%23ff7e1f' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L23 11.5L17 16.5Z' fill='%23fff' fill-opacity='0.72'/%3E%3Ccircle cx='30' cy='30' r='14.2' fill='url(%23op)' stroke='%232e0f02' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.4' fill='none' stroke='%23ffc28f' stroke-opacity='0.86' stroke-width='1.4'/%3E%3Cellipse cx='25.6' cy='24.4' rx='6.4' ry='3.2' transform='rotate(-28 25.6 24.4)' fill='%23fff' fill-opacity='0.96'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    /* 4. WRITE TO HARD / PERSONAL INTERNAL STORAGE: Purple Tip + Opal Oculus Gem */
+    #btnSaveLocal, #btnToggleLocalVault, #btnHashVox, #btnVerifyAll, #btnReadAllSavePrivate, label.ctrl, [data-lv-load], [data-cur="store"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23c070ff' stop-opacity='0.88'/%3E%3Cstop offset='50%25' stop-color='%23721ee6' stop-opacity='0.44'/%3E%3Cstop offset='100%25' stop-color='%2327055c' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23efe0ff'/%3E%3Cstop offset='54%25' stop-color='%23d4e8ff'/%3E%3Cstop offset='80%25' stop-color='%23c894ff'/%3E%3Cstop offset='100%25' stop-color='%23431278'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='27' fill='url(%23a)'/%3E%3Cpath d='M3 3L29 11L19 19L11 29Z' fill='%23b55eff' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L23 11.5L17 16.5Z' fill='%23fff' fill-opacity='0.72'/%3E%3Ccircle cx='30' cy='30' r='14.2' fill='url(%23op)' stroke='%231d0538' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.4' fill='none' stroke='%23dfb3ff' stroke-opacity='0.86' stroke-width='1.4'/%3E%3Cellipse cx='25.6' cy='24.4' rx='6.4' ry='3.2' transform='rotate(-28 25.6 24.4)' fill='%23fff' fill-opacity='0.96'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    /* 5. RESERVED STRICTLY FOR CANCEL / EMERGENCY LOOK-AT / NO PATH / NOT SEEN: Red Tip + Opal Oculus Gem */
+    #btnReadAllStop, #btnCloseFloatVox, #btnCloseGuide, #btnWipeVox, [data-qm="stop"], [data-qm="close"], [disabled], .badge.fail, .proof-box.fail, [data-cur="red"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff3b52' stop-opacity='0.9'/%3E%3Cstop offset='50%25' stop-color='%23cc0f28' stop-opacity='0.46'/%3E%3Cstop offset='100%25' stop-color='%2347000b' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='op' cx='36%25' cy='30%25' r='68%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='26%25' stop-color='%23ffe0e6'/%3E%3Cstop offset='54%25' stop-color='%23e8ccff'/%3E%3Cstop offset='80%25' stop-color='%23ff7a8a'/%3E%3Cstop offset='100%25' stop-color='%236b0816'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='30' cy='30' r='27' fill='url(%23a)'/%3E%3Cpath d='M3 3L29 11L19 19L11 29Z' fill='%23ff2e47' stroke='%23000' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M6 6L23 11.5L17 16.5Z' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='30' cy='30' r='14.2' fill='url(%23op)' stroke='%232e030a' stroke-width='2.4'/%3E%3Ccircle cx='30' cy='30' r='11.4' fill='none' stroke='%23ff9aa6' stroke-opacity='0.86' stroke-width='1.4'/%3E%3Cellipse cx='25.6' cy='24.4' rx='6.4' ry='3.2' transform='rotate(-28 25.6 24.4)' fill='%23fff' fill-opacity='0.94'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    /* Highlight + Left-Hold + Right-Click "READ ALL" Pop-Up (Built-In Clear Female Voice Firmware) */
+    #readAllPopup {
+      position: fixed;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: rgba(6, 10, 15, 0.92);
+      border: 1.5px solid #000000;
+      box-shadow: inset 0 1px 0 rgba(230, 191, 100, 0.45), 0 10px 28px rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+      font-family: var(--mono);
+      user-select: none;
+    }
+    #readAllPopup.visible { display: inline-flex; }
+    #readAllPopup .ra-btn {
+      background: rgba(199, 166, 89, 0.18);
+      color: #fff6dc;
+      border: 1px solid rgba(230, 191, 100, 0.55);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font: 700 11px/1 var(--mono);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    #readAllPopup .ra-btn:hover {
+      background: rgba(230, 191, 100, 0.30);
+    }
+    #readAllPopup .ra-stop {
+      display: none;
+      background: rgba(184, 58, 80, 0.22);
+      color: #ffdce3;
+      border: 1px solid rgba(224, 96, 120, 0.55);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font: 700 10.5px/1 var(--mono);
+      cursor: pointer;
+    }
+    #readAllPopup.speaking .ra-stop { display: inline-block; }
+    #readAllPopup.speaking .ra-btn { display: none; }
+    #readAllPopup .ra-tag {
+      display: none;
+    }
+    /* Locked Quick Menu (Hold Right-Click >=450ms, Side+Right, or Menu Key) */
+    #jcsQuickMenu {
+      position: fixed;
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 196px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(5, 9, 16, 0.96);
+      border: 1.5px solid rgba(58, 141, 255, 0.58);
+      box-shadow: inset 0 1px 0 rgba(74, 158, 255, 0.35), 0 14px 36px rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(12px);
+      font-family: var(--mono);
+      user-select: none;
+    }
+    #jcsQuickMenu.visible { display: flex; }
+    #jcsQuickMenu .qm-head {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: rgba(154, 198, 255, 0.84);
+      padding: 2px 8px 4px;
+    }
+    #jcsQuickMenu .qm-item {
+      text-align: left;
+      background: rgba(11, 18, 30, 0.72);
+      color: #ebf5ff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font: 600 12px/1.1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    #jcsQuickMenu .qm-item.selected {
+      background: rgba(44, 120, 239, 0.28);
+      border-color: rgba(74, 158, 255, 0.92);
+      color: #ffffff;
+    }
+    #jcsQuickMenu .qm-hint {
+      font-size: 9px;
+      color: rgba(145, 175, 204, 0.74);
+      padding: 3px 8px 1px;
+    }
     /* Full-Screen Locked Ocular Pebble Hero (1 page up above intact JetTexS Vox Box fascia) */
     .pebble-hero-stage {
       position: relative;
@@ -746,6 +1056,8 @@
           <span class="brand-sub">KEYSTONE ARCHIDONX · NEON PRINT · UNIVERSAL CONTROLS · IMMUTABLE SHA-256 REPOSITORY</span>
         </div>
         <div class="head-actions">
+          <span class="uid-pill" id="pubUidPill" title="Universal Unique 6-Digit Instance ID · Reused continuously while interacting · Saved items stay on your system">UID #------ · LOCAL</span>
+          <a class="ctrl" id="btnLiveScreenTop" href="#pebbleHeroStage" title="Jump up to the constant full-screen Ocular Pebble live screen">Live Screen ▴</a>
           <button class="ctrl on" id="btnNeonGuide" type="button">? Neon Guide</button>
           <a class="ctrl gold" href="#pocRepository">Proof Repository ↓</a>
           <button class="ctrl" data-jcs-display-mode-btn type="button">AUTO</button>
@@ -757,27 +1069,54 @@
       <section class="vox-hero" aria-label="JetTexS Vox Box">
         <div class="arch-strip">
           <div class="arch-stones" id="archStones"></div>
-          <span class="arch-readout" id="archReadout">KEYSTONE ARCHIDONX · JetTexS VOX BOX · RIGHT-CLICK GLASS FOR NEON PRINT</span>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="arch-readout" id="archReadout">KEYSTONE ARCHIDONX · JetTexS VOX BOX · ROOM VOICE LINKED</span>
+            <span class="room-voice-wrap" title="Linked to the Voice of the Room (NEVER owned inside the Vox Box)">
+              <span>ROOM VOICE</span>
+              <button
+                class="jcs-lens-mic"
+                id="pubVoxMicBtn"
+                type="button"
+                title="Room Voice Link (Click ON/OFF — streams into floating upper-left box above Vox Box)"
+                aria-label="Toggle Room Voice Link"
+              ></button>
+            </span>
+          </div>
         </div>
 
-        <div class="pub-vox-stage" id="pubVoxStage">
-          <textarea
-            class="pub-vox-writer"
-            id="pubVoxWriter"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="Drop or paste ANY file onto the glass, type here, click the hollow green glass lens to speak, or right-click for the Neon Print operating guide..."
-          ></textarea>
-          <div class="pub-vox-preview" id="pubVoxPreview"></div>
+        <div class="vox-stage-wrap">
+          <!-- INDEPENDENT FLOATING TEXT BOX ABOVE UPPER-LEFT OUTER EDGE OF VOX BOX (Blinking cursor lives ONLY here!) -->
+          <div class="vox-float-anchor" id="pubVoxFloatAnchor">
+            <button class="vox-float-trigger" id="btnFloatInitiate" type="button" title="Initiate floating text box above upper-left edge of Vox Box">
+              <span class="vox-float-caret-dot"></span>
+              <span id="floatTriggerLabel">INITIATE TEXT · FLOATING ABOVE VOX BOX</span>
+            </button>
+            <div class="vox-float-box" id="pubVoxFloatBox" role="region" aria-label="Floating Input Above Vox Box">
+              <textarea
+                class="pub-vox-writer"
+                id="pubVoxWriter"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Type or speak via Room Voice here (floating independent above the Vox Box). Press Enter or ACT / SEAL to imprint into the Vox Box below..."
+              ></textarea>
+              <div class="vox-float-actions">
+                <span>FLOATING ABOVE UPPER-LEFT EDGE · ENTER TO ACT &amp; SEAL INTO BLACK BOX</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="ctrl on" id="btnActSealVox" type="button">ACT / SEAL ↵</button>
+                  <button class="ctrl" id="btnCloseFloatVox" type="button">CLOSE (ESC)</button>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <!-- Manual Hollow Green Glass-Lens Voice Toggle Button -->
-          <button
-            class="jcs-lens-mic"
-            id="pubVoxMicBtn"
-            type="button"
-            title="Manual Voice Lens (Click ON to dictate / Click OFF to stop)"
-            aria-label="Toggle Manual Voice Dictation"
-          ></button>
+          <!-- VOX BOX CHAMBER: Read-only vessel & speaker chamber (Unsealed until acted upon -> Sealed Black Box; ZERO cursor inside!) -->
+          <div class="pub-vox-stage" id="pubVoxStage">
+            <div class="pub-vox-display empty" id="pubVoxDisplay" aria-live="polite">
+              <span class="vox-chamber-badge" id="voxChamberBadge">UNSEALED GLASS · AWAITING ACTION</span>
+              <span>Vox Box information &amp; speaker chamber — cursor never sits inside this box.</span>
+              <span style="opacity:0.78;">Initiate text in the floating box at the upper-left edge above, use Room Voice, or drop any file. Becomes a Sealed Black Box once acted upon.</span>
+            </div>
+            <div class="pub-vox-preview" id="pubVoxPreview"></div>
 
           <!-- Neon Ghost-Print Operating Guide (triggered via Right-Click, ? key, or Neon Guide button) -->
           <div class="neon-guide" id="neonGuide" aria-hidden="true">
@@ -816,7 +1155,14 @@
 
           <div class="pub-vox-bar">
             <span id="pubVoxStatus">READY · 100% CLIENT-SIDE · ZERO SERVER UPLOAD · RIGHT-CLICK FOR NEON GUIDE</span>
-            <span class="pub-vox-hash" id="pubVoxHash">SHA-256: waiting for input or file drop</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="ctrl gold" id="btnSaveLocal" type="button" title="Save your current text/hash directly onto your own system (survives any idle token rotation)">Save to My System</button>
+              <button class="ctrl" id="btnToggleLocalVault" type="button" title="View items saved locally on your own system">My Saved (0)</button>
+              <button class="ctrl on" id="btnCourtesyReadAllDrop" type="button" title="Courtesy standalone Read-All drop delivery (built-in clear voice + opal color-schema node cursor, zero install)">Courtesy Read-All Drop ↓</button>
+              <span class="pub-vox-hash" id="pubVoxHash">SHA-256: waiting for input or file drop</span>
+            </div>
+          </div>
+          <div class="local-vault-drawer" id="localSavedDrawer" aria-label="Items Saved on Your System"></div>
           </div>
         </div>
       </section>
@@ -872,10 +1218,30 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-07T16:36:44-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T01:12:17-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
+  </div>
+
+  <!-- Highlight (Hyper Pink) -> Read Aloud (Pink) | Save Private (Purple) | Cancel/Stop (Red) -->
+  <div id="readAllPopup" role="menu" aria-label="Selection Actions">
+    <button class="ra-btn" id="btnReadAllSpeak" type="button">READ ALOUD</button>
+    <button class="ra-btn" id="btnReadAllSavePrivate" type="button" style="border-color:rgba(192,112,255,.65);background:rgba(128,36,230,.22);color:#f3e6ff;">SAVE PRIVATE</button>
+    <button class="ra-stop" id="btnReadAllStop" type="button">STOP / CANCEL</button>
+    <span class="ra-tag" id="readAllVoiceTag">SPEAKER BUS</span>
+  </div>
+
+  <!-- Hold Right-Click / Side+Right / Menu Key Locked Quick Menu -->
+  <div id="jcsQuickMenu" role="menu" aria-label="Quick Menu">
+    <div class="qm-head">QUICK MENU · LOCKED</div>
+    <button class="qm-item selected" data-qm="read" type="button">Read Selection</button>
+    <button class="qm-item" data-qm="readall" type="button">Read All</button>
+    <button class="qm-item" data-qm="stop" type="button">Stop Audio</button>
+    <button class="qm-item" data-qm="pebble" type="button">Live Screen ▴</button>
+    <button class="qm-item" data-qm="restart" type="button">Restart Session</button>
+    <button class="qm-item" data-qm="close" type="button">Close Menu</button>
+    <div class="qm-hint">CLICK OR ↑↓ + ENTER · LEAVE TO CLOSE</div>
   </div>
 
   <script id="jcs-preloaded-data" type="application/json">[{"id": "1796450600_c075553fffc0", "sealed_at": "2026-12-04T23:03:20-0700", "title": "Raw Antigravity Output — Beginner's Guide to the Immutable Fascia", "kind": "antigravity-raw", "engine": "antigravity", "bytes": 1224, "content_sha256": "192595dfc6a0aabc2aa25b4e1befdb5dc1d2623159991f76f662cafd16e0e818", "vault_entry_sha256": "62f8fa2c9e70a149fcce5530c861b4414685483d91672a9bd6823457d9c8fa3d", "prev_sha256": "aab8192c6c0f68015c5217302e7a16b9742b370d53d81a93de04b1cc9733b3c1", "readonly": true, "content": "**Welcome to the JiminiCrikitS (J.C.S.) Public Fascia**\n\n**1. What a Static Fascia Is**\nThink of the Public Fascia as a read-only glass storefront. You can look inside and read every published record, but nothing behind the glass can be altered. Built from simple, self-contained pages rather than a fragile live server, it stays readable even offline or through cloud interference.\n\n**2. What Raw Immutable Output Means**\nEvery record here is written once and sealed. Each entry carries a SHA-256 seal—a unique digital fingerprint created from its exact text. If even one letter changes later, the fingerprint breaks, letting anyone check authenticity right in their browser.\n\n**3. How Beginners Verify Integrity in One Click**\nNo special tools or coding skills are needed. Click verify on any record, and your browser recalculates its SHA-256 fingerprint on the spot and compares it to the published seal. A match proves zero silent edits.\n\n**4. Why Local-First Architect Authority Matters**\nAI models and cloud platforms change rules or disappear. By keeping creation local and publishing open, verifiable records, JiminiCrikitS ensures the work never depends on a single provider—the architecture survives the model."}, {"id": "1796451682_5882a790b6f5", "sealed_at": "2026-12-04T23:21:22-0700", "title": "Pre-Heavy-Model Calibration Certificate (Passed)", "kind": "calibration", "engine": "jcs-calibrate", "bytes": 704, "content_sha256": "5882a790b6f5c3561c9bbc8fef1991664788e1786958a0b301a04ec85804ee39", "vault_entry_sha256": "269eda700e699a53d5e915d9daa4a4c78f2c42e7b01b4d36c77c7f6dbd2e905e", "prev_sha256": "62f8fa2c9e70a149fcce5530c861b4414685483d91672a9bd6823457d9c8fa3d", "readonly": true, "content": "PRE-HEAVY-MODEL SYSTEM CALIBRATION CERTIFICATE — PASSED\nCalibrated: 2026-12-04T23:21:04-0700 (0.63s)\n14-File Array (00-13): 14/14 flat files, 0 subdirs, SHA-256 parity locked (dfc0884214e440f5...)\nEngines: TitanForce 75% lock (0.618034s / 215.88 Hz) | InfluxCapacitor 13/13 nodes (0.0193 MB peak)\nMesh: 3/3 nodes online (1.0 ms direct wire) | Split residency verified | Syncthing 0 violations\nHeadroom: Hub 4.68 GiB RAM free (0 swap) | Compute node 11.96 GiB RAM free (0 swap), GPU 49C, 422 GB NVMe free\nSurfaces & Vaults: 8/8 HTTP 200 OK | 07_IMMUTABLE_STORAGE_VAULT 0444 verified | Public Fascia zero-leak verified\nCertificate SHA-256: 52f7e66854e5c7132f9810943b59b906ead609691b72ab9a900e9c944e0d11cf"}, {"id": "1796447428_667baa36ec04", "sealed_at": "2026-12-04T22:10:28-0700", "title": "Genesis Seal — Blair Booth (.3x Vox Box)", "kind": "manifest", "engine": "void-max", "bytes": 308, "content_sha256": "342575e7391bc2c6ca3ab5289fa90c34c6d70c58aca4d1e2ee21e8bd719347ad", "vault_entry_sha256": "aab8192c6c0f68015c5217302e7a16b9742b370d53d81a93de04b1cc9733b3c1", "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "readonly": true, "content": "JiminiCrikitS (J.C.S.) #MagicBlairBooth online on http://[local-node]/blair-booth. Ollama on mechlad (solo-tech + qwen-arch Qwen2.5-VL 7B VLM), Void Maxum Fulcrum (75% TitanForce lock + 13/13 InfluxCapacitor nodes), Vox Box .3x all-file drop, and 07_IMMUTABLE_STORAGE_VAULT write-once SHA-256 chain verified."}]</script>
@@ -1375,13 +1741,113 @@
       const archStonesEl = document.getElementById("archStones");
       const archReadout = document.getElementById("archReadout");
       const pubVoxStage = document.getElementById("pubVoxStage");
+      const pubVoxFloatAnchor = document.getElementById("pubVoxFloatAnchor");
+      const btnFloatInitiate = document.getElementById("btnFloatInitiate");
+      const floatTriggerLabel = document.getElementById("floatTriggerLabel");
+      const btnActSealVox = document.getElementById("btnActSealVox");
+      const btnCloseFloatVox = document.getElementById("btnCloseFloatVox");
       const pubVoxWriter = document.getElementById("pubVoxWriter");
+      const pubVoxDisplay = document.getElementById("pubVoxDisplay");
+      const voxChamberBadge = document.getElementById("voxChamberBadge");
       const pubVoxPreview = document.getElementById("pubVoxPreview");
       const pubVoxStatus = document.getElementById("pubVoxStatus");
       const pubVoxHash = document.getElementById("pubVoxHash");
       const pubVoxMicBtn = document.getElementById("pubVoxMicBtn");
       const neonGuide = document.getElementById("neonGuide");
       const pubFileInput = document.getElementById("pubFileInput");
+      let sealedVoxText = "";
+      let isVoxSealedBlack = false;
+
+      function setFloatBoxOpen(open, focusInput = true) {
+        if (!pubVoxFloatAnchor) return;
+        pubVoxFloatAnchor.classList.toggle("open", !!open);
+        if (floatTriggerLabel) {
+          floatTriggerLabel.textContent = open
+            ? "FLOATING INPUT ACTIVE (ABOVE VOX BOX)"
+            : (isVoxSealedBlack ? "INITIATE NEW ACTION · UPPER-LEFT EDGE" : "INITIATE TEXT · FLOATING ABOVE VOX BOX");
+        }
+        if (open && focusInput && pubVoxWriter) {
+          setTimeout(() => { try { pubVoxWriter.focus(); } catch (_) {} }, 20);
+        } else if (!open && pubVoxWriter) {
+          try { pubVoxWriter.blur(); } catch (_) {}
+        }
+      }
+
+      function setVoxSealedState(sealed, badgeText) {
+        isVoxSealedBlack = !!sealed;
+        pubVoxStage.classList.toggle("sealed-black", isVoxSealedBlack);
+        if (voxChamberBadge) {
+          voxChamberBadge.textContent = badgeText || (isVoxSealedBlack ? "SEALED BLACK BOX · ACTION COMPLETE" : "UNSEALED GLASS · AWAITING ACTION");
+        }
+        if (floatTriggerLabel && !pubVoxFloatAnchor.classList.contains("open")) {
+          floatTriggerLabel.textContent = isVoxSealedBlack
+            ? "INITIATE NEW ACTION · UPPER-LEFT EDGE"
+            : "INITIATE TEXT · FLOATING ABOVE VOX BOX";
+        }
+      }
+
+      function renderVoxDisplayText(text, sealed = true) {
+        sealedVoxText = String(text || "");
+        pubVoxPreview.classList.remove("visible");
+        pubVoxPreview.innerHTML = "";
+        pubVoxDisplay.style.display = "";
+        if (!sealedVoxText.trim()) {
+          pubVoxDisplay.classList.add("empty");
+          pubVoxDisplay.innerHTML = `<span class="vox-chamber-badge" id="voxChamberBadge">UNSEALED GLASS · AWAITING ACTION</span>
+            <span>Vox Box information &amp; speaker chamber — cursor never sits inside this box.</span>
+            <span style="opacity:0.78;">Initiate text in the floating box at the upper-left edge above, use Room Voice, or drop any file. Becomes a Sealed Black Box once acted upon.</span>`;
+          setVoxSealedState(false);
+          return;
+        }
+        pubVoxDisplay.classList.remove("empty");
+        pubVoxDisplay.textContent = sealedVoxText;
+        setVoxSealedState(sealed, "SEALED BLACK BOX · READY FOR ROOM SPEAKER");
+      }
+
+      function markVoxSent(msg) {
+        pubVoxStatus.textContent = msg;
+        pubVoxStatus.classList.add("sent-ok");
+        clearTimeout(pubVoxStatus._sentT);
+        pubVoxStatus._sentT = setTimeout(() => pubVoxStatus.classList.remove("sent-ok"), 3200);
+      }
+      async function actSealFromFloat(sourceLabel = "SEALED BLACK BOX") {
+        const val = (pubVoxWriter.value || "").trim();
+        if (!val) {
+          setFloatBoxOpen(false, false);
+          return;
+        }
+        if (val === "?") {
+          pubVoxWriter.value = "";
+          setFloatBoxOpen(false, false);
+          setNeonGuide(true);
+          return;
+        }
+        renderVoxDisplayText(val, true);
+        const hex = await sha256Hex(val);
+        pubVoxHash.textContent = `SHA-256: ${hex}`;
+        markVoxSent(`${sourceLabel} · SENT & SEALED BLACK BOX ✓`);
+        setFloatBoxOpen(false, false);
+      }
+
+      if (btnFloatInitiate) {
+        btnFloatInitiate.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !pubVoxFloatAnchor.classList.contains("open");
+          setFloatBoxOpen(willOpen, true);
+        });
+      }
+      if (btnActSealVox) {
+        btnActSealVox.addEventListener("click", (e) => {
+          e.stopPropagation();
+          actSealFromFloat("ACTION COMMITTED");
+        });
+      }
+      if (btnCloseFloatVox) {
+        btnCloseFloatVox.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setFloatBoxOpen(false, false);
+        });
+      }
 
       ARCH_STATIONS.forEach(([slot, desc]) => {
         const b = document.createElement("button");
@@ -1409,7 +1875,10 @@
         setNeonGuide(!neonGuide.classList.contains("visible"));
       });
       window.addEventListener("keydown", e => {
-        if (e.key === "Escape" && neonGuide.classList.contains("visible")) setNeonGuide(false);
+        if (e.key === "Escape") {
+          if (neonGuide.classList.contains("visible")) setNeonGuide(false);
+          if (pubVoxFloatAnchor && pubVoxFloatAnchor.classList.contains("open")) setFloatBoxOpen(false, false);
+        }
       });
 
       async function sha256Bytes(arrayBuffer) {
@@ -1427,23 +1896,24 @@
 
       function wipePublicVox() {
         pubVoxWriter.value = "";
-        pubVoxWriter.style.display = "block";
-        pubVoxPreview.classList.remove("visible");
-        pubVoxPreview.innerHTML = "";
-        pubVoxStatus.textContent = "GLASS WIPED · READY FOR FILE DROP, PASTE, OR VOICE";
-        pubVoxHash.textContent = "SHA-256: waiting for input or file drop";
+        sealedVoxText = "";
+        setFloatBoxOpen(false, false);
+        renderVoxDisplayText("", false);
+        pubVoxStatus.textContent = "UNSEALED GLASS · WIPED CLEAN · READY FOR FLOATING ACTION OR FILE DROP";
+        pubVoxHash.textContent = "SHA-256: waiting for action or file drop";
         setNeonGuide(false);
       }
 
       async function handlePublicFile(file) {
         if (!file) return;
         setNeonGuide(false);
+        setFloatBoxOpen(false, false);
         const maxBytes = 50 * 1024 * 1024;
         if (file.size > maxBytes) {
           pubVoxStatus.textContent = `FILE EXCEEDS 50.0 MB TRANSIENT CEILING (${(file.size / 1048576).toFixed(1)} MB)`;
           return;
         }
-        pubVoxStatus.textContent = `LOCAL FILE: ${file.name} (${(file.size / 1024).toFixed(1)} KB · ${file.type || "binary"}) · ZERO UPLOAD`;
+        pubVoxStatus.textContent = `SEALED BLACK BOX · LOCAL FILE: ${file.name} (${(file.size / 1024).toFixed(1)} KB · ${file.type || "binary"}) · ZERO UPLOAD`;
         const ab = await file.arrayBuffer();
         const hex = await sha256Bytes(ab);
         pubVoxHash.textContent = `SHA-256: ${hex}`;
@@ -1459,31 +1929,33 @@
           const img = document.createElement("img");
           img.src = url; img.alt = file.name;
           pubVoxPreview.appendChild(img);
-          pubVoxWriter.style.display = "none";
+          pubVoxDisplay.style.display = "none";
           pubVoxPreview.classList.add("visible");
+          setVoxSealedState(true, "SEALED BLACK BOX · IMAGE");
         } else if (isAud) {
           const aud = document.createElement("audio");
           aud.controls = true; aud.src = URL.createObjectURL(file);
           pubVoxPreview.appendChild(aud);
-          pubVoxWriter.style.display = "none";
+          pubVoxDisplay.style.display = "none";
           pubVoxPreview.classList.add("visible");
+          setVoxSealedState(true, "SEALED BLACK BOX · AUDIO");
         } else if (isVid) {
           const vid = document.createElement("video");
           vid.controls = true; vid.src = URL.createObjectURL(file);
           pubVoxPreview.appendChild(vid);
-          pubVoxWriter.style.display = "none";
+          pubVoxDisplay.style.display = "none";
           pubVoxPreview.classList.add("visible");
+          setVoxSealedState(true, "SEALED BLACK BOX · VIDEO");
         } else if (isTxt) {
           const text = await file.text();
-          pubVoxWriter.style.display = "block";
-          pubVoxPreview.classList.remove("visible");
-          pubVoxWriter.value = text.slice(0, 250000);
+          renderVoxDisplayText(text.slice(0, 250000), true);
         } else {
           const pre = document.createElement("pre");
           pre.textContent = `FILE: ${file.name}\nTYPE: ${file.type || "application/octet-stream"}\nSIZE: ${file.size.toLocaleString()} bytes\nLOCAL SHA-256: ${hex}\n\n(Processed strictly inside your browser — never uploaded.)`;
           pubVoxPreview.appendChild(pre);
-          pubVoxWriter.style.display = "none";
+          pubVoxDisplay.style.display = "none";
           pubVoxPreview.classList.add("visible");
+          setVoxSealedState(true, "SEALED BLACK BOX · FILE");
         }
       }
 
@@ -1513,38 +1985,39 @@
         }
       });
       pubVoxWriter.addEventListener("keydown", async e => {
-        if (e.key === "Enter" && !e.shiftKey && pubVoxWriter.value.trim() === "?") {
+        if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
-          pubVoxWriter.value = "";
-          setNeonGuide(true);
+          await actSealFromFloat("ACTION COMMITTED");
         }
       });
       pubVoxWriter.addEventListener("input", async () => {
         const val = pubVoxWriter.value;
         if (!val) {
-          pubVoxHash.textContent = "SHA-256: waiting for input or file drop";
+          if (!isVoxSealedBlack) pubVoxHash.textContent = "SHA-256: waiting for action or file drop";
           return;
         }
         const hex = await sha256Hex(val);
-        pubVoxHash.textContent = `SHA-256: ${hex}`;
+        pubVoxHash.textContent = `SHA-256 (DRAFT): ${hex}`;
       });
 
       document.getElementById("btnWipeVox").onclick = wipePublicVox;
       document.getElementById("btnHashVox").onclick = async () => {
-        const hex = await sha256Hex(pubVoxWriter.value || "");
+        const activeTxt = sealedVoxText || (pubVoxWriter.value || "").trim();
+        if (activeTxt && !isVoxSealedBlack) renderVoxDisplayText(activeTxt, true);
+        const hex = await sha256Hex(activeTxt);
         pubVoxHash.textContent = `SHA-256: ${hex}`;
-        pubVoxStatus.textContent = "CLIENT-SIDE SHA-256 COMPUTED LOCALLY";
+        pubVoxStatus.textContent = "SEALED BLACK BOX · CLIENT-SIDE SHA-256 COMPUTED LOCALLY";
         setNeonGuide(false);
       };
       document.getElementById("btnCopyVox").onclick = async () => {
         try {
-          await navigator.clipboard.writeText(pubVoxWriter.value || "");
-          pubVoxStatus.textContent = "COPIED BOX TEXT TO CLIPBOARD";
+          await navigator.clipboard.writeText(sealedVoxText || pubVoxWriter.value || "");
+          pubVoxStatus.textContent = "COPIED VOX CHAMBER TEXT TO CLIPBOARD";
         } catch (_) {}
         setNeonGuide(false);
       };
 
-      // Universal Dual-Pole Voice (Manual Hollow Green Glass-Lens + Click/Touch Hold + JetTexS Pad LT/A/X)
+      // Room Voice Link (Linked to the Voice of the Room — streams into floating upper-left box above Vox Box!)
       let pubMicRec = null;
       let pubMicOn = false;
       let pubHoldTimer = null;
@@ -1562,12 +2035,12 @@
         if (pubMicOn) return;
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          pubVoxStatus.textContent = "VOICE LENS: Browser SpeechRecognition unavailable here (use Chromium/Chrome/Edge or type/drop files)";
+          setFloatBoxOpen(true, true);
+          pubVoxStatus.textContent = "ROOM VOICE: Browser SpeechRecognition unavailable here — type in the floating upper-left box";
           return;
         }
         try {
-          pubVoxWriter.style.display = "block";
-          pubVoxPreview.classList.remove("visible");
+          setFloatBoxOpen(true, true);
           const baseVal = pubVoxWriter.value;
           const rec = new SR();
           rec.continuous = true;
@@ -1577,19 +2050,19 @@
             let spoken = "";
             for (let i = 0; i < ev.results.length; i++) spoken += ev.results[i][0].transcript;
             pubVoxWriter.value = baseVal ? `${baseVal} ${spoken.trim()}` : spoken.trim();
-            pubVoxHash.textContent = `SHA-256: ${await sha256Hex(pubVoxWriter.value)}`;
+            pubVoxHash.textContent = `SHA-256 (ROOM VOICE DRAFT): ${await sha256Hex(pubVoxWriter.value)}`;
           };
-          rec.onerror = () => { stopPubMic(); pubVoxStatus.textContent = "VOICE LENS STOPPED (CHECK MIC PERMISSION)"; };
+          rec.onerror = () => { stopPubMic(); pubVoxStatus.textContent = "ROOM VOICE STOPPED (CHECK MIC PERMISSION)"; };
           rec.onend = () => { if (pubMicOn) stopPubMic(); };
           pubMicRec = rec;
           pubMicOn = true;
           pubVoxMicBtn.classList.add("on");
           pubVoxStage.classList.add("dictating");
-          pubVoxStatus.textContent = `VOICE LIVE (${modeLabel || "LENS"}) · SPEAK NOW`;
+          pubVoxStatus.textContent = `ROOM VOICE LIVE (${modeLabel || "ROOM LINK"}) · STREAMING INTO FLOATING BOX ABOVE VOX BOX`;
           rec.start();
         } catch (_) {
           stopPubMic();
-          pubVoxStatus.textContent = "VOICE LENS UNAVAILABLE";
+          pubVoxStatus.textContent = "ROOM VOICE UNAVAILABLE";
         }
       }
 
@@ -1597,23 +2070,34 @@
         e.stopPropagation();
         if (pubMicOn) {
           stopPubMic();
-          pubVoxStatus.textContent = "VOICE LENS OFF · READY";
+          pubVoxStatus.textContent = "ROOM VOICE OFF · PRESS ENTER OR ACT/SEAL IN FLOATING BOX";
         } else {
-          startPubMic("MANUAL LENS");
+          startPubMic("ROOM VOICE");
         }
       });
 
       // Universal Click-and-Hold / Android Touch-and-Hold Live Pole on the Vox Glass
+      let pubHoldStartX = 0, pubHoldStartY = 0;
       pubVoxStage.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (e.target.closest("#pubVoxMicBtn, #neonGuide, button, label")) return;
+        if (e.target.closest("#pubVoxMicBtn, #neonGuide, #readAllPopup, button, label")) return;
         clearTimeout(pubHoldTimer);
         pubHoldStarted = false;
+        pubHoldStartX = e.clientX;
+        pubHoldStartY = e.clientY;
         pubHoldTimer = setTimeout(() => {
           pubHoldStarted = true;
           startPubMic(e.pointerType === "touch" ? "TOUCH HOLD" : "MOUSE HOLD");
         }, 340);
       });
+      pubVoxStage.addEventListener("pointermove", (e) => {
+        if (!pubHoldStarted && pubHoldTimer) {
+          if (Math.hypot(e.clientX - pubHoldStartX, e.clientY - pubHoldStartY) > 7) {
+            clearTimeout(pubHoldTimer);
+            pubHoldTimer = null;
+          }
+        }
+      }, { passive: true });
       ["pointerup", "pointercancel"].forEach(ev => {
         window.addEventListener(ev, () => {
           clearTimeout(pubHoldTimer);
@@ -1624,6 +2108,631 @@
           pubHoldStarted = false;
         });
       });
+
+      // Continuous Universal Unique 6-Digit Instance ID + Client-Side Local System Vault
+      // No 5-minute cutoff while interacting: continuously reuses the same 6-digit UID during
+      // active interaction. Rotates only after prolonged idle — NEVER erasing items saved on the user's system!
+      const PUB_UID_KEY = "jcs_public_uid_state_v1";
+      const PUB_VAULT_KEY = "jcs_public_local_vault_v1";
+      const IDLE_ROTATE_MS = 15 * 60 * 1000;
+      const pubUidPill = document.getElementById("pubUidPill");
+      const btnSaveLocal = document.getElementById("btnSaveLocal");
+      const btnToggleLocalVault = document.getElementById("btnToggleLocalVault");
+      const localSavedDrawer = document.getElementById("localSavedDrawer");
+
+      function genSixDigitUid() {
+        return String(Math.floor(100000 + Math.random() * 900000));
+      }
+      function readUidState() {
+        try {
+          const raw = localStorage.getItem(PUB_UID_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && /^\d{6}$/.test(String(parsed.uid || ""))) return parsed;
+          }
+        } catch (_) {}
+        return null;
+      }
+      function writeUidState(st) {
+        try { localStorage.setItem(PUB_UID_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+      let uidState = readUidState();
+      const nowInit = Date.now();
+      if (!uidState || (nowInit - Number(uidState.lastActive || 0)) > IDLE_ROTATE_MS) {
+        uidState = { uid: genSixDigitUid(), createdAt: nowInit, lastActive: nowInit };
+        writeUidState(uidState);
+      } else {
+        uidState.lastActive = nowInit;
+        writeUidState(uidState);
+      }
+      function renderUidPill(note) {
+        if (pubUidPill) {
+          pubUidPill.textContent = note
+            ? `UID #${uidState.uid} · ${note}`
+            : `UID #${uidState.uid} · ACTIVE`;
+        }
+      }
+      function touchUidActivity() {
+        const now = Date.now();
+        if ((now - Number(uidState.lastActive || 0)) > IDLE_ROTATE_MS) {
+          uidState = { uid: genSixDigitUid(), createdAt: now, lastActive: now };
+          writeUidState(uidState);
+          renderUidPill("NEW ID · SAVED SAFE");
+          pubVoxStatus.textContent = `IDLE ROTATION -> FRESH UID #${uidState.uid} (YOUR SAVED ITEMS REMAIN SAFE ON YOUR SYSTEM)`;
+        } else {
+          uidState.lastActive = now;
+          writeUidState(uidState);
+          renderUidPill();
+        }
+      }
+      ["pointerdown", "keydown", "input", "scroll", "paste", "drop", "click"].forEach(ev => {
+        window.addEventListener(ev, touchUidActivity, { passive: true });
+      });
+      setInterval(() => {
+        const now = Date.now();
+        if ((now - Number(uidState.lastActive || 0)) > IDLE_ROTATE_MS) {
+          uidState = { uid: genSixDigitUid(), createdAt: now, lastActive: now };
+          writeUidState(uidState);
+          renderUidPill("IDLE ROTATED · SAVED SAFE");
+        }
+      }, 30000);
+      renderUidPill();
+
+      function readLocalVault() {
+        try {
+          const raw = localStorage.getItem(PUB_VAULT_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+      function writeLocalVault(arr) {
+        try { localStorage.setItem(PUB_VAULT_KEY, JSON.stringify(arr)); } catch (_) {}
+      }
+      function renderLocalVault() {
+        const items = readLocalVault();
+        if (btnToggleLocalVault) btnToggleLocalVault.textContent = `My Saved (${items.length})`;
+        if (!localSavedDrawer) return;
+        if (!items.length) {
+          localSavedDrawer.innerHTML = `<div class="local-vault-row"><span>Nothing saved on your system yet. Type or drop anything above and click "Save to My System".</span></div>`;
+          return;
+        }
+        localSavedDrawer.innerHTML = items.map((it, idx) => {
+          const preview = String(it.text || "").slice(0, 72).replace(/</g, "&lt;");
+          return `<div class="local-vault-row">
+            <span><b>#${it.uid}</b> · ${it.savedAt} · ${preview || "(file/hash)"}</span>
+            <div style="display:flex;gap:6px;">
+              <button class="ctrl" type="button" data-lv-load="${idx}">Load</button>
+              <button class="ctrl gold" type="button" data-lv-dl="${idx}">Download</button>
+            </div>
+          </div>`;
+        }).join("");
+        localSavedDrawer.querySelectorAll("[data-lv-load]").forEach(btn => {
+          btn.onclick = () => {
+            const it = readLocalVault()[Number(btn.getAttribute("data-lv-load"))];
+            if (!it) return;
+            renderVoxDisplayText(it.text || "", true);
+            pubVoxHash.textContent = `SHA-256: ${it.sha256 || ""}`;
+            pubVoxStatus.textContent = `SEALED BLACK BOX · LOADED SAVED ITEM FROM YOUR SYSTEM (UID #${it.uid})`;
+          };
+        });
+        localSavedDrawer.querySelectorAll("[data-lv-dl]").forEach(btn => {
+          btn.onclick = () => {
+            const it = readLocalVault()[Number(btn.getAttribute("data-lv-dl"))];
+            if (!it) return;
+            const blob = new Blob([JSON.stringify(it, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `jcs_local_uid_${it.uid}_${it.id}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          };
+        });
+      }
+      if (btnSaveLocal) {
+        btnSaveLocal.onclick = async () => {
+          touchUidActivity();
+          const draftTxt = (pubVoxWriter.value || "").trim();
+          const txt = sealedVoxText.trim() || draftTxt;
+          const hashLine = (pubVoxHash.textContent || "").replace(/^SHA-256(?: \([^)]+\))?:\s*/i, "");
+          if (!txt && (!hashLine || hashLine.startsWith("waiting"))) {
+            pubVoxStatus.textContent = "INITIATE TEXT ABOVE OR DROP A FILE FIRST BEFORE SAVING";
+            return;
+          }
+          if (draftTxt && !isVoxSealedBlack) {
+            renderVoxDisplayText(draftTxt, true);
+            setFloatBoxOpen(false, false);
+          }
+          const hex = txt ? await sha256Hex(txt) : hashLine;
+          const items = readLocalVault();
+          items.unshift({
+            id: String(Date.now()),
+            uid: uidState.uid,
+            savedAt: new Date().toLocaleTimeString(),
+            sha256: hex,
+            text: txt || `[File Hash Saved] ${hashLine}`
+          });
+          writeLocalVault(items.slice(0, 50));
+          renderLocalVault();
+          markVoxSent(`SENT TO PRIVATE STORAGE · UID #${uidState.uid} ✓`);
+        };
+      }
+      if (btnToggleLocalVault) {
+        btnToggleLocalVault.onclick = () => {
+          localSavedDrawer.classList.toggle("open");
+          renderLocalVault();
+        };
+      }
+      renderLocalVault();
+
+      // =========================================================================
+      // BUILT-IN READ-ALL FIRMWARE (Left-Click Hold Highlight + Right-Click Pop-Up)
+      // 100% client-side enhanced clear female voice — works offline with ZERO LLM!
+      // =========================================================================
+      const readAllPopup = document.getElementById("readAllPopup");
+      const btnReadAllSpeak = document.getElementById("btnReadAllSpeak");
+      const btnReadAllSavePrivate = document.getElementById("btnReadAllSavePrivate");
+      const btnReadAllStop = document.getElementById("btnReadAllStop");
+      const readAllVoiceTag = document.getElementById("readAllVoiceTag");
+      let leftMouseHeld = false;
+      let readAllChordAt = 0;
+      let stagedReadText = "";
+      let cachedFemaleVoice = null;
+      let readAllSpeechGen = 0;
+
+      function scoreFemaleVoice(v) {
+        const name = String(v.name || "");
+        const lang = String(v.lang || "").toLowerCase();
+        if (!lang.startsWith("en")) return -50;
+        let score = lang === "en-us" ? 20 : 12;
+        if (/natural|neural|enhanced|premium|online/i.test(name)) score += 35;
+        if (/aria|jenny|emma|ava|sonia|libby|samantha|victoria|karen|moira|tessa|serena|allison|shelley|sandy|zira|cortana|susan|heather|catherine|female/i.test(name)) score += 45;
+        if (/google us english/i.test(name)) score += 40;
+        if (/google uk english female/i.test(name)) score += 42;
+        if (/david|mark|george|daniel|alex|fred|bruce|ralph|male/i.test(name) && !/female/i.test(name)) score -= 40;
+        return score;
+      }
+
+      function pickEnhancedFemaleVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return cachedFemaleVoice;
+        let best = null, bestScore = -999;
+        for (const v of voices) {
+          const sc = scoreFemaleVoice(v);
+          if (sc > bestScore) { bestScore = sc; best = v; }
+        }
+        cachedFemaleVoice = best || voices[0];
+        if (cachedFemaleVoice && readAllVoiceTag) {
+          const shortName = String(cachedFemaleVoice.name || "CLEAR VOICE").replace(/Microsoft |Google |Online \(Natural\) /gi, "").split(" ")[0];
+          readAllVoiceTag.textContent = `${shortName.toUpperCase()} · CLEAR`;
+        }
+        return cachedFemaleVoice;
+      }
+      if ("speechSynthesis" in window) {
+        pickEnhancedFemaleVoice();
+        window.speechSynthesis.onvoiceschanged = () => pickEnhancedFemaleVoice();
+      }
+
+      function getHighlightedText() {
+        const ae = document.activeElement;
+        if (ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && ae.type === "text"))) {
+          const s = ae.selectionStart, e = ae.selectionEnd;
+          if (typeof s === "number" && typeof e === "number" && e > s) {
+            return String(ae.value || "").slice(s, e).trim();
+          }
+        }
+        const sel = window.getSelection ? window.getSelection() : null;
+        return sel ? String(sel.toString() || "").trim() : "";
+      }
+
+      function cleanForSpeech(raw) {
+        return String(raw || "")
+          .replace(/[`*_#~]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function splitSpeechChunks(text) {
+        const clean = cleanForSpeech(text);
+        if (!clean) return [];
+        const parts = clean.match(/[^.!?\n]+[.!?\n]*\s*/g) || [clean];
+        const chunks = [];
+        let buf = "";
+        for (const p of parts) {
+          if ((buf + p).length > 210 && buf.trim()) {
+            chunks.push(buf.trim());
+            buf = p;
+          } else {
+            buf += p;
+          }
+        }
+        if (buf.trim()) chunks.push(buf.trim());
+        return chunks;
+      }
+
+      let activeAudioEl = null;
+      let activeAudioUrl = null;
+
+      function stopReadAll(hidePopup = false) {
+        readAllSpeechGen += 1;
+        if (activeAudioEl) {
+          try { activeAudioEl.pause(); activeAudioEl.src = ""; } catch (_) {}
+          activeAudioEl = null;
+        }
+        if (activeAudioUrl) {
+          try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
+          activeAudioUrl = null;
+        }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        if (readAllPopup) {
+          readAllPopup.classList.remove("speaking");
+          if (hidePopup) readAllPopup.classList.remove("visible");
+        }
+      }
+
+      function speakReadAll(text) {
+        const clean = cleanForSpeech(text);
+        const chunks = splitSpeechChunks(clean);
+        if (!chunks.length) return;
+        stopReadAll(false);
+        const myGen = readAllSpeechGen;
+        readAllPopup.classList.add("visible", "speaking");
+        pubVoxStatus.textContent = `READ ALOUD LIVE (${clean.length} chars) · BUILT-IN SPEAKER BUS`;
+
+        const speakViaBrowser = () => {
+          if (myGen !== readAllSpeechGen) return;
+          if (!("speechSynthesis" in window)) {
+            readAllPopup.classList.remove("speaking");
+            pubVoxStatus.textContent = "READ ALOUD: Local audio unavailable.";
+            return;
+          }
+          const voice = pickEnhancedFemaleVoice();
+          let idx = 0;
+          function nextChunk() {
+            if (myGen !== readAllSpeechGen) return;
+            if (idx >= chunks.length) {
+              readAllPopup.classList.remove("speaking");
+              pubVoxStatus.textContent = "READ ALOUD COMPLETE · READY";
+              setTimeout(() => {
+                if (myGen === readAllSpeechGen && !readAllPopup.classList.contains("speaking")) {
+                  readAllPopup.classList.remove("visible");
+                }
+              }, 900);
+              return;
+            }
+            const utt = new SpeechSynthesisUtterance(chunks[idx++]);
+            if (voice) utt.voice = voice;
+            utt.lang = (voice && voice.lang) || "en-US";
+            utt.rate = 0.98;
+            utt.pitch = 1.07;
+            utt.volume = 1.0;
+            utt.onend = () => nextChunk();
+            utt.onerror = () => {
+              if (myGen === readAllSpeechGen) {
+                readAllPopup.classList.remove("speaking");
+                pubVoxStatus.textContent = "READ ALOUD STOPPED";
+              }
+            };
+            window.speechSynthesis.speak(utt);
+          }
+          nextChunk();
+        };
+
+        if (window.location && /^https?:$/i.test(window.location.protocol)) {
+          fetch("/api/tts/speak", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: clean }),
+          }).then((r) => {
+            if (!r.ok) throw new Error("no local tts");
+            return r.blob();
+          }).then((blob) => {
+            if (myGen !== readAllSpeechGen) return;
+            activeAudioUrl = URL.createObjectURL(blob);
+            activeAudioEl = new Audio(activeAudioUrl);
+            activeAudioEl.onended = () => {
+              if (myGen !== readAllSpeechGen) return;
+              stopReadAll(true);
+              pubVoxStatus.textContent = "READ ALOUD COMPLETE · READY";
+            };
+            activeAudioEl.onerror = () => speakViaBrowser();
+            activeAudioEl.play().catch(() => speakViaBrowser());
+          }).catch(() => speakViaBrowser());
+          return;
+        }
+        speakViaBrowser();
+      }
+
+      function showReadAllPopup(x, y, text) {
+        stagedReadText = text;
+        pickEnhancedFemaleVoice();
+        readAllPopup.classList.add("visible");
+        const pw = Math.max(210, readAllPopup.offsetWidth || 230);
+        const ph = Math.max(42, readAllPopup.offsetHeight || 44);
+        const left = Math.max(10, Math.min(window.innerWidth - pw - 10, x + 8));
+        const top = Math.max(10, Math.min(window.innerHeight - ph - 10, y - ph - 8));
+        readAllPopup.style.left = `${left}px`;
+        readAllPopup.style.top = `${top}px`;
+      }
+
+      const jcsQuickMenu = document.getElementById("jcsQuickMenu");
+      const qmItems = jcsQuickMenu ? Array.from(jcsQuickMenu.querySelectorAll(".qm-item")) : [];
+      let qmIdx = 0;
+      let qmOpenedAt = 0;
+      let rightHoldTimer = null;
+      let rightHoldStartXY = null;
+      let rightHoldFired = false;
+      let sideBtnHeld = false;
+      let leftDragDist = 0;
+      let leftLastXY = null;
+
+      let qmPressedIdx = -1;
+      let raOpenedAt = 0;
+      let raPressed = false;
+
+      function qmRefresh() {
+        qmItems.forEach((el, i) => el.classList.toggle("selected", i === qmIdx));
+      }
+      function hideQuickMenu() {
+        qmPressedIdx = -1;
+        if (jcsQuickMenu) jcsQuickMenu.classList.remove("visible");
+      }
+      function showQuickMenu(x, y) {
+        if (!jcsQuickMenu) return;
+        readAllPopup.classList.remove("visible");
+        qmIdx = 0;
+        qmPressedIdx = -1;
+        qmRefresh();
+        qmOpenedAt = Date.now();
+        jcsQuickMenu.classList.add("visible");
+        const mw = Math.max(196, jcsQuickMenu.offsetWidth || 206);
+        const mh = Math.max(176, jcsQuickMenu.offsetHeight || 184);
+        const left = Math.max(10, Math.min(window.innerWidth - mw - 10, x - 32));
+        const top = Math.max(10, Math.min(window.innerHeight - mh - 10, y - 14));
+        jcsQuickMenu.style.left = `${left}px`;
+        jcsQuickMenu.style.top = `${top}px`;
+      }
+      function executeQuickMenu(idx) {
+        const el = qmItems[idx];
+        hideQuickMenu();
+        if (!el) return;
+        const act = el.dataset.qm;
+        if (act === "read") {
+          const txt = getHighlightedText() || stagedReadText || sealedVoxText.trim() || (pubVoxWriter ? pubVoxWriter.value.trim() : "");
+          if (txt) speakReadAll(txt);
+        } else if (act === "readall") {
+          const voxTxt = sealedVoxText.trim() || (pubVoxWriter ? pubVoxWriter.value.trim() : "");
+          const repoEl = document.getElementById("pocRepository");
+          const pageTxt = voxTxt || (repoEl ? repoEl.innerText.trim() : document.body.innerText.trim());
+          if (pageTxt) speakReadAll(pageTxt);
+        } else if (act === "stop") {
+          stopReadAll(true);
+        } else if (act === "pebble") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (act === "restart") {
+          window.location.reload();
+        }
+      }
+      qmItems.forEach((el, idx) => {
+        el.addEventListener("mouseenter", () => { qmIdx = idx; qmRefresh(); });
+        el.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          e.stopPropagation();
+          if (Date.now() - qmOpenedAt < 280) { qmPressedIdx = -1; return; }
+          qmPressedIdx = idx;
+          qmIdx = idx;
+          qmRefresh();
+        });
+        el.addEventListener("mouseup", (e) => {
+          if (e.button !== 0) return;
+          e.stopPropagation();
+          if (qmPressedIdx === idx && Date.now() - qmOpenedAt >= 280) {
+            qmPressedIdx = -1;
+            executeQuickMenu(idx);
+          } else {
+            qmPressedIdx = -1;
+          }
+        });
+      });
+
+      window.addEventListener("mousedown", (e) => {
+        if (e.button === 3 || e.button === 4) {
+          sideBtnHeld = true;
+          return;
+        }
+        if (e.button === 0) {
+          leftMouseHeld = true;
+          leftDragDist = 0;
+          leftLastXY = [e.clientX, e.clientY];
+          if (!e.target.closest("#readAllPopup") && !readAllPopup.classList.contains("speaking")) {
+            readAllPopup.classList.remove("visible");
+          }
+          if (jcsQuickMenu && jcsQuickMenu.classList.contains("visible") && !e.target.closest("#jcsQuickMenu")) {
+            hideQuickMenu();
+          }
+          return;
+        }
+        if (e.button === 2) {
+          const isLeftHeld = leftMouseHeld || ((e.buttons & 1) !== 0);
+          const sel = getHighlightedText();
+          if (isLeftHeld && (leftDragDist >= 6 || sel.length > 0)) {
+            clearTimeout(pubHoldTimer);
+            pubHoldTimer = null;
+            clearTimeout(rightHoldTimer);
+            rightHoldFired = true;
+            readAllChordAt = Date.now();
+            hideQuickMenu();
+            if (sel.length > 0) {
+              raOpenedAt = Date.now();
+              raPressed = false;
+              showReadAllPopup(e.clientX - 36, e.clientY + 34, sel);
+            }
+            return;
+          }
+          if (jcsQuickMenu && jcsQuickMenu.classList.contains("visible") && !e.target.closest("#jcsQuickMenu")) {
+            if (Date.now() - qmOpenedAt >= 280) {
+              hideQuickMenu();
+              rightHoldFired = true;
+              return;
+            }
+          }
+          if (sideBtnHeld && !isLeftHeld) {
+            rightHoldFired = true;
+            readAllChordAt = Date.now();
+            showQuickMenu(e.clientX, e.clientY);
+            return;
+          }
+          rightHoldFired = false;
+          rightHoldStartXY = [e.clientX, e.clientY];
+          clearTimeout(rightHoldTimer);
+          const rx = e.clientX, ry = e.clientY;
+          rightHoldTimer = setTimeout(() => {
+            rightHoldFired = true;
+            readAllChordAt = Date.now();
+            showQuickMenu(rx, ry);
+          }, 450);
+        }
+      }, true);
+
+      window.addEventListener("mousemove", (e) => {
+        if (leftMouseHeld && leftLastXY) {
+          leftDragDist += Math.hypot(e.clientX - leftLastXY[0], e.clientY - leftLastXY[1]);
+          leftLastXY = [e.clientX, e.clientY];
+        }
+        if (rightHoldTimer && rightHoldStartXY) {
+          if (Math.hypot(e.clientX - rightHoldStartXY[0], e.clientY - rightHoldStartXY[1]) > 22) {
+            clearTimeout(rightHoldTimer);
+            rightHoldTimer = null;
+          }
+        }
+        if (jcsQuickMenu && jcsQuickMenu.classList.contains("visible") && (Date.now() - qmOpenedAt) >= 360) {
+          const r = jcsQuickMenu.getBoundingClientRect();
+          const pad = 12;
+          if (e.clientX < r.left - pad || e.clientX > r.right + pad || e.clientY < r.top - pad || e.clientY > r.bottom + pad) {
+            hideQuickMenu();
+          }
+        }
+        if (readAllPopup.classList.contains("visible") && !readAllPopup.classList.contains("speaking") && (Date.now() - raOpenedAt) >= 360) {
+          const r = readAllPopup.getBoundingClientRect();
+          const pad = 14;
+          if (e.clientX < r.left - pad || e.clientX > r.right + pad || e.clientY < r.top - pad || e.clientY > r.bottom + pad) {
+            readAllPopup.classList.remove("visible");
+          }
+        }
+      }, true);
+
+      window.addEventListener("mouseup", (e) => {
+        if (e.button === 0) { leftMouseHeld = false; leftLastXY = null; }
+        if (e.button === 3 || e.button === 4) sideBtnHeld = false;
+        if (e.button === 2) {
+          clearTimeout(rightHoldTimer);
+          rightHoldTimer = null;
+          rightHoldStartXY = null;
+        }
+      }, true);
+
+      window.addEventListener("contextmenu", (e) => {
+        const chordFresh = (Date.now() - readAllChordAt) < 750 || rightHoldFired;
+        const isLeftHeld = leftMouseHeld || ((e.buttons & 1) !== 0);
+        const sel = getHighlightedText();
+        if (chordFresh || (isLeftHeld && sel.length > 0)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (isLeftHeld && sel.length > 0) {
+            raOpenedAt = Date.now();
+            showReadAllPopup(e.clientX - 36, e.clientY + 34, sel);
+          }
+          rightHoldFired = false;
+        }
+      }, true);
+
+      if (btnReadAllSpeak) {
+        btnReadAllSpeak.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          e.stopPropagation();
+          raPressed = (Date.now() - raOpenedAt) >= 220;
+        });
+        btnReadAllSpeak.addEventListener("mouseup", (e) => {
+          if (e.button !== 0) return;
+          e.stopPropagation();
+          if (raPressed) {
+            raPressed = false;
+            const txt = stagedReadText || getHighlightedText();
+            if (txt) speakReadAll(txt);
+          }
+        });
+      }
+      if (btnReadAllSavePrivate) {
+        btnReadAllSavePrivate.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const txt = (stagedReadText || getHighlightedText() || "").trim();
+          readAllPopup.classList.remove("visible");
+          if (!txt) return;
+          touchUidActivity();
+          const hex = await sha256Hex(txt);
+          const items = readLocalVault();
+          items.unshift({
+            id: String(Date.now()),
+            uid: uidState.uid,
+            savedAt: new Date().toLocaleTimeString(),
+            sha256: hex,
+            text: txt
+          });
+          writeLocalVault(items.slice(0, 50));
+          renderLocalVault();
+          markVoxSent(`SENT SELECTION TO PRIVATE STORAGE · UID #${uidState.uid} ✓`);
+        });
+      }
+      if (btnReadAllStop) {
+        btnReadAllStop.addEventListener("click", (e) => {
+          e.stopPropagation();
+          stopReadAll(true);
+          pubVoxStatus.textContent = "READ ALOUD STOPPED · READY";
+        });
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ContextMenu") {
+          e.preventDefault();
+          if (jcsQuickMenu && jcsQuickMenu.classList.contains("visible")) hideQuickMenu();
+          else showQuickMenu(Math.round(window.innerWidth * 0.5), Math.round(window.innerHeight * 0.4));
+          return;
+        }
+        if (jcsQuickMenu && jcsQuickMenu.classList.contains("visible")) {
+          if (e.key === "Escape") { e.preventDefault(); hideQuickMenu(); return; }
+          if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); qmIdx = (qmIdx + 1) % qmItems.length; qmRefresh(); return; }
+          if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); qmIdx = (qmIdx - 1 + qmItems.length) % qmItems.length; qmRefresh(); return; }
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (Date.now() - qmOpenedAt >= 250) executeQuickMenu(qmIdx);
+            return;
+          }
+        }
+        if (readAllPopup.classList.contains("visible") && e.key === "Enter") {
+          e.preventDefault();
+          if (readAllPopup.classList.contains("speaking")) stopReadAll(true);
+          else { const txt = stagedReadText || getHighlightedText(); if (txt) speakReadAll(txt); }
+          return;
+        }
+        if (e.key === "Escape" && (readAllPopup.classList.contains("visible") || readAllPopup.classList.contains("speaking"))) {
+          stopReadAll(true);
+        }
+      });
+
+      const btnCourtesyReadAllDrop = document.getElementById("btnCourtesyReadAllDrop");
+      if (btnCourtesyReadAllDrop) {
+        btnCourtesyReadAllDrop.onclick = () => {
+          const dropHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>JiminiCrikitS · Courtesy Read-Aloud Drop</title><style>html,body{margin:0;min-height:100vh;background:#040608;color:#eef5fa;font-family:system-ui,sans-serif;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='28' r='24' fill='%231cb8ff' fill-opacity='0.42'/%3E%3Cpath d='M4 4L28 13L19 19L13 28Z' fill='%231eb4ff' stroke='%23000' stroke-width='2.4'/%3E%3Ccircle cx='28' cy='28' r='11.8' fill='%230052eb' stroke='%23000' stroke-width='2.4'/%3E%3Ccircle cx='28' cy='28' r='9.2' fill='none' stroke='%234de6ff' stroke-opacity='0.72' stroke-width='1.4'/%3E%3Cellipse cx='25.2' cy='23.4' rx='5.6' ry='2.7' transform='rotate(-28 25.2 23.4)' fill='%23fff' fill-opacity='0.92'/%3E%3C/svg%3E") 2 2,auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}main{width:min(760px,100%);background:#080d14;border:1.5px solid #000;box-shadow:inset 0 1px 0 rgba(58,141,255,.38),0 18px 48px rgba(0,0,0,.75);border-radius:14px;padding:18px;display:grid;gap:12px}h1{margin:0;font-size:17px;color:#dbeeff;letter-spacing:.04em}p{margin:0;font:12px/1.5 ui-monospace,monospace;color:#9bb6c4}textarea{width:100%;min-height:220px;background:#03060a;color:#eef5fa;border:1px solid rgba(58,141,255,.35);border-radius:10px;padding:12px;font:14px/1.6 system-ui,sans-serif;box-sizing:border-box}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{background:rgba(44,120,239,.18);color:#ebf5ff;border:1px solid rgba(58,141,255,.55);border-radius:8px;padding:8px 14px;font:700 11.5px/1 ui-monospace,monospace;cursor:pointer}button.stop{background:rgba(184,58,80,.2);border-color:rgba(224,96,120,.55);color:#ffdce3}#pop,#qm{position:fixed;display:none;padding:8px;border-radius:11px;background:rgba(5,9,16,.96);border:1.5px solid rgba(58,141,255,.58);box-shadow:0 12px 32px rgba(0,0,0,.8)}#pop.on{display:inline-flex;flex-direction:column;gap:4px}#qm.on{display:flex;flex-direction:column;gap:4px;min-width:190px}#qm button{text-align:left;background:rgba(11,18,30,.72);border-color:rgba(255,255,255,.1)}#qm button.sel{background:rgba(44,120,239,.28);border-color:rgba(74,158,255,.92)}</style></head><body><main><h1>JiminiCrikitS · Courtesy Read-Aloud Firmware</h1><p>Zero install · Zero LLM · Built-in speaker bus · Locked Eyeball-Blue Cursor. Left-click drag over text + Right-click = Read Aloud only. Hold Right-click = Locked Quick Menu (separate Click or ↑↓ + Enter; move outside box to close).</p><textarea id="tx" placeholder="Paste or type anything here to hear it read aloud clearly..."></textarea><div class="row"><button id="bGo">READ ALOUD</button><button class="stop" id="bStop">STOP</button><span id="st" style="font:11px ui-monospace,monospace;color:#8cc8ff">READY</span></div></main><div id="pop"><div style="font:700 9px ui-monospace,monospace;color:#9ac6ff;padding:1px 6px">READ ALOUD</div><button id="pGo">Read Aloud</button></div><div id="qm"><div style="font:700 9px ui-monospace,monospace;color:#9ac6ff;padding:1px 6px">QUICK MENU · LOCKED</div><button class="sel" data-a="read">Read Aloud</button><button data-a="stop">Stop Audio</button><button data-a="reload">Restart</button><button data-a="close">Close</button></div><script>(()=>{const tx=document.getElementById("tx"),st=document.getElementById("st"),pop=document.getElementById("pop"),qm=document.getElementById("qm"),qbs=[...qm.querySelectorAll("button")];let lh=false,ca=0,sg="",gn=0,qi=0,qa=0,qp=-1,ra=0,rp=false,rt=null,rf=false;function pv(){const vs=(speechSynthesis.getVoices()||[]);let b=null,bs=-999;for(const v of vs){const n=v.name||"",l=(v.lang||"").toLowerCase();if(!l.startsWith("en"))continue;let s=l==="en-us"?20:12;if(/natural|neural|enhanced|online/i.test(n))s+=35;if(/aria|jenny|emma|ava|sonia|samantha|victoria|karen|zira|google us english|female/i.test(n))s+=45;if(/david|mark|daniel|alex|male/i.test(n)&&!/female/i.test(n))s-=40;if(s>bs){bs=s;b=v;}}return b||vs[0]||null;}speechSynthesis.onvoiceschanged=pv;function gt(){if(tx.selectionEnd>tx.selectionStart)return tx.value.slice(tx.selectionStart,tx.selectionEnd).trim();return(getSelection().toString()||"").trim();}function stop(){gn++;speechSynthesis.cancel();pop.classList.remove("on");st.textContent="STOPPED";}function say(r){const c=String(r||"").replace(/\s+/g," ").trim();if(!c)return;const ps=c.match(/[^.!?\n]+[.!?\n]*\s*/g)||[c];stop();const mg=gn,v=pv();let i=0;st.textContent="READING ALOUD...";(function nx(){if(mg!==gn)return;if(i>=ps.length){st.textContent="COMPLETE";return;}const u=new SpeechSynthesisUtterance(ps[i++]);if(v)u.voice=v;u.rate=0.98;u.pitch=1.07;u.onend=nx;speechSynthesis.speak(u);})();}function qr(){qbs.forEach((b,i)=>b.classList.toggle("sel",i===qi));}function qrun(i){const a=qbs[i]?.dataset.a;qm.classList.remove("on");qp=-1;if(a==="read")say(gt()||tx.value);else if(a==="stop")stop();else if(a==="reload")location.reload();}qbs.forEach((b,i)=>{b.onmouseenter=()=>{qi=i;qr();};b.onmousedown=e=>{if(e.button!==0)return;e.stopPropagation();if(Date.now()-qa<280){qp=-1;return;}qp=i;qi=i;qr();};b.onmouseup=e=>{if(e.button!==0)return;e.stopPropagation();if(qp===i&&Date.now()-qa>=280)qrun(i);else qp=-1;};});document.getElementById("bGo").onclick=()=>say(gt()||tx.value);document.getElementById("bStop").onclick=stop;const pGo=document.getElementById("pGo");pGo.onmousedown=e=>{if(e.button!==0)return;e.stopPropagation();rp=Date.now()-ra>=220;};pGo.onmouseup=e=>{if(e.button!==0)return;e.stopPropagation();if(rp){rp=false;pop.classList.remove("on");say(sg||gt());}};addEventListener("mousedown",e=>{if(e.button===0){lh=true;if(!e.target.closest("#pop"))pop.classList.remove("on");if(!e.target.closest("#qm"))qm.classList.remove("on");}if(e.button===2){if(lh||(e.buttons&1)){const s=gt();if(s){clearTimeout(rt);rf=true;ca=Date.now();ra=Date.now();rp=false;sg=s;qm.classList.remove("on");pop.style.left=Math.max(8,Math.min(innerWidth-165,e.clientX-30))+"px";pop.style.top=Math.max(8,Math.min(innerHeight-90,e.clientY-14))+"px";pop.classList.add("on");}return;}if(qm.classList.contains("on")&&!e.target.closest("#qm")&&Date.now()-qa>=280){qm.classList.remove("on");rf=true;return;}rf=false;clearTimeout(rt);const rx=e.clientX,ry=e.clientY;rt=setTimeout(()=>{rf=true;ca=Date.now();qa=Date.now();qi=0;qp=-1;qr();pop.classList.remove("on");qm.style.left=Math.max(8,Math.min(innerWidth-205,rx-32))+"px";qm.style.top=Math.max(8,Math.min(innerHeight-190,ry-14))+"px";qm.classList.add("on");},450);}},true);addEventListener("mousemove",e=>{if(qm.classList.contains("on")&&Date.now()-qa>=360){const r=qm.getBoundingClientRect();if(e.clientX<r.left-12||e.clientX>r.right+12||e.clientY<r.top-12||e.clientY>r.bottom+12)qm.classList.remove("on");}if(pop.classList.contains("on")&&Date.now()-ra>=360){const r=pop.getBoundingClientRect();if(e.clientX<r.left-14||e.clientX>r.right+14||e.clientY<r.top-14||e.clientY>r.bottom+14)pop.classList.remove("on");}},true);addEventListener("mouseup",e=>{if(e.button===0)lh=false;if(e.button===2){clearTimeout(rt);rt=null;}},true);addEventListener("keydown",e=>{if(qm.classList.contains("on")){if(e.key==="Escape")qm.classList.remove("on");else if(e.key==="ArrowDown"){e.preventDefault();qi=(qi+1)%qbs.length;qr();}else if(e.key==="ArrowUp"){e.preventDefault();qi=(qi-1+qbs.length)%qbs.length;qr();}else if(e.key==="Enter"&&Date.now()-qa>=280){e.preventDefault();qrun(qi);}}else if(pop.classList.contains("on")&&e.key==="Enter"&&Date.now()-ra>=220){e.preventDefault();pop.classList.remove("on");say(sg||gt());}else if(e.key==="Escape")stop();});addEventListener("contextmenu",e=>{if(rf||Date.now()-ca<700||((e.buttons&1)&&gt())){e.preventDefault();e.stopImmediatePropagation();rf=false;}},true);})();<\/script></body></html>`;
+          const blob = new Blob([dropHtml], { type: "text/html;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "JiminiCrikitS_ReadAll_Courtesy_Drop.html";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+          markVoxSent("SENT · COURTESY READ-ALL DROP DELIVERED ✓");
+        };
+      }
 
       window.addEventListener("load", () => {
         if (window.JCS_UNIVERSAL) {
@@ -2255,10 +3364,207 @@
     },
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", ensurePill);
-  } else {
+  // =========================================================================
+  // SELF-CONTAINED READ-ALL POP-UP FIRMWARE (Device Built-In Clear Voice)
+  // Trigger: Hold Left-Click while highlighting text -> press Right-Click.
+  // Pre-equipped inside the Egg and every connected room — 100% self-contained
+  // read-aloud using only the device's built-in voice (zero LLM / zero server).
+  // =========================================================================
+  function initUniversalReadAll() {
+    if (document.getElementById("readAllPopup")) return;
+    if (!document.body) return;
+
+    const style = document.createElement("style");
+    style.id = "jcs-universal-readall-style";
+    const NEON_CURSOR_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='a' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%232dff9a' stop-opacity='0.72'/%3E%3Cstop offset='50%25' stop-color='%2300e676' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%2300ff88' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='o' cx='38%25' cy='34%25' r='64%25'%3E%3Cstop offset='0%25' stop-color='%23eafff5'/%3E%3Cstop offset='30%25' stop-color='%234affaa'/%3E%3Cstop offset='70%25' stop-color='%23049b52'/%3E%3Cstop offset='100%25' stop-color='%23021f13'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='24' fill='url(%23a)'/%3E%3Cpath d='M4 4L28 13L19 19L13 28Z' fill='%232cff98' stroke='%23000' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='28' r='11.5' fill='url(%23o)' stroke='%23000' stroke-width='2.5'/%3E%3Ccircle cx='26.5' cy='26.5' r='3.4' fill='%23effff8'/%3E%3C/svg%3E";
+    style.textContent = `
+      html, body { cursor: url("${NEON_CURSOR_URI}") 2 2, auto; }
+      #readAllPopup {
+        position: fixed; z-index: 2147483640; display: none; align-items: center; gap: 7px;
+        padding: 6px 9px; border-radius: 10px; background: rgba(6, 10, 15, 0.94);
+        border: 1.5px solid #000000;
+        box-shadow: inset 0 1px 0 rgba(230, 191, 100, 0.45), 0 10px 28px rgba(0, 0, 0, 0.78);
+        backdrop-filter: blur(12px); font-family: "JetBrains Mono", ui-monospace, monospace;
+        user-select: none;
+      }
+      #readAllPopup.visible { display: inline-flex; }
+      #readAllPopup .ra-btn {
+        background: rgba(199, 166, 89, 0.18); color: #fff6dc;
+        border: 1px solid rgba(230, 191, 100, 0.55); border-radius: 7px;
+        padding: 6px 11px; font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace;
+        letter-spacing: 0.08em; cursor: pointer;
+      }
+      #readAllPopup .ra-btn:hover { background: rgba(230, 191, 100, 0.30); }
+      #readAllPopup .ra-stop {
+        display: none; background: rgba(184, 58, 80, 0.22); color: #ffdce3;
+        border: 1px solid rgba(224, 96, 120, 0.55); border-radius: 7px;
+        padding: 6px 9px; font: 700 10.5px/1 "JetBrains Mono", ui-monospace, monospace; cursor: pointer;
+      }
+      #readAllPopup.speaking .ra-stop { display: inline-block; }
+      #readAllPopup .ra-tag {
+        font-size: 9.5px; color: #72d3b8; letter-spacing: 0.05em;
+        max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      }
+    `;
+    document.head.appendChild(style);
+
+    const popup = document.createElement("div");
+    popup.id = "readAllPopup";
+    popup.setAttribute("role", "menu");
+    popup.setAttribute("aria-label", "Read All Aloud");
+    popup.innerHTML = `<button class="ra-btn" id="btnReadAllSpeak" type="button">READ ALL</button><button class="ra-stop" id="btnReadAllStop" type="button">STOP</button><span class="ra-tag" id="readAllVoiceTag">CLEAR VOICE</span>`;
+    document.body.appendChild(popup);
+
+    const btnSpeak = popup.querySelector("#btnReadAllSpeak");
+    const btnStop = popup.querySelector("#btnReadAllStop");
+    const tagEl = popup.querySelector("#readAllVoiceTag");
+
+    let leftHeld = false;
+    let chordAt = 0;
+    let staged = "";
+    let cachedVoice = null;
+    let gen = 0;
+
+    function scoreVoice(v) {
+      const name = String(v.name || "");
+      const lang = String(v.lang || "").toLowerCase();
+      if (!lang.startsWith("en")) return -50;
+      let sc = lang === "en-us" ? 20 : 12;
+      if (/natural|neural|enhanced|premium|online/i.test(name)) sc += 35;
+      if (/aria|jenny|emma|ava|sonia|libby|samantha|victoria|karen|moira|tessa|serena|allison|shelley|sandy|zira|cortana|susan|heather|catherine|female/i.test(name)) sc += 45;
+      if (/google us english/i.test(name)) sc += 40;
+      if (/google uk english female/i.test(name)) sc += 42;
+      if (/david|mark|george|daniel|alex|fred|bruce|ralph|male/i.test(name) && !/female/i.test(name)) sc -= 40;
+      return sc;
+    }
+
+    function pickVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const list = window.speechSynthesis.getVoices() || [];
+      if (!list.length) return cachedVoice;
+      let best = null, bestSc = -999;
+      for (const v of list) {
+        const s = scoreVoice(v);
+        if (s > bestSc) { bestSc = s; best = v; }
+      }
+      cachedVoice = best || list[0];
+      if (cachedVoice && tagEl) {
+        const shortName = String(cachedVoice.name || "CLEAR VOICE").replace(/Microsoft |Google |Online \(Natural\) /gi, "").split(" ")[0];
+        tagEl.textContent = `${shortName.toUpperCase()} · CLEAR`;
+      }
+      return cachedVoice;
+    }
+    if ("speechSynthesis" in window) {
+      pickVoice();
+      window.speechSynthesis.onvoiceschanged = () => pickVoice();
+    }
+
+    function getSelectionText() {
+      const ae = document.activeElement;
+      if (ae && (ae.tagName === "TEXTAREA" || (ae.tagName === "INPUT" && ae.type === "text"))) {
+        const s = ae.selectionStart, e = ae.selectionEnd;
+        if (typeof s === "number" && typeof e === "number" && e > s) return String(ae.value || "").slice(s, e).trim();
+      }
+      const sel = window.getSelection ? window.getSelection() : null;
+      return sel ? String(sel.toString() || "").trim() : "";
+    }
+
+    function stopSpeak(hide = false) {
+      gen += 1;
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      popup.classList.remove("speaking");
+      if (hide) popup.classList.remove("visible");
+    }
+
+    function speakText(raw) {
+      const clean = String(raw || "").replace(/[`*_#~]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!clean || !("speechSynthesis" in window)) return;
+      const parts = clean.match(/[^.!?\n]+[.!?\n]*\s*/g) || [clean];
+      const chunks = [];
+      let buf = "";
+      for (const p of parts) {
+        if ((buf + p).length > 210 && buf.trim()) { chunks.push(buf.trim()); buf = p; }
+        else buf += p;
+      }
+      if (buf.trim()) chunks.push(buf.trim());
+      stopSpeak(false);
+      const myGen = gen;
+      const v = pickVoice();
+      popup.classList.add("visible", "speaking");
+      let i = 0;
+      function next() {
+        if (myGen !== gen) return;
+        if (i >= chunks.length) {
+          popup.classList.remove("speaking");
+          setTimeout(() => { if (myGen === gen && !popup.classList.contains("speaking")) popup.classList.remove("visible"); }, 900);
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(chunks[i++]);
+        if (v) u.voice = v;
+        u.lang = (v && v.lang) || "en-US";
+        u.rate = 0.98;
+        u.pitch = 1.07;
+        u.volume = 1.0;
+        u.onend = () => next();
+        u.onerror = () => { if (myGen === gen) popup.classList.remove("speaking"); };
+        window.speechSynthesis.speak(u);
+      }
+      next();
+    }
+
+    function showAt(x, y, txt) {
+      staged = txt;
+      pickVoice();
+      popup.classList.add("visible");
+      const pw = Math.max(210, popup.offsetWidth || 230);
+      const ph = Math.max(42, popup.offsetHeight || 44);
+      popup.style.left = `${Math.max(10, Math.min(window.innerWidth - pw - 10, x + 8))}px`;
+      popup.style.top = `${Math.max(10, Math.min(window.innerHeight - ph - 10, y - ph - 8))}px`;
+    }
+
+    window.addEventListener("mousedown", (e) => {
+      if (e.button === 0) {
+        leftHeld = true;
+        if (!e.target.closest("#readAllPopup") && !popup.classList.contains("speaking")) popup.classList.remove("visible");
+        return;
+      }
+      if (e.button === 2) {
+        const isLeft = leftHeld || ((e.buttons & 1) !== 0);
+        const sel = getSelectionText();
+        if (isLeft && sel.length > 0) {
+          chordAt = Date.now();
+          showAt(e.clientX, e.clientY, sel);
+        }
+      }
+    }, true);
+
+    window.addEventListener("mouseup", (e) => { if (e.button === 0) leftHeld = false; }, true);
+
+    window.addEventListener("contextmenu", (e) => {
+      const fresh = (Date.now() - chordAt) < 650;
+      const isLeft = leftHeld || ((e.buttons & 1) !== 0);
+      const sel = getSelectionText();
+      if (fresh || (isLeft && sel.length > 0)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (sel.length > 0) showAt(e.clientX, e.clientY, sel);
+      }
+    }, true);
+
+    btnSpeak.addEventListener("click", (e) => { e.stopPropagation(); const t = staged || getSelectionText(); if (t) speakText(t); });
+    btnStop.addEventListener("click", (e) => { e.stopPropagation(); stopSpeak(true); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape" && (popup.classList.contains("visible") || popup.classList.contains("speaking"))) stopSpeak(true); });
+  }
+
+  function bootUniversal() {
     ensurePill();
+    initUniversalReadAll();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootUniversal);
+  } else {
+    bootUniversal();
   }
 })();
 
