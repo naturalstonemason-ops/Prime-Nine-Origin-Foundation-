@@ -1022,6 +1022,241 @@
       color: rgba(145, 175, 204, 0.74);
       padding: 3px 8px 1px;
     }
+    /* =========================================================================
+       PUBLIC DIAL · 6 EXHIBIT & NOTARY RECORD WINDOWS · SLITTED VAULT DROP
+       Forging the Opal Corbel | Lintel of Language (100% Client-Side, Zero Leaks)
+       ========================================================================= */
+    .pub-galleries-sec {
+      padding: 16px 18px 18px;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.55);
+      background: radial-gradient(960px 420px at 50% 0%, rgba(167, 153, 216, 0.07), transparent 68%), #05070b;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pub-dial-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(199, 166, 89, 0.42);
+      background: linear-gradient(180deg, rgba(16, 22, 32, 0.9), rgba(7, 10, 15, 0.96));
+    }
+    .pub-dial-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .pub-dial-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dial-chip {
+      appearance: none;
+      border: 1px solid rgba(59, 74, 76, 0.8);
+      background: #070a10;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+    .dial-chip:hover, .dial-chip.active {
+      border-color: var(--opal-ice);
+      color: #eef8ff;
+      background: rgba(126, 200, 220, 0.14);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .exhibit-win {
+      border: 1px solid rgba(59, 74, 76, 0.72);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #0b0f16 0%, #05070b 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .exhibit-win:hover {
+      border-color: rgba(199, 166, 89, 0.72);
+      transform: translateY(-2px);
+    }
+    .exhibit-thumb {
+      position: relative;
+      height: 118px;
+      background: #030508;
+      border-bottom: 1px solid rgba(59, 74, 76, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .exhibit-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .exhibit-origin-tag {
+      position: absolute;
+      top: 8px;
+      left: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(199, 166, 89, 0.58);
+      background: rgba(4, 6, 10, 0.86);
+      color: #ffeab3;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+    .exhibit-seal-tag {
+      position: absolute;
+      top: 8px;
+      right: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(86, 214, 163, 0.52);
+      background: rgba(4, 10, 8, 0.86);
+      color: var(--opal-mint);
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+    }
+    .exhibit-body {
+      padding: 12px 13px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .exhibit-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+      color: #f4f1e8;
+    }
+    .exhibit-figures {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--opal-ice);
+      line-height: 1.45;
+    }
+    .exhibit-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: #c8ccd2;
+      flex: 1;
+    }
+    .exhibit-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(59, 74, 76, 0.42);
+    }
+    .exhibit-actions .ctrl {
+      padding: 4px 8px;
+      font-size: 9.5px;
+    }
+
+    /* Slitted Vault Drop (Direct Public Note Slot with SHA-256 Notary Receipt) */
+    .vault-slit-card {
+      margin-top: 4px;
+      border-radius: 15px;
+      border: 1px solid rgba(199, 166, 89, 0.48);
+      background: linear-gradient(180deg, #090d14 0%, #030508 100%);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .vault-slit-opening {
+      height: 12px;
+      width: min(460px, 100%);
+      margin: 0 auto 2px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1.5px solid rgba(199, 166, 89, 0.55);
+      box-shadow: inset 0 4px 10px #000000, 0 0 16px rgba(199, 166, 89, 0.16);
+    }
+    .vault-slit-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 0.6fr) minmax(170px, 0.6fr) minmax(0, 1.8fr);
+      gap: 8px;
+    }
+    @media (max-width: 780px) {
+      .vault-slit-row { grid-template-columns: 1fr; }
+    }
+    .slit-in {
+      background: rgba(4, 7, 12, 0.88);
+      color: var(--ink);
+      border: 1px solid rgba(59, 74, 76, 0.78);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .slit-in:focus {
+      border-color: var(--opal-mint);
+    }
+    .slit-receipt {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(86, 214, 163, 0.45);
+      background: rgba(4, 10, 9, 0.88);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #d6fff0;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .slit-receipt.open { display: flex; }
+
+    /* Exhibit Lightbox Modal */
+    #exhibitModal {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(2, 4, 8, 0.84);
+      backdrop-filter: blur(10px);
+    }
+    #exhibitModal.open { display: flex; }
+    .exhibit-modal-card {
+      width: min(720px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1.5px solid rgba(199, 166, 89, 0.68);
+      background: #070a10;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
     /* Full-Screen Locked Ocular Pebble Hero (1 page up above intact JetTexS Vox Box fascia) */
     .pebble-hero-stage {
       position: relative;
@@ -1058,6 +1293,8 @@
         <div class="head-actions">
           <span class="uid-pill" id="pubUidPill" title="Universal Unique 6-Digit Instance ID · Reused continuously while interacting · Saved items stay on your system">UID #------ · LOCAL</span>
           <a class="ctrl" id="btnLiveScreenTop" href="#pebbleHeroStage" title="Jump up to the constant full-screen Ocular Pebble live screen">Live Screen ▴</a>
+          <a class="ctrl" href="#publicGalleries" data-cur="pin">Public Galleries ↓</a>
+          <a class="ctrl" href="#slittedVaultDrop" data-cur="pin">Vault Slit ↓</a>
           <button class="ctrl on" id="btnNeonGuide" type="button">? Neon Guide</button>
           <a class="ctrl gold" href="#pocRepository">Proof Repository ↓</a>
           <button class="ctrl" data-jcs-display-mode-btn type="button">AUTO</button>
@@ -1167,6 +1404,69 @@
         </div>
       </section>
 
+      <!-- PUBLIC DIAL · 6 SEEABLE PUBLIC RECORD & GALLERY WINDOWS · SLITTED VAULT DROP -->
+      <section class="pub-galleries-sec" id="publicGalleries" aria-label="Opal Corbel Lintel of Language Public Galleries">
+        <div class="pub-dial-bar" id="publicDial">
+          <div>
+            <div class="pub-dial-title">OPAL CORBEL | LINTEL OF LANGUAGE · PUBLIC DIAL &amp; NOTARY WINDOWS</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px;">Dates of Origin · Thumbnails · Historical Figures · Exact HTML / JSON / Print-PDF Public Notary Seals</div>
+          </div>
+          <div class="pub-dial-chips" id="pubDialChips">
+            <button class="dial-chip active" type="button" data-cur="pin" data-dial="all">ALL (6)</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="heschtledite">01 Heschtledite</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="lunar">02 Lunar Eclipse</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="studio">03 Musical Studio</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="art">04 Art-Offical</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="jettexs">05 JetTexS &amp; Firm</button>
+            <button class="dial-chip" type="button" data-cur="pin" data-dial="corbel">06 Opal Corbel | Lintel</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="pubGalleryGrid"></div>
+
+        <!-- SLITTED VAULT DROP: Direct Public Note Slot with Instant SHA-256 Notary Receipt -->
+        <div class="vault-slit-card" id="slittedVaultDrop">
+          <div class="vault-slit-opening" aria-hidden="true"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div class="pub-dial-title">SLITTED VAULT DROP · DIRECT PUBLIC NOTE &amp; NOTARY RECEIPT</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px;">Slip a direct note through the vault slit — mints a timestamped SHA-256 Notary Slip you can submit to the public repository or save privately offline.</div>
+            </div>
+            <span class="badge" id="slitStatusBadge">VAULT SLIT OPEN · ZERO TRACKING</span>
+          </div>
+          <div class="vault-slit-row">
+            <input class="slit-in" id="slitSenderInput" type="text" placeholder="Your handle / name (optional)" autocomplete="off" />
+            <select class="slit-in" id="slitTopicSelect" aria-label="Vault Drop Window Topic">
+              <option value="Opal Corbel | Lintel of Language">Topic: Opal Corbel | Lintel of Language</option>
+              <option value="Heschtledite Specimens">Topic: Heschtledite Specimens</option>
+              <option value="Lunar Eclipse Observatory">Topic: Lunar Eclipse Observatory</option>
+              <option value="Musical Studio & Harmonics">Topic: Musical Studio &amp; Harmonics</option>
+              <option value="Art-Offical · Lunatic Visuals">Topic: Art-Offical · Lunatic Visuals</option>
+              <option value="JetTexS · People's Haptic & The Firm">Topic: JetTexS · People's Haptic &amp; The Firm</option>
+              <option value="Copyright · Black's Law · Grammar">Topic: Copyright · Black's Law · Grammar</option>
+            </select>
+            <input class="slit-in" id="slitNoteInput" type="text" placeholder="Write your direct note to slip into the vault..." autocomplete="off" />
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="ctrl gold" id="btnSlipVaultNote" type="button" data-cur="public-out">SLIP THROUGH VAULT SLIT ↵</button>
+            <button class="ctrl" id="btnClearSlitNote" type="button" data-cur="red">CLEAR</button>
+            <span style="font-family:var(--mono);font-size:10px;color:var(--muted);" id="slitInlineMsg">Every slip receives an independent browser SHA-256 Notary Seal.</span>
+          </div>
+          <div class="slit-receipt" id="slitReceiptBox">
+            <div id="slitReceiptText" style="white-space:pre-wrap;word-break:break-all;"></div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;">
+              <a class="ctrl gold" id="btnSlitGithubDrop" href="#" target="_blank" rel="noopener" data-cur="public-out">SUBMIT TO PUBLIC REPOSITORY SLIT ↗</a>
+              <button class="ctrl" id="btnSlitSavePrivate" type="button" data-cur="store">SAVE SEALED RECEIPT (.JSON)</button>
+              <button class="ctrl" id="btnSlitCopyReceipt" type="button" data-cur="private">COPY NOTARY SLIP</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="exhibitModal" role="dialog" aria-modal="true" aria-label="Public Exhibit Record">
+        <div class="exhibit-modal-card" id="exhibitModalCard"></div>
+      </div>
+
       <!-- BOTTOM SECTION: PRESERVED PUBLIC DISCLAIMER, PROOF-OF-CONCEPT REPOSITORY & COPYRIGHT -->
       <div class="repo-divider" id="pocRepository">
         <span>PUBLIC DISCLAIMER · PROOF-OF-CONCEPT IMMUTABLE REPOSITORY · COPYRIGHT</span>
@@ -1218,7 +1518,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T01:12:17-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T02:06:19-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -2719,6 +3019,316 @@
           stopReadAll(true);
         }
       });
+
+      // =========================================================================
+      // PUBLIC DIAL · 6 SEEABLE EXHIBIT & NOTARY WINDOWS · SLITTED VAULT DROP
+      // Exact HTML / JSON / Print-PDF Public Notary Exports (100% Client-Side)
+      // =========================================================================
+      const PUBLIC_EXHIBITS = [
+        {
+          id: "heschtledite",
+          num: "01",
+          title: "Heschtledite Specimens",
+          origin: "ORIGIN · GEOLOGICAL ARCHIVE",
+          figures: "Discoverer: John Dagobert Heschtle (J.D.H.) · Custodian: Architect / Prime Nine",
+          summary: "Reverse-lizard-skin geological specimen lineage (H-E-S-C-H-T-L-E-D-I-T-E · Station 01 Ground-Truth Acquisition). Featured on the 'Coursed Country' cover photograph; documented for permanent public geological & acoustic provenance.",
+          records: [
+            "Letter Rule: Replace G with H -> H-E-S-C-H-T-L-E-D-I-T-E (English: HESH-LAW | German: Hektol / Hechtle).",
+            "Visual Anchor: Actual photograph of a premier Heschtledite specimen published on 'Coursed Country'.",
+            "Public Status: Read-only specimen record & notary receipt (original physical specimens held in custody)."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hg" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#3c4c48"/><stop offset="55%" stop-color="#141a1d"/><stop offset="100%" stop-color="#040608"/></radialGradient></defs><rect width="320" height="120" fill="url(#hg)"/><g fill="none" stroke="#c7a659" stroke-opacity=".42" stroke-width="1.2"><polygon points="160,18 195,38 195,78 160,98 125,78 125,38"/><polygon points="125,38 92,58 92,94 125,112 158,94"/><polygon points="195,38 228,58 228,94 195,112 162,94"/></g><circle cx="160" cy="58" r="18" fill="rgba(86,214,163,0.16)" stroke="#56d6a3" stroke-width="1.4"/><text x="160" y="62" text-anchor="middle" fill="#f3ecd8" font-family="monospace" font-size="9">HESCHTLEDITE</text></svg>`
+        },
+        {
+          id: "lunar",
+          num: "02",
+          title: "Lunar Eclipse Observatory",
+          origin: "ORIGIN · CELESTIAL EPOCH",
+          figures: "Optical Anchor: Ocular Pebble · Torus 3-6-9 · Epoch Alignment",
+          summary: "Celestial lunar eclipse optical observation window paired directly with the constant full-screen Ocular Pebble display above. Tracks umbra/penumbra shadow geometry, limb darkening, and harmonic phase alignment.",
+          records: [
+            "Constant Live Screen: Full-screen 100vh Ocular Pebble canvas anchored at top of this page (Live Screen ▴).",
+            "Optical Axiom: Blue to green is sight of sight; the jet glass is the unlimited medium.",
+            "Public Status: Open visual observation & verifiable SHA-256 timestamp seal."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="lg" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#b83a50" stop-opacity=".42"/><stop offset="55%" stop-color="#1a1220"/><stop offset="100%" stop-color="#030407"/></radialGradient></defs><rect width="320" height="120" fill="url(#lg)"/><circle cx="160" cy="60" r="34" fill="#18080c" stroke="#e6bf64" stroke-width="1.8"/><circle cx="168" cy="56" r="30" fill="#040508"/><circle cx="160" cy="60" r="44" fill="none" stroke="rgba(126,200,220,0.35)" stroke-dasharray="3 4"/></svg>`
+        },
+        {
+          id: "studio",
+          num: "03",
+          title: "Musical Studio & Harmonics",
+          origin: "ORIGIN · COURSED COUNTRY · 215.88 Hz",
+          figures: "Voice & Acoustics: John Dagobert Heschtle (J.D.H. Vocal Archive) · Daniel Jon Snyder (djz)",
+          summary: "Public musical studio showcase anchored by 'Coursed Country', resonant cadence F_0 = 215.88 Hz (PHI = 1.61803398875), and the planned immutable vocal output stage preserving J.D.H.'s spoken recordings.",
+          records: [
+            "Acoustic Resonance: Echoes Heschl's gyrus (primary auditory cortex) & 12-string harmonic alignment.",
+            "Studio Release Anchor: 'Coursed Country' (DistroKid / Spotify public release).",
+            "Public Status: Studio metadata & harmonic notary certificate (audio masters archived privately)."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#05080d"/><path d="M18 60 Q48 16 78 60 T138 60 T198 60 T258 60 T302 60" fill="none" stroke="#56d6a3" stroke-width="2"/><path d="M18 60 Q48 100 78 60 T138 60 T198 60 T258 60 T302 60" fill="none" stroke="#c7a659" stroke-width="1.3" stroke-opacity=".75"/><text x="160" y="106" text-anchor="middle" fill="#9bc0cf" font-family="monospace" font-size="9">F_0 = 215.88 Hz · PHI 1.618</text></svg>`
+        },
+        {
+          id: "art",
+          num: "04",
+          title: "Art-Offical · Lunatic Visuals",
+          origin: "ORIGIN · CREATIVE ARCHIVE (2025–2026)",
+          figures: "Author: Daniel Jon Snyder aka djz ('the spark ind the wire') · Alphonse Mucha Blueprint Lineage",
+          summary: "Public gallery window for Art-Offical Renders & Lunatic Visuals — vitrified jet-glass geometry, 3D ventricular-centrifugal toroidal flow, and the 14-station Stonemason's Arch visual canon.",
+          records: [
+            "Preserved Wordplay: Art-Offical-Renders · Lunatic Visuals · Vitrified Reality · ZenithPhasor.",
+            "Zero Cloud Dependency: Designed for crisp local rendering & verifiable SHA-256 provenance.",
+            "Public Status: Curated public gallery window & downloadable notary certificate."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#06060d"/><ellipse cx="160" cy="60" rx="68" ry="32" fill="none" stroke="#b55eff" stroke-width="1.8"/><ellipse cx="160" cy="60" rx="42" ry="18" fill="none" stroke="#7ec8dc" stroke-width="1.5"/><ellipse cx="160" cy="60" rx="18" ry="8" fill="rgba(255,118,212,0.22)" stroke="#ff6ad5" stroke-width="1.4"/></svg>`
+        },
+        {
+          id: "jettexs",
+          num: "05",
+          title: "JetTexS · People's Haptic & The Firm",
+          origin: "ORIGIN · STAGE 4 BASELINE (2026)",
+          figures: "Architect / Prime Nine · The Firm · Opal Corbel Operations",
+          summary: "Public Read-All Front showcase for JetTexS, Stage 4 People's Haptic (Click-and-Hold, Highlight Read-Aloud, Locked Quick Menu), and the Opal Color Coordinate Plane. Private control systems remain strictly air-gapped off the public glass.",
+          records: [
+            "JetTexS Vox Box: Unsealed translucent glass -> Sealed Black Box strictly upon action; floating upper-left input.",
+            "Opal Color Plane: Opal Oculus Gem center · Reverse Jet-Glass Opal · Vitrescent Pink highlight · Pink (Private) · Purple (Storage) · Orange (Public Out) · Red (Cancel) · Green (Sent) · Gold (Code & Gold Dust).",
+            "Public Status: Standalone offline-capable Courtesy Read-All Front firmware."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#04070c"/><rect x="74" y="24" width="172" height="72" rx="10" fill="#020305" stroke="#c7a659" stroke-width="1.6"/><circle cx="160" cy="60" r="16" fill="rgba(204,236,255,0.2)" stroke="#dcc6ff" stroke-width="1.5"/><text x="160" y="64" text-anchor="middle" fill="#fff6dc" font-family="monospace" font-size="9">JetTexS</text></svg>`
+        },
+        {
+          id: "corbel",
+          num: "06",
+          title: "Opal Corbel | Lintel of Language",
+          origin: "ORIGIN · STATUTORY & GRAMMAR CODEX",
+          figures: "Historical Figures: Joseph Devlin · Henry Campbell Black · Roger Williams · William Henry · Nikola Tesla · Alphonse Mucha · J.D.H.",
+          summary: "Copyright, Public Disclaimer, Black's Law jurisprudence, and Devlin's Proper English (Purity · Perspicuity · Precision) forged into the masonry-to-language taxonomy of the Opal Corbel | Lintel of Language.",
+          records: [
+            "Structural Taxonomy: Column / Pier = Person · Course / Row = Entity · Corbel = Organization · Lintel = Corporation · Margin / Clearance = Capacity.",
+            "License & Disclaimer: Unlicense / Public Domain static proof-of-concept fascia; zero tracking, zero cookies.",
+            "Verification: Every record below carries an independent in-browser SHA-256 notary fingerprint."
+          ],
+          svg: `<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#06080d"/><rect x="64" y="24" width="192" height="14" rx="2" fill="rgba(199,166,89,0.28)" stroke="#c7a659" stroke-width="1.5"/><rect x="78" y="38" width="24" height="58" fill="rgba(126,200,220,0.16)" stroke="#7ec8dc" stroke-width="1.3"/><rect x="218" y="38" width="24" height="58" fill="rgba(126,200,220,0.16)" stroke="#7ec8dc" stroke-width="1.3"/><text x="160" y="72" text-anchor="middle" fill="#fff6dc" font-family="monospace" font-size="8.5">OPAL CORBEL | LINTEL</text></svg>`
+        }
+      ];
+
+      const pubGalleryGrid = document.getElementById("pubGalleryGrid");
+      const pubDialChips = document.getElementById("pubDialChips");
+      const exhibitModal = document.getElementById("exhibitModal");
+      const exhibitModalCard = document.getElementById("exhibitModalCard");
+      let activeDialFilter = "all";
+
+      async function buildExhibitNotaryObj(ex) {
+        const canonical = JSON.stringify({
+          id: ex.id,
+          number: ex.num,
+          title: ex.title,
+          origin: ex.origin,
+          historical_figures: ex.figures,
+          summary: ex.summary,
+          records: ex.records,
+          canon: "JiminiCrikitS (J.C.S.) · Opal Corbel | Lintel of Language"
+        });
+        const sha = await sha256Hex(canonical);
+        return {
+          canon: "JiminiCrikitS (J.C.S.) · Public Notary Record",
+          window: `${ex.num} · ${ex.title}`,
+          origin: ex.origin,
+          historical_figures: ex.figures,
+          summary: ex.summary,
+          records: ex.records,
+          notarized_at: new Date().toISOString(),
+          record_sha256: sha,
+          source_url: "https://naturalstonemason-ops.github.io/Prime-Nine-Origin-Foundation-/"
+        };
+      }
+
+      async function exportExhibitJson(ex) {
+        const obj = await buildExhibitNotaryObj(ex);
+        const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `jcs_public_notary_${ex.id}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+        markVoxSent(`SENT · JSON NOTARY SEAL (${ex.title}) ✓`);
+      }
+
+      async function exportExhibitHtml(ex, openPrint = false) {
+        const obj = await buildExhibitNotaryObj(ex);
+        const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const itemsHtml = obj.records.map(r => `<li>${esc(r)}</li>`).join("");
+        const docHtml = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><title>JiminiCrikitS Public Notary Seal — ${esc(ex.title)}</title><style>@page{size:letter portrait;margin:.7in}body{font-family:Georgia,serif;color:#111;background:#fff;max-width:7.5in;margin:24px auto;padding:0 18px;line-height:1.5}h1{font-size:18pt;margin:0 0 6px;border-bottom:2px solid #111;padding-bottom:6px}.meta{font-family:monospace;font-size:9pt;background:#f4f4f4;border:1px solid #222;padding:10px;margin:10px 0;word-break:break-all}.box{border:1.5px solid #111;padding:12px 14px;margin:12px 0}@media print{.noprint{display:none}}</style></head><body><div class="noprint" style="margin-bottom:12px"><button onclick="window.print()" style="background:#111;color:#fff;border:0;padding:8px 14px;font-family:monospace;cursor:pointer">PRINT / SAVE AS PDF</button></div><h1>JiminiCrikitS (J.C.S.) — Public Notary Record</h1><div class="meta"><b>WINDOW:</b> ${esc(obj.window)}<br/><b>ORIGIN:</b> ${esc(obj.origin)}<br/><b>HISTORICAL FIGURES:</b> ${esc(obj.historical_figures)}<br/><b>NOTARIZED:</b> ${esc(obj.notarized_at)}<br/><b>SHA-256 SEAL:</b> ${esc(obj.record_sha256)}</div><div class="box"><p>${esc(obj.summary)}</p><ul>${itemsHtml}</ul></div><p style="font-family:monospace;font-size:8.5pt">Opal Corbel | Lintel of Language · Prime Nine Origin Foundation · Zero Tracking · Independent SHA-256 Seal</p></body></html>`;
+        if (openPrint) {
+          const w = window.open("", "_blank");
+          if (w) { w.document.open(); w.document.write(docHtml); w.document.close(); setTimeout(() => { try { w.print(); } catch (_) {} }, 220); }
+          markVoxSent(`SENT · PRINT/PDF NOTARY SHEET OPENED (${ex.title}) ✓`);
+          return;
+        }
+        const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `jcs_public_notary_${ex.id}.html`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+        markVoxSent(`SENT · HTML NOTARY RECORD (${ex.title}) ✓`);
+      }
+
+      async function openExhibitModal(ex) {
+        const obj = await buildExhibitNotaryObj(ex);
+        const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        exhibitModalCard.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="pub-dial-title">${esc(obj.window)}</span>
+            <button class="ctrl" type="button" id="btnCloseExModal" data-cur="red">CLOSE (ESC)</button>
+          </div>
+          <div class="exhibit-thumb" style="height:140px;border-radius:10px;border:1px solid rgba(59,74,76,.65);">${ex.svg}<span class="exhibit-origin-tag">${esc(ex.origin)}</span><span class="exhibit-seal-tag">SHA-256 NOTARIZED</span></div>
+          <div class="exhibit-figures">${esc(ex.figures)}</div>
+          <div class="exhibit-desc" style="font-size:13px;">${esc(ex.summary)}</div>
+          <ul style="padding-left:18px;font-family:var(--mono);font-size:11px;line-height:1.55;color:#dbe9f2;">${ex.records.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+          <div class="proof-box">SHA-256 NOTARY SEAL: ${esc(obj.record_sha256)}<br/>TIMESTAMP: ${esc(obj.notarized_at)}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="ctrl gold" type="button" id="btnModJson" data-cur="public-out">DOWNLOAD .JSON</button>
+            <button class="ctrl on" type="button" id="btnModHtml" data-cur="public-out">DOWNLOAD .HTML</button>
+            <button class="ctrl" type="button" id="btnModPdf" data-cur="public-out">PRINT / PDF SEAL</button>
+          </div>`;
+        exhibitModal.classList.add("open");
+        document.getElementById("btnCloseExModal").onclick = () => exhibitModal.classList.remove("open");
+        document.getElementById("btnModJson").onclick = () => exportExhibitJson(ex);
+        document.getElementById("btnModHtml").onclick = () => exportExhibitHtml(ex, false);
+        document.getElementById("btnModPdf").onclick = () => exportExhibitHtml(ex, true);
+      }
+
+      function renderPublicGalleries() {
+        if (!pubGalleryGrid) return;
+        const list = activeDialFilter === "all" ? PUBLIC_EXHIBITS : PUBLIC_EXHIBITS.filter(e => e.id === activeDialFilter);
+        pubGalleryGrid.innerHTML = list.map(ex => `
+          <article class="exhibit-win" data-ex-id="${ex.id}">
+            <div class="exhibit-thumb" data-open-ex="${ex.id}" data-cur="pin">
+              ${ex.svg}
+              <span class="exhibit-origin-tag">${ex.origin}</span>
+              <span class="exhibit-seal-tag">PUBLIC RECORD</span>
+            </div>
+            <div class="exhibit-body">
+              <div class="exhibit-title">${ex.num} · ${ex.title}</div>
+              <div class="exhibit-figures">${ex.figures}</div>
+              <div class="exhibit-desc">${ex.summary}</div>
+              <div class="exhibit-actions">
+                <button class="ctrl on" type="button" data-cur="pin" data-open-ex="${ex.id}">OPEN WINDOW</button>
+                <button class="ctrl gold" type="button" data-cur="public-out" data-json-ex="${ex.id}">.JSON</button>
+                <button class="ctrl" type="button" data-cur="public-out" data-html-ex="${ex.id}">.HTML</button>
+                <button class="ctrl" type="button" data-cur="public-out" data-pdf-ex="${ex.id}">PDF / PRINT</button>
+              </div>
+            </div>
+          </article>`).join("");
+        pubGalleryGrid.querySelectorAll("[data-open-ex]").forEach(el => {
+          el.onclick = () => { const ex = PUBLIC_EXHIBITS.find(x => x.id === el.getAttribute("data-open-ex")); if (ex) openExhibitModal(ex); };
+        });
+        pubGalleryGrid.querySelectorAll("[data-json-ex]").forEach(el => {
+          el.onclick = () => { const ex = PUBLIC_EXHIBITS.find(x => x.id === el.getAttribute("data-json-ex")); if (ex) exportExhibitJson(ex); };
+        });
+        pubGalleryGrid.querySelectorAll("[data-html-ex]").forEach(el => {
+          el.onclick = () => { const ex = PUBLIC_EXHIBITS.find(x => x.id === el.getAttribute("data-html-ex")); if (ex) exportExhibitHtml(ex, false); };
+        });
+        pubGalleryGrid.querySelectorAll("[data-pdf-ex]").forEach(el => {
+          el.onclick = () => { const ex = PUBLIC_EXHIBITS.find(x => x.id === el.getAttribute("data-pdf-ex")); if (ex) exportExhibitHtml(ex, true); };
+        });
+      }
+      if (pubDialChips) {
+        pubDialChips.querySelectorAll("[data-dial]").forEach(btn => {
+          btn.onclick = () => {
+            activeDialFilter = btn.getAttribute("data-dial") || "all";
+            pubDialChips.querySelectorAll("[data-dial]").forEach(b => b.classList.toggle("active", b === btn));
+            renderPublicGalleries();
+          };
+        });
+      }
+      if (exhibitModal) {
+        exhibitModal.addEventListener("click", e => { if (e.target === exhibitModal) exhibitModal.classList.remove("open"); });
+        window.addEventListener("keydown", e => { if (e.key === "Escape" && exhibitModal.classList.contains("open")) exhibitModal.classList.remove("open"); });
+      }
+      renderPublicGalleries();
+
+      // SLITTED VAULT DROP HANDLER (Direct Public Note -> Instant SHA-256 Notary Receipt + Public Repo Slit)
+      const slitSenderInput = document.getElementById("slitSenderInput");
+      const slitTopicSelect = document.getElementById("slitTopicSelect");
+      const slitNoteInput = document.getElementById("slitNoteInput");
+      const btnSlipVaultNote = document.getElementById("btnSlipVaultNote");
+      const btnClearSlitNote = document.getElementById("btnClearSlitNote");
+      const slitInlineMsg = document.getElementById("slitInlineMsg");
+      const slitStatusBadge = document.getElementById("slitStatusBadge");
+      const slitReceiptBox = document.getElementById("slitReceiptBox");
+      const slitReceiptText = document.getElementById("slitReceiptText");
+      const btnSlitGithubDrop = document.getElementById("btnSlitGithubDrop");
+      const btnSlitSavePrivate = document.getElementById("btnSlitSavePrivate");
+      const btnSlitCopyReceipt = document.getElementById("btnSlitCopyReceipt");
+      let lastSlitSlip = null;
+
+      async function slipNoteThroughVault() {
+        const note = (slitNoteInput && slitNoteInput.value || "").trim();
+        if (!note) {
+          if (slitInlineMsg) slitInlineMsg.textContent = "Write a note first before slipping it into the vault slit.";
+          if (slitNoteInput) slitNoteInput.focus();
+          return;
+        }
+        touchUidActivity();
+        const sender = (slitSenderInput && slitSenderInput.value || "").trim() || "Public Visitor";
+        const topic = (slitTopicSelect && slitTopicSelect.value) || "Opal Corbel | Lintel of Language";
+        const ts = new Date().toISOString();
+        const receiptId = `SLIT-${uidState.uid}-${String(Date.now()).slice(-4)}`;
+        const payload = { receipt_id: receiptId, timestamp: ts, sender, topic, note, canon: "JiminiCrikitS (J.C.S.) · Slitted Vault Drop" };
+        const sha = await sha256Hex(JSON.stringify(payload));
+        payload.sha256 = sha;
+        lastSlitSlip = payload;
+
+        const formatted = `RECEIPT: ${receiptId}\nORIGIN:  ${ts}\nTOPIC:   ${topic}\nFROM:    ${sender}\nNOTE:    ${note}\nSHA-256: ${sha}`;
+        if (slitReceiptText) slitReceiptText.textContent = formatted;
+        if (slitReceiptBox) slitReceiptBox.classList.add("open");
+        if (slitStatusBadge) slitStatusBadge.textContent = `NOTARIZED · ${receiptId} ✓`;
+        if (slitInlineMsg) slitInlineMsg.textContent = "Notary slip sealed! Submit directly to the public repository slit or save your sealed .json receipt.";
+        if (btnSlitGithubDrop) {
+          const ghTitle = encodeURIComponent(`[Vault Slit] ${topic} (${receiptId})`);
+          const ghBody = encodeURIComponent(`### JiminiCrikitS (J.C.S.) · Slitted Vault Drop\n\n~~~\n${formatted}\n~~~\n`);
+          btnSlitGithubDrop.href = `https://github.com/naturalstonemason-ops/Prime-Nine-Origin-Foundation-/issues/new?title=${ghTitle}&body=${ghBody}`;
+        }
+        markVoxSent(`SENT · VAULT SLIT NOTARY SLIP SEALED (${receiptId}) ✓`);
+      }
+
+      if (btnSlipVaultNote) btnSlipVaultNote.onclick = slipNoteThroughVault;
+      if (slitNoteInput) slitNoteInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); slipNoteThroughVault(); } });
+      if (btnClearSlitNote) {
+        btnClearSlitNote.onclick = () => {
+          if (slitSenderInput) slitSenderInput.value = "";
+          if (slitNoteInput) slitNoteInput.value = "";
+          if (slitReceiptBox) slitReceiptBox.classList.remove("open");
+          if (slitStatusBadge) slitStatusBadge.textContent = "VAULT SLIT OPEN · ZERO TRACKING";
+          if (slitInlineMsg) slitInlineMsg.textContent = "Every slip receives an independent browser SHA-256 Notary Seal.";
+        };
+      }
+      if (btnSlitSavePrivate) {
+        btnSlitSavePrivate.onclick = () => {
+          if (!lastSlitSlip) return;
+          const items = readLocalVault();
+          items.unshift({ id: String(Date.now()), uid: uidState.uid, savedAt: new Date().toLocaleTimeString(), sha256: lastSlitSlip.sha256, text: `[Vault Slit · ${lastSlitSlip.topic}] ${lastSlitSlip.note}` });
+          writeLocalVault(items.slice(0, 50));
+          renderLocalVault();
+          const blob = new Blob([JSON.stringify(lastSlitSlip, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${lastSlitSlip.receipt_id}.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+          markVoxSent(`SENT TO PRIVATE STORAGE · ${lastSlitSlip.receipt_id}.json ✓`);
+        };
+      }
+      if (btnSlitCopyReceipt) {
+        btnSlitCopyReceipt.onclick = async () => {
+          if (!slitReceiptText) return;
+          try {
+            await navigator.clipboard.writeText(slitReceiptText.textContent);
+            markVoxSent("SENT · NOTARY SLIP COPIED ✓");
+          } catch (_) {}
+        };
+      }
 
       const btnCourtesyReadAllDrop = document.getElementById("btnCourtesyReadAllDrop");
       if (btnCourtesyReadAllDrop) {
