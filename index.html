@@ -302,27 +302,27 @@
       transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
     }
     .vox-float-trigger:hover, .vox-float-anchor.open .vox-float-trigger {
-      border-color: var(--opal-orange);
-      color: #ffe8d2;
-      background: rgba(18, 11, 6, 0.95);
+      border-color: #ff6ad5;
+      color: #ffe8f8;
+      background: rgba(18, 8, 16, 0.95);
     }
     .vox-float-caret-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--opal-orange);
-      box-shadow: 0 0 8px rgba(255, 140, 51, 0.88);
+      background: #ff6ad5;
+      box-shadow: 0 0 8px rgba(255, 106, 213, 0.86);
     }
     .vox-float-box {
       display: none;
       width: min(620px, calc(100vw - 64px));
       margin-top: -1px;
       border-radius: 0 12px 12px 12px;
-      border: 1.5px solid rgba(255, 140, 51, 0.78);
+      border: 1.5px solid rgba(255, 106, 213, 0.72);
       background: rgba(10, 9, 14, 0.95);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 20px rgba(255, 126, 31, 0.2), inset 0 1px 0 rgba(255, 194, 143, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(255, 94, 201, 0.18), inset 0 1px 0 rgba(255, 179, 234, 0.22);
       padding: 10px 12px;
       flex-direction: column;
       gap: 8px;
@@ -347,8 +347,9 @@
       user-select: text;
     }
     .pub-vox-writer:focus {
-      border-color: var(--opal-orange);
-      box-shadow: 0 0 12px rgba(255, 140, 51, 0.28);
+      border-color: #38b6ff;
+      caret-color: #38b6ff;
+      box-shadow: 0 0 12px rgba(56, 182, 255, 0.28);
     }
     .pub-vox-writer::placeholder {
       color: rgba(154, 174, 190, 0.56);
@@ -394,8 +395,8 @@
       box-shadow: inset 0 0 0 1px rgba(181, 94, 255, 0.56), 0 0 28px rgba(181, 94, 255, 0.22);
     }
     .pub-vox-stage.dictating {
-      border-color: var(--opal-orange);
-      box-shadow: inset 0 0 0 1px rgba(255, 140, 51, 0.58), 0 0 24px rgba(255, 140, 51, 0.24);
+      border-color: #ff6ad5;
+      box-shadow: inset 0 0 0 1px rgba(255, 106, 213, 0.56), 0 0 24px rgba(255, 94, 201, 0.22);
     }
 
     /* Read-Only Information & Speaker Chamber inside Vox Box (ZERO blinking cursor ever inside!) */
@@ -552,13 +553,13 @@
       box-shadow: 0 0 16px rgba(86, 214, 163, 0.86), inset 0 0 6px rgba(235, 255, 248, 0.9);
     }
 
-    /* Neon Ghost-Print Operating Guide Overlay (Notification Box -> Opal Orange, NEVER Green) */
+    /* Neon Ghost-Print Operating Guide Overlay (Private Firmware Perimeter -> Opal Pink) */
     .neon-guide {
       position: absolute;
       inset: 16px;
       z-index: 12;
       border-radius: 14px;
-      border: 1.5px solid rgba(255, 140, 51, 0.68);
+      border: 1.5px solid rgba(255, 106, 213, 0.62);
       background: rgba(8, 7, 12, 0.93);
       backdrop-filter: blur(8px);
       padding: 18px 20px;
@@ -567,7 +568,7 @@
       justify-content: space-between;
       gap: 12px;
       font-family: var(--mono);
-      box-shadow: 0 0 28px rgba(255, 126, 31, 0.18);
+      box-shadow: 0 0 28px rgba(255, 94, 201, 0.16);
     }
     .neon-guide.visible {
       display: flex;
@@ -577,10 +578,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      color: var(--opal-orange);
+      color: #ffb8e8;
       font-size: 12px;
       letter-spacing: 0.12em;
-      border-bottom: 1px solid rgba(255, 140, 51, 0.3);
+      border-bottom: 1px solid rgba(255, 106, 213, 0.28);
       padding-bottom: 8px;
     }
     .ng-grid {
@@ -1531,7 +1532,7 @@
       </main>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T03:19:12-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T03:24:38-0700 · Bundle SHA-256: 7dab1d196cd81a98…</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -2136,9 +2137,10 @@
           return;
         }
         renderVoxDisplayText(val, true);
+        pubVoxWriter.value = "";
         const hex = await sha256Hex(val);
         pubVoxHash.textContent = `SHA-256: ${hex}`;
-        markVoxSent(`${sourceLabel} · SENT & SEALED BLACK BOX ✓`);
+        markVoxSent(`${sourceLabel} · SEALED IN CYLINDER ✓`);
         setFloatBoxOpen(false, false);
       }
 
