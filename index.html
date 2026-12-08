@@ -1313,7 +1313,7 @@
           <a class="ctrl" href="#publicGalleries" data-cur="pin">Public Galleries ↓</a>
           <a class="ctrl" href="#slittedVaultDrop" data-cur="pin">Vault Slit ↓</a>
           <button class="ctrl on" id="btnNeonGuide" type="button">? Neon Guide</button>
-          <a class="ctrl gold" href="#pocRepository">Proof Repository ↓</a>
+          <a class="ctrl gold" href="#pocRepository">Disclaimer ↓</a>
           <button class="ctrl" data-jcs-display-mode-btn type="button">AUTO</button>
           <button class="ctrl" data-jcs-fullscreen-btn type="button">FULLSCREEN</button>
         </div>
@@ -1392,8 +1392,8 @@
                 <span class="ng-v">Right-click anywhere on the Jet Glass (or click Neon Guide) to toggle this overlay. Text is entered strictly in the independent floating box above the upper-left edge — never directly inside the Jet Glass.</span>
               </div>
               <div class="ng-item">
-                <span class="ng-k">04 · PROOF-OF-CONCEPT REPOSITORY BELOW</span>
-                <span class="ng-v">Scroll down to the bottom section for the Public Disclaimer, Copyright notice, and cryptographically sealed SHA-256 outputs you can verify right inside your browser or save offline.</span>
+                <span class="ng-k">04 · PUBLIC DISCLAIMER &amp; COPYRIGHT</span>
+                <span class="ng-v">Scroll down for the Public Disclaimer and Copyright notice. All private research, staging files, and internal records stay strictly off this public site.</span>
               </div>
             </div>
             <div class="ng-actions">
@@ -1484,58 +1484,16 @@
         <div class="exhibit-modal-card" id="exhibitModalCard"></div>
       </div>
 
-      <!-- BOTTOM SECTION: PRESERVED PUBLIC DISCLAIMER, PROOF-OF-CONCEPT REPOSITORY & COPYRIGHT -->
+      <!-- BOTTOM SECTION: PUBLIC DISCLAIMER & COPYRIGHT ONLY (ZERO STAGING OR READ-ONLY VAULT FILES) -->
       <div class="repo-divider" id="pocRepository">
-        <span>PUBLIC DISCLAIMER · PROOF-OF-CONCEPT IMMUTABLE REPOSITORY · COPYRIGHT</span>
+        <span>PUBLIC DISCLAIMER · COPYRIGHT · PRIME NINE ORIGIN FOUNDATION</span>
         <div class="head-actions">
-          <span class="sub">Zero tracking · Zero cookies · Independent browser SHA-256 verification</span>
-          <button class="ctrl on" id="btnVerifyAll" type="button">Verify All SHA-256</button>
+          <span class="sub">Strictly public informational glass · Zero tracking · Zero cookies · Zero staging or internal files</span>
         </div>
       </div>
 
-      <section class="beginner-strip" aria-label="Beginner Quick Guide">
-        <div class="step-chip">
-          <span class="step-k">01 · STATIC FASCIA</span>
-          <span class="step-v">Read-only glass storefront preloaded with raw Antigravity outputs. Works online or completely offline.</span>
-        </div>
-        <div class="step-chip">
-          <span class="step-k">02 · IMMUTABLE PROOF</span>
-          <span class="step-v">Every record carries a SHA-256 fingerprint verified directly inside your browser — zero silent cloud edits.</span>
-        </div>
-        <div class="step-chip">
-          <span class="step-k">03 · SAVE OR COPY</span>
-          <span class="step-v">Select any sealed output below to read verbatim, copy raw text, or download its standalone JSON receipt.</span>
-        </div>
-      </section>
-
-      <main class="facia-main">
-        <aside class="pane">
-          <div class="pane-bar">
-            <span class="pane-label">PRELOADED IMMUTABLE OUTPUTS (<span id="recCount">0</span>)</span>
-            <span class="badge" id="bundleBadge">CHECKING...</span>
-          </div>
-          <div class="card-list" id="cardList"></div>
-        </aside>
-
-        <section class="pane">
-          <div class="pane-bar">
-            <span class="pane-label" id="readerTitle">RAW ANTIGRAVITY OUTPUT</span>
-            <div class="head-actions">
-              <button class="ctrl" id="btnTogglePreview" type="button" style="display:none;">Preview HTML</button>
-              <button class="ctrl" id="btnCopyRaw" type="button">Copy Raw</button>
-              <button class="ctrl gold" id="btnDownloadProof" type="button">Download Proof (.json)</button>
-            </div>
-          </div>
-          <div class="reader-body">
-            <div class="proof-box" id="proofBox">Verifying SHA-256 integrity inside your browser...</div>
-            <div class="raw-output" id="rawOutput"></div>
-            <iframe class="html-frame" id="htmlFrame" sandbox="allow-scripts"></iframe>
-          </div>
-        </section>
-      </main>
-
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Disclaimer &amp; Proof-of-Concept Repository · Built 2026-12-08T15:53:26-0700 · Bundle SHA-256: ad0bb78aac7e8f82…</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Informational Glass · Built 2026-12-08T16:49:02-0700</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -1570,7 +1528,7 @@
     <div class="qm-hint">CLICK OR ↑↓ + ENTER · LEAVE TO CLOSE</div>
   </div>
 
-  <script id="jcs-preloaded-data" type="application/json">[{"id": "1796450600_c075553fffc0", "sealed_at": "2026-12-04T23:03:20-0700", "title": "Raw Antigravity Output — Beginner's Guide to the Immutable Fascia", "kind": "antigravity-raw", "engine": "antigravity", "bytes": 1224, "content_sha256": "192595dfc6a0aabc2aa25b4e1befdb5dc1d2623159991f76f662cafd16e0e818", "vault_entry_sha256": "62f8fa2c9e70a149fcce5530c861b4414685483d91672a9bd6823457d9c8fa3d", "prev_sha256": "aab8192c6c0f68015c5217302e7a16b9742b370d53d81a93de04b1cc9733b3c1", "readonly": true, "content": "**Welcome to the JiminiCrikitS (J.C.S.) Public Fascia**\n\n**1. What a Static Fascia Is**\nThink of the Public Fascia as a read-only glass storefront. You can look inside and read every published record, but nothing behind the glass can be altered. Built from simple, self-contained pages rather than a fragile live server, it stays readable even offline or through cloud interference.\n\n**2. What Raw Immutable Output Means**\nEvery record here is written once and sealed. Each entry carries a SHA-256 seal—a unique digital fingerprint created from its exact text. If even one letter changes later, the fingerprint breaks, letting anyone check authenticity right in their browser.\n\n**3. How Beginners Verify Integrity in One Click**\nNo special tools or coding skills are needed. Click verify on any record, and your browser recalculates its SHA-256 fingerprint on the spot and compares it to the published seal. A match proves zero silent edits.\n\n**4. Why Local-First Architect Authority Matters**\nAI models and cloud platforms change rules or disappear. By keeping creation local and publishing open, verifiable records, JiminiCrikitS ensures the work never depends on a single provider—the architecture survives the model."}]</script>
+  <script id="jcs-preloaded-data" type="application/json">[]</script>
   <script>
 /* =============================================================================
  * JiminiCrikitS (J.C.S.) — Dynamic Display & Auto-Aspect Engine
@@ -1924,124 +1882,8 @@
         return sha256Pure(str);
       }
 
-      const records = JSON.parse(document.getElementById("jcs-preloaded-data").textContent || "[]");
-      const cardList = document.getElementById("cardList");
-      const recCount = document.getElementById("recCount");
-      const bundleBadge = document.getElementById("bundleBadge");
-      const readerTitle = document.getElementById("readerTitle");
-      const proofBox = document.getElementById("proofBox");
-      const rawOutput = document.getElementById("rawOutput");
-      const htmlFrame = document.getElementById("htmlFrame");
-      const btnVerifyAll = document.getElementById("btnVerifyAll");
-      const btnTogglePreview = document.getElementById("btnTogglePreview");
-      const btnCopyRaw = document.getElementById("btnCopyRaw");
-      const btnDownloadProof = document.getElementById("btnDownloadProof");
-
-      let selectedIdx = 0;
-      let previewMode = false;
-
-      recCount.textContent = String(records.length);
-
-      function renderCards() {
-        cardList.innerHTML = "";
-        records.forEach((rec, idx) => {
-          const el = document.createElement("div");
-          el.className = "rec-card" + (idx === selectedIdx ? " active" : "");
-          el.innerHTML = `
-            <div class="rc-top">
-              <span class="rc-title">${rec.title.replace(/</g, "&lt;")}</span>
-              <span class="badge ${rec._verified === false ? "fail" : ""}">${rec._verified ? "SHA-256 VERIFIED" : (rec._verified === false ? "MISMATCH" : "PRELOADED")}</span>
-            </div>
-            <div class="rc-meta">
-              <span>${rec.engine.toUpperCase()} · ${rec.kind} · ${rec.bytes} B</span>
-              <span>${(rec.sealed_at || "").slice(0, 10)}</span>
-            </div>
-            <div class="rc-hash">sha256:${rec.content_sha256.slice(0, 28)}…</div>
-          `;
-          el.addEventListener("click", () => selectRecord(idx));
-          cardList.appendChild(el);
-        });
-      }
-
-      function selectRecord(idx) {
-        selectedIdx = idx;
-        previewMode = false;
-        const rec = records[idx];
-        if (!rec) return;
-        renderCards();
-
-        readerTitle.textContent = `${rec.engine.toUpperCase()} · ${rec.title}`;
-        rawOutput.textContent = rec.content;
-        rawOutput.style.display = "block";
-        htmlFrame.style.display = "none";
-
-        const isHtml = rec.kind === "html" || /<!doctype html|<html[\s>]/i.test(rec.content);
-        btnTogglePreview.style.display = isHtml ? "inline-block" : "none";
-        btnTogglePreview.textContent = "Preview HTML";
-        if (isHtml) htmlFrame.srcdoc = rec.content;
-
-        const ok = rec._verified === true;
-        proofBox.className = "proof-box" + (rec._verified === false ? " fail" : "");
-        proofBox.textContent =
-          `${ok ? "[VERIFIED IN BROWSER — ZERO CLOUD INTERFERENCE]" : "[VERIFYING...]"} | ID: ${rec.id} | SEALED: ${rec.sealed_at}\n` +
-          `CONTENT SHA-256 : ${rec.content_sha256}\n` +
-          `VAULT CHAIN HASH: ${rec.vault_entry_sha256}`;
-      }
-
-      const EXPECTED_BUNDLE_SHA = "ad0bb78aac7e8f82841fe37bf052c500186ddca8b37bf11e62ae8bc90a093f18";
-
-      async function verifyAll() {
-        const rawBundleText = document.getElementById("jcs-preloaded-data").textContent || "";
-        const actualBundleSha = await sha256Hex(rawBundleText);
-        let allOk = records.length > 0 && actualBundleSha === EXPECTED_BUNDLE_SHA;
-        for (const rec of records) {
-          const computed = await sha256Hex(rec.content);
-          rec._computed = computed;
-          rec._verified = (computed === rec.content_sha256);
-          if (!rec._verified) allOk = false;
-        }
-        document.documentElement.classList.toggle("jcs-seal-broken", !allOk);
-        bundleBadge.textContent = allOk
-          ? `${records.length}/${records.length} VERIFIED`
-          : "SEAL BROKEN · STAMP DROPPED";
-        bundleBadge.className = "badge" + (allOk ? "" : " fail");
-        if (!allOk) {
-          const sub = document.querySelector(".brand-sub");
-          if (sub) sub.textContent = "SEAL BROKEN · ARCHITECT STAMP & COLOR SCHEMA DROPPED · INDEPENDENT DERIVATIVE";
-          const foot = document.querySelector(".facia-foot span");
-          if (foot) foot.textContent = "Seal broken — original Architect stamp, color schema, and exchange automatically detached. Independent derivative.";
-        }
-        selectRecord(selectedIdx);
-      }
-
-      btnVerifyAll.addEventListener("click", () => verifyAll());
-      btnTogglePreview.addEventListener("click", () => {
-        previewMode = !previewMode;
-        htmlFrame.style.display = previewMode ? "block" : "none";
-        rawOutput.style.display = previewMode ? "none" : "block";
-        btnTogglePreview.textContent = previewMode ? "Show Raw Output" : "Preview HTML";
-      });
-      btnCopyRaw.addEventListener("click", async () => {
-        const rec = records[selectedIdx];
-        if (!rec) return;
-        try {
-          await navigator.clipboard.writeText(rec.content);
-          btnCopyRaw.textContent = "Copied!";
-          setTimeout(() => { btnCopyRaw.textContent = "Copy Raw"; }, 1400);
-        } catch (_) {}
-      });
-      btnDownloadProof.addEventListener("click", () => {
-        const rec = records[selectedIdx];
-        if (!rec) return;
-        const blob = new Blob([JSON.stringify(rec, null, 2) + "\n"], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `jcs-immutable-${rec.id}.json`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      });
-
-      verifyAll();
+      // Public glass carries zero embedded staging or read-only vault files.
+      const records = [];
 
       // =========================================================================
       // PUBLIC FOUNDATION NAVIGATION PILLARS (Strictly Public Informational Glass)
