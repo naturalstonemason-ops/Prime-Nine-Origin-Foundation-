@@ -9,7 +9,7 @@ Official static public glass for **Prime Nine Origin Foundation** — strictly p
 ### Public Windows (See-Only Informational Glass)
 1. **Hechtledite — Geological Discovery:** Public specimen preservation & university/museum grant seek-out.
 2. **Lunar Eclipse — Public Observation:** Constant full-screen visual glass.
-3. **Musical Studio & Voice Heritage:** Independent recordings (`Coursed Country`) & spoken heritage preservation.
+3. **Musical Studio & Harpi Bell:** Independent recordings (`Coursed Country`) & original studio works by Daniel Jon Snyder (`djz`).
 4. **Art Official Renders · Lunatic Visuals:** Independent visual showcase (`Super H for all`).
 5. **JetTexS · People's Haptic & Courtesies:** Local-first zero-tracking accessibility & reading courtesies.
 6. **Mission, Grants & Disclaimers · Opal Corbel | Lintel of Language:** Public charter, grant contact via Slitted Vault Drop, and public disclaimers.
