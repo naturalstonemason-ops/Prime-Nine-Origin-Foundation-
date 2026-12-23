@@ -1494,7 +1494,7 @@
       </div>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Informational Glass · Built 2026-12-23T10:39:50-0700</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Informational Glass · Built 2026-12-23T11:07:06-0700</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -3098,12 +3098,12 @@
         const topic = (slitTopicSelect && slitTopicSelect.value) || "Opal Corbel | Lintel of Language";
         const ts = new Date().toISOString();
         const receiptId = `SLIT-${uidState.uid}-${String(Date.now()).slice(-4)}`;
-        const payload = { receipt_id: receiptId, timestamp: ts, sender, topic, note, canon: "JiminiCrikitS (J.C.S.) · Slitted Vault Drop" };
+        const payload = { receipt_id: receiptId, timestamp: ts, sender, topic, note, layer: "GOLD_PUBLIC_DROP", super_h_processed: false, canon: "JiminiCrikitS (J.C.S.) · Slitted Vault Drop" };
         const sha = await sha256Hex(JSON.stringify(payload));
         payload.sha256 = sha;
         lastSlitSlip = payload;
 
-        const formatted = `RECEIPT: ${receiptId}\nORIGIN:  ${ts}\nTOPIC:   ${topic}\nFROM:    ${sender}\nNOTE:    ${note}\nSHA-256: ${sha}`;
+        const formatted = `RECEIPT: ${receiptId}\nORIGIN:  ${ts}\nLAYER:   GOLD_PUBLIC_DROP (unprocessed until Silver intake)\nTOPIC:   ${topic}\nFROM:    ${sender}\nNOTE:    ${note}\nSHA-256: ${sha}`;
         if (slitReceiptText) slitReceiptText.textContent = formatted;
         if (slitReceiptBox) slitReceiptBox.classList.add("open");
         if (slitStatusBadge) slitStatusBadge.textContent = `NOTARIZED · ${receiptId} ✓`;
