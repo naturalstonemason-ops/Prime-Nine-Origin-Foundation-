@@ -7,7 +7,7 @@ Official static public glass for **Prime Nine Origin Foundation** — strictly p
 - **License:** Unlicense (Public Domain — see `LICENSE`)
 
 ### Public Windows (See-Only Informational Glass)
-1. **Heschtledite — Geological Discovery:** Public specimen preservation & university/museum grant seek-out.
+1. **Hechtledite — Geological Discovery:** Public specimen preservation & university/museum grant seek-out.
 2. **Lunar Eclipse — Public Observation:** Constant full-screen visual glass.
 3. **Musical Studio & Voice Heritage:** Independent recordings (`Coursed Country`) & spoken heritage preservation.
 4. **Art Official Renders · Lunatic Visuals:** Independent visual showcase (`Super H for all`).
