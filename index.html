@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JiminiCrikitS · JetTexS Vox Box · Public Fascia</title>
+  <title>JiminiCrikitS · JetTexS VoxRox · Public Fascia</title>
   <style>
     :root {
       --jet-0: #040507;
@@ -204,7 +204,7 @@
     }
 
     /* =========================================================================
-       TOP STAGE: PUBLIC JET-GLASS VOX BOX (CLIENT-SIDE DROP)
+       TOP STAGE: PUBLIC JET-GLASS VOXROX (CLIENT-SIDE DROP)
        ========================================================================= */
     .vox-hero {
       padding: 16px 18px 18px;
@@ -267,14 +267,14 @@
       letter-spacing: 0.04em;
     }
 
-    /* Wrapper holding the independent upper-left Floating Input Box ABOVE the Vox Box */
+    /* Wrapper holding the independent upper-left Floating Input Box ABOVE the VoxRox */
     .vox-stage-wrap {
       position: relative;
       width: 100%;
       padding-top: 34px;
     }
 
-    /* Independent Floating Box anchored at the upper-left outer edge of the Vox Box (NEVER inside it!) */
+    /* Independent Floating Box anchored at the upper-left outer edge of the VoxRox (NEVER inside it!) */
     .vox-float-anchor {
       position: absolute;
       top: 0;
@@ -366,7 +366,7 @@
       color: var(--muted);
     }
 
-    /* Vox Box Chamber: Unsealed Translucent Glass by Default -> Sealed Black Box ONLY After Action */
+    /* VoxRox Chamber: Unsealed Translucent Glass by Default -> Sealed Black Box ONLY After Action */
     .pub-vox-stage {
       position: relative;
       width: 100%;
@@ -401,7 +401,7 @@
       box-shadow: inset 0 0 0 1px rgba(255, 106, 213, 0.56), 0 0 24px rgba(255, 94, 201, 0.22);
     }
 
-    /* Read-Only Information & Speaker Chamber inside Vox Box (ZERO blinking cursor ever inside!) */
+    /* Read-Only Information & Speaker Chamber inside VoxRox (ZERO blinking cursor ever inside!) */
     .pub-vox-display {
       flex: 1;
       width: 100%;
@@ -509,6 +509,154 @@
     #pubVoxStatus.sent-ok {
       color: #6df5bd;
       text-shadow: 0 0 10px rgba(86, 214, 163, 0.55);
+    }
+
+    /* Christmas Eve Jet Glass Wrapping — Immutable J.D.H. VoxRox Voice Chamber */
+    .voxrox-voice-deck {
+      margin-top: 14px;
+      border-radius: 18px;
+      padding: 16px 18px 15px 18px;
+      background: radial-gradient(circle at 18% 0%, rgba(230, 191, 100, 0.14), transparent 52%),
+                  radial-gradient(circle at 86% 100%, rgba(86, 214, 163, 0.11), transparent 55%),
+                  linear-gradient(180deg, rgba(14, 21, 30, 0.92) 0%, rgba(5, 8, 13, 0.96) 100%);
+      border: 1px solid rgba(230, 191, 100, 0.34);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .voxrox-voice-deck.playing {
+      border-color: rgba(109, 245, 189, 0.56);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 0 28px rgba(86, 214, 163, 0.18), 0 14px 36px rgba(0, 0, 0, 0.62);
+    }
+    .voxrox-voice-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .voxrox-voice-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #ffe9b0;
+      font-weight: 600;
+    }
+    .voxrox-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e6bf64;
+      box-shadow: 0 0 10px rgba(230, 191, 100, 0.8);
+      flex: 0 0 auto;
+    }
+    .voxrox-voice-deck.playing .voxrox-pulse-dot {
+      background: #6df5bd;
+      box-shadow: 0 0 12px rgba(109, 245, 189, 0.95);
+    }
+    .voxrox-voice-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(206, 224, 236, 0.78);
+    }
+    .voxrox-wave-wrap {
+      position: relative;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(2, 4, 7, 0.92), rgba(7, 12, 18, 0.92));
+      border: 1px solid rgba(140, 178, 204, 0.22);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+    #voxroxWaveCanvas {
+      width: 100%;
+      height: 46px;
+      display: block;
+    }
+    .voxrox-tracks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+    .voxrox-track-btn {
+      appearance: none;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(140, 178, 204, 0.28);
+      background: rgba(10, 17, 25, 0.78);
+      color: var(--ink);
+      font-family: var(--mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 160ms ease, background 160ms ease, transform 120ms ease;
+    }
+    .voxrox-track-btn:hover {
+      border-color: rgba(230, 191, 100, 0.65);
+      background: rgba(22, 32, 44, 0.88);
+      transform: translateY(-1px);
+    }
+    .voxrox-track-btn.active {
+      border-color: rgba(109, 245, 189, 0.78);
+      background: linear-gradient(180deg, rgba(20, 44, 38, 0.76), rgba(9, 20, 22, 0.92));
+      color: #e9fff6;
+    }
+    .voxrox-track-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      display: block;
+    }
+    .voxrox-track-meta {
+      font-size: 9.5px;
+      color: rgba(186, 210, 226, 0.72);
+      display: block;
+      margin-top: 2px;
+    }
+    .voxrox-track-dur {
+      font-size: 10px;
+      color: #ffe9b0;
+      flex: 0 0 auto;
+    }
+    .voxrox-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .voxrox-scrub {
+      flex: 1 1 160px;
+      accent-color: #e6bf64;
+      cursor: pointer;
+    }
+    .voxrox-time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: rgba(206, 224, 236, 0.82);
+      min-width: 78px;
+      text-align: right;
+    }
+    .vox-tech-details {
+      display: none;
+      width: 100%;
+      padding-top: 6px;
+      margin-top: 4px;
+      border-top: 1px dashed rgba(140, 178, 204, 0.22);
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vox-tech-details.open {
+      display: flex;
     }
 
     /* Room Voice Beacon (Operator Control = OPAL idle/ready; turns GREEN ONLY while actively sending/polling!) */
@@ -918,7 +1066,7 @@
     a, button, [role="button"], .ctrl {
       cursor: url("data:image/png;base64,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") 2 2, pointer !important;
     }
-    /* 1. EXCLUSIVELY OVER JET GLASS VOX BOX: Reverse Opal Jet Gem (dark jet core + inner opal fire, ZERO plain I-beam!) */
+    /* 1. EXCLUSIVELY OVER JET GLASS VOXROX: Reverse Opal Jet Gem (dark jet core + inner opal fire, ZERO plain I-beam!) */
     #pubVoxStage, #pubVoxDisplay, #pubVoxDisplay *, #pubVoxPreview, #pubVoxPreview *, .vox-chamber-badge {
       cursor: url("data:image/png;base64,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") 16 16, default !important;
     }
@@ -1274,7 +1422,7 @@
       -webkit-touch-callout: none;
     }
 
-    /* Full-Screen Locked Ocular Pebble Hero (1 page up above intact JetTexS Vox Box fascia) */
+    /* Full-Screen Locked Ocular Pebble Hero (1 page up above intact JetTexS VoxRox fascia) */
     .pebble-hero-stage {
       position: relative;
       width: 100%;
@@ -1305,7 +1453,7 @@
       <header class="facia-head">
         <div class="brand-group">
           <span class="brand-mark" data-jcs-keystone="1">J.C.S.</span>
-          <span class="brand-title">JiminiCrikitS · JetTexS Vox Box</span>
+          <span class="brand-title">JiminiCrikitS · JetTexS VoxRox</span>
           <span class="brand-sub">PRIME NINE ORIGIN FOUNDATION · PUBLIC DISCOVERY · GRANTS · MISSION &amp; COURTESIES</span>
         </div>
         <div class="head-actions">
@@ -1320,19 +1468,19 @@
         </div>
       </header>
 
-      <!-- TOP MAIN STAGE: PUBLIC-FACING JetTexS VOX BOX -->
-      <section class="vox-hero" aria-label="JetTexS Vox Box">
+      <!-- TOP MAIN STAGE: PUBLIC-FACING JetTexS VOXROX -->
+      <section class="vox-hero" aria-label="JetTexS VoxRox">
         <div class="arch-strip">
           <div class="arch-stones" id="archStones"></div>
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
             <span class="arch-readout" id="archReadout">PRIME NINE ORIGIN FOUNDATION · PUBLIC GLASS · MISSION, DISCOVERY &amp; GRANTS</span>
-            <span class="room-voice-wrap" title="Linked to the Voice of the Room (NEVER owned inside the Vox Box)">
+            <span class="room-voice-wrap" title="Linked to the Voice of the Room (NEVER owned inside the VoxRox)">
               <span>ROOM VOICE</span>
               <button
                 class="jcs-lens-mic"
                 id="pubVoxMicBtn"
                 type="button"
-                title="Room Voice Link (Click ON/OFF — streams into floating upper-left box above Vox Box)"
+                title="Room Voice Link (Click ON/OFF — streams into floating upper-left box above VoxRox)"
                 aria-label="Toggle Room Voice Link"
               ></button>
             </span>
@@ -1340,19 +1488,19 @@
         </div>
 
         <div class="vox-stage-wrap">
-          <!-- INDEPENDENT FLOATING TEXT BOX ABOVE UPPER-LEFT OUTER EDGE OF VOX BOX (Blinking cursor lives ONLY here!) -->
+          <!-- INDEPENDENT FLOATING TEXT BOX ABOVE UPPER-LEFT OUTER EDGE OF VOXROX (Blinking cursor lives ONLY here!) -->
           <div class="vox-float-anchor" id="pubVoxFloatAnchor">
-            <button class="vox-float-trigger" id="btnFloatInitiate" type="button" title="Initiate floating text box above upper-left edge of Vox Box">
+            <button class="vox-float-trigger" id="btnFloatInitiate" type="button" title="Initiate floating text box above upper-left edge of VoxRox">
               <span class="vox-float-caret-dot"></span>
-              <span id="floatTriggerLabel">INITIATE TEXT · FLOATING ABOVE VOX BOX</span>
+              <span id="floatTriggerLabel">INITIATE TEXT · FLOATING ABOVE VOXROX</span>
             </button>
-            <div class="vox-float-box" id="pubVoxFloatBox" role="region" aria-label="Floating Input Above Vox Box">
+            <div class="vox-float-box" id="pubVoxFloatBox" role="region" aria-label="Floating Input Above VoxRox">
               <textarea
                 class="pub-vox-writer"
                 id="pubVoxWriter"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Type or speak via Room Voice here (floating independent above the Vox Box). Press Enter or ACT / SEAL to imprint into the Vox Box below..."
+                placeholder="Type or speak via Room Voice here (floating independent above the VoxRox). Press Enter or ACT / SEAL to imprint into the VoxRox below..."
               ></textarea>
               <div class="vox-float-actions">
                 <span>FLOATING ABOVE UPPER-LEFT EDGE · ENTER TO ACT &amp; SEAL INTO BLACK BOX</span>
@@ -1364,11 +1512,11 @@
             </div>
           </div>
 
-          <!-- VOX BOX CHAMBER: Read-only vessel & speaker chamber (Unsealed until acted upon -> Sealed Black Box; ZERO cursor inside!) -->
+          <!-- VOXROX CHAMBER: Read-only vessel & speaker chamber (Unsealed until acted upon -> Sealed Black Box; ZERO cursor inside!) -->
           <div class="pub-vox-stage" id="pubVoxStage">
             <div class="pub-vox-display empty" id="pubVoxDisplay" aria-live="polite">
               <span class="vox-chamber-badge" id="voxChamberBadge">UNSEALED GLASS · AWAITING ACTION</span>
-              <span>Vox Box information &amp; speaker chamber — cursor never sits inside this box.</span>
+              <span>VoxRox information &amp; speaker chamber — cursor never sits inside this box.</span>
               <span style="opacity:0.78;">Initiate text in the floating box at the upper-left edge above, use Room Voice, or drop any file. Becomes a Sealed Black Box once acted upon.</span>
             </div>
             <div class="pub-vox-preview" id="pubVoxPreview"></div>
@@ -1409,16 +1557,67 @@
           </div>
 
           <div class="pub-vox-bar">
-            <span id="pubVoxStatus">READY · 100% CLIENT-SIDE · ZERO SERVER UPLOAD · RIGHT-CLICK FOR NEON GUIDE</span>
+            <span style="color:#ffe9b0;letter-spacing:0.06em;">JetTexS VoxRox · Local Private Glass · Press Play Below for J.D.H. Voice</span>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <button class="ctrl gold" id="btnSaveLocal" type="button" title="Save your current text/hash directly onto your own system (survives any idle token rotation)">Save to My System</button>
               <button class="ctrl" id="btnToggleLocalVault" type="button" title="View items saved locally on your own system">My Saved (0)</button>
-              <button class="ctrl on" id="btnCourtesyReadAllDrop" type="button" title="Courtesy standalone Read-All drop delivery (built-in clear voice + opal color-schema node cursor, zero install)">Courtesy Read-All Drop ↓</button>
+              <button class="ctrl on" id="btnCourtesyReadAllDrop" type="button" title="Courtesy standalone Read-All drop delivery (built-in clear female voice + opal color-schema node cursor, zero install)">Courtesy Read-All Drop ↓</button>
+              <button class="ctrl" id="btnToggleTechDetails" type="button" title="Show or hide technical SHA-256 and status readouts">Details ▾</button>
+            </div>
+            <div class="vox-tech-details" id="voxTechDetails">
+              <span id="pubVoxStatus">READY · 100% CLIENT-SIDE · ZERO SERVER UPLOAD · RIGHT-CLICK FOR NEON GUIDE</span>
               <span class="pub-vox-hash" id="pubVoxHash">SHA-256: waiting for input or file drop</span>
             </div>
           </div>
           <div class="local-vault-drawer" id="localSavedDrawer" aria-label="Items Saved on Your System"></div>
           </div>
+        </div>
+
+        <!-- CHRISTMAS EVE IMMUTABLE J.D.H. VOXROX VOICE CHAMBER (Website Base Voice = J.D.H.; Portable Read-All = Separate Female Voice) -->
+        <div class="voxrox-voice-deck" id="voxroxVoiceDeck" role="region" aria-label="VoxRox Immutable J.D.H. Voice Chamber">
+          <div class="voxrox-voice-head">
+            <div>
+              <div class="voxrox-voice-title">
+                <span class="voxrox-pulse-dot" aria-hidden="true"></span>
+                <span>VOXROX · IMMUTABLE WEBSITE VOICE — JOHN DAGOBERT HECHTLE (J.D.H.)</span>
+              </div>
+              <div class="voxrox-voice-sub" id="voxroxNowPlaying">Select a Christmas Eve or Foundation broadcast below — anchored exclusively to the JetTexS VoxRox website base.</div>
+            </div>
+            <span class="vox-chamber-badge" id="voxroxVoiceBadge">J.D.H. VOICE · READY</span>
+          </div>
+          <div class="voxrox-wave-wrap">
+            <canvas id="voxroxWaveCanvas" width="820" height="46" aria-hidden="true"></canvas>
+          </div>
+          <div class="voxrox-tracks" id="voxroxTrackList">
+            <button class="voxrox-track-btn active" type="button" data-src="voxrox_audio/jdh_holiday_teaser.mp3" data-title="Holiday Teaser · 12 Days of Christmas (J.D.H.)">
+              <span>
+                <span class="voxrox-track-name">▶ Holiday Teaser · 12 Days</span>
+                <span class="voxrox-track-meta">Christmas Eve Edition · J.D.H.</span>
+              </span>
+              <span class="voxrox-track-dur">0:38</span>
+            </button>
+            <button class="voxrox-track-btn" type="button" data-src="voxrox_audio/jdh_presentation_master.mp3" data-title="Foundation Presentation Master (J.D.H.)">
+              <span>
+                <span class="voxrox-track-name">▶ Foundation Presentation</span>
+                <span class="voxrox-track-meta">Prime Nine Origin · J.D.H.</span>
+              </span>
+              <span class="voxrox-track-dur">1:00</span>
+            </button>
+            <button class="voxrox-track-btn" type="button" data-src="voxrox_audio/jdh_12_days_full.mp3" data-title="12 Days of Christmas · Full Edition (J.D.H.)">
+              <span>
+                <span class="voxrox-track-name">▶ 12 Days · Full Edition</span>
+                <span class="voxrox-track-meta">Complete Holiday Broadcast · J.D.H.</span>
+              </span>
+              <span class="voxrox-track-dur">3:02</span>
+            </button>
+          </div>
+          <div class="voxrox-controls">
+            <button class="ctrl gold" id="btnVoxroxPlay" type="button">▶ Play J.D.H. Voice</button>
+            <button class="ctrl" id="btnVoxroxStop" type="button">■ Stop</button>
+            <input class="voxrox-scrub" id="voxroxScrub" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback position" />
+            <span class="voxrox-time" id="voxroxTime">0:00 / 0:38</span>
+          </div>
+          <audio id="voxroxJdhAudio" preload="metadata" src="voxrox_audio/jdh_holiday_teaser.mp3"></audio>
         </div>
       </section>
 
@@ -1494,7 +1693,7 @@
       </div>
 
       <footer class="facia-foot">
-        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Informational Glass · Built 2026-12-23T12:37:50-0700</span>
+        <span>© JiminiCrikitS (J.C.S.) · Prime Nine Origin Foundation · Public Informational Glass · Built 2026-12-24T20:49:51-0700</span>
         <span data-jcs-display-readout>AUTO DISPLAY</span>
       </footer>
     </div>
@@ -1924,8 +2123,8 @@
         pubVoxFloatAnchor.classList.toggle("open", !!open);
         if (floatTriggerLabel) {
           floatTriggerLabel.textContent = open
-            ? "FLOATING INPUT ACTIVE (ABOVE VOX BOX)"
-            : (isVoxSealedBlack ? "INITIATE NEW ACTION · UPPER-LEFT EDGE" : "INITIATE TEXT · FLOATING ABOVE VOX BOX");
+            ? "FLOATING INPUT ACTIVE (ABOVE VOXROX)"
+            : (isVoxSealedBlack ? "INITIATE NEW ACTION · UPPER-LEFT EDGE" : "INITIATE TEXT · FLOATING ABOVE VOXROX");
         }
         if (open && focusInput && pubVoxWriter) {
           setTimeout(() => { try { pubVoxWriter.focus(); } catch (_) {} }, 20);
@@ -1943,7 +2142,7 @@
         if (floatTriggerLabel && !pubVoxFloatAnchor.classList.contains("open")) {
           floatTriggerLabel.textContent = isVoxSealedBlack
             ? "INITIATE NEW ACTION · UPPER-LEFT EDGE"
-            : "INITIATE TEXT · FLOATING ABOVE VOX BOX";
+            : "INITIATE TEXT · FLOATING ABOVE VOXROX";
         }
       }
 
@@ -1955,7 +2154,7 @@
         if (!sealedVoxText.trim()) {
           pubVoxDisplay.classList.add("empty");
           pubVoxDisplay.innerHTML = `<span class="vox-chamber-badge" id="voxChamberBadge">UNSEALED GLASS · AWAITING ACTION</span>
-            <span>Vox Box information &amp; speaker chamber — cursor never sits inside this box.</span>
+            <span>VoxRox information &amp; speaker chamber — cursor never sits inside this box.</span>
             <span style="opacity:0.78;">Initiate text in the floating box at the upper-left edge above, use Room Voice, or drop any file. Becomes a Sealed Black Box once acted upon.</span>`;
           setVoxSealedState(false);
           return;
@@ -2181,7 +2380,7 @@
         setNeonGuide(false);
       };
 
-      // Room Voice Link (Linked to the Voice of the Room — streams into floating upper-left box above Vox Box!)
+      // Room Voice Link (Linked to the Voice of the Room — streams into floating upper-left box above VoxRox!)
       let pubMicRec = null;
       let pubMicOn = false;
       let pubHoldTimer = null;
@@ -2222,7 +2421,7 @@
           pubMicOn = true;
           pubVoxMicBtn.classList.add("on");
           pubVoxStage.classList.add("dictating");
-          pubVoxStatus.textContent = `ROOM VOICE LIVE (${modeLabel || "ROOM LINK"}) · STREAMING INTO FLOATING BOX ABOVE VOX BOX`;
+          pubVoxStatus.textContent = `ROOM VOICE LIVE (${modeLabel || "ROOM LINK"}) · STREAMING INTO FLOATING BOX ABOVE VOXROX`;
           rec.start();
         } catch (_) {
           stopPubMic();
@@ -3178,6 +3377,161 @@
           });
         }
       });
+
+      /* Technical Details Toggle + Immutable J.D.H. VoxRox Voice Chamber Controller */
+      (() => {
+        const btnDet = document.getElementById("btnToggleTechDetails");
+        const detBox = document.getElementById("voxTechDetails");
+        if (btnDet && detBox) {
+          btnDet.addEventListener("click", () => {
+            const open = detBox.classList.toggle("open");
+            btnDet.textContent = open ? "Details ▴" : "Details ▾";
+          });
+        }
+
+        const deck = document.getElementById("voxroxVoiceDeck");
+        const audio = document.getElementById("voxroxJdhAudio");
+        const btnPlay = document.getElementById("btnVoxroxPlay");
+        const btnStop = document.getElementById("btnVoxroxStop");
+        const scrub = document.getElementById("voxroxScrub");
+        const timeEl = document.getElementById("voxroxTime");
+        const nowEl = document.getElementById("voxroxNowPlaying");
+        const badgeEl = document.getElementById("voxroxVoiceBadge");
+        const canvas = document.getElementById("voxroxWaveCanvas");
+        const trackBtns = Array.from(document.querySelectorAll("#voxroxTrackList .voxrox-track-btn"));
+        if (!deck || !audio || !btnPlay || !canvas) return;
+
+        let activeTitle = trackBtns[0] ? (trackBtns[0].dataset.title || "Holiday Teaser · J.D.H.") : "VoxRox · J.D.H.";
+        let audioCtx = null, analyser = null, freqData = null, rafId = null;
+
+        function fmtTime(sec) {
+          if (!Number.isFinite(sec) || sec < 0) return "0:00";
+          const m = Math.floor(sec / 60);
+          const s = Math.floor(sec % 60);
+          return `${m}:${s < 10 ? "0" : ""}${s}`;
+        }
+
+        function ensureAnalyser() {
+          if (analyser) return;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+            const src = audioCtx.createMediaElementSource(audio);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 128;
+            src.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+          } catch (_) {
+            analyser = null;
+          }
+        }
+
+        function drawWave() {
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          const w = canvas.width, h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          const bars = 44;
+          const gap = 4;
+          const bw = Math.max(4, (w - gap * (bars - 1)) / bars);
+          const playing = !audio.paused && !audio.ended;
+          if (analyser && freqData && playing) {
+            analyser.getByteFrequencyData(freqData);
+          }
+          const t = performance.now() * 0.004;
+          for (let i = 0; i < bars; i++) {
+            let amp = 0.08 + 0.04 * Math.sin(t + i * 0.35);
+            if (playing) {
+              if (analyser && freqData) {
+                const idx = Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.78)));
+                amp = Math.max(0.14, (freqData[idx] || 0) / 255);
+              } else {
+                amp = 0.25 + 0.6 * Math.abs(Math.sin(t * 2.2 + i * 0.42));
+              }
+            }
+            const bh = Math.max(4, amp * (h - 6));
+            const x = i * (bw + gap);
+            const y = (h - bh) * 0.5;
+            const grad = ctx.createLinearGradient(0, y, 0, y + bh);
+            if (playing) {
+              grad.addColorStop(0, "#ffe9b0");
+              grad.addColorStop(0.55, "#6df5bd");
+              grad.addColorStop(1, "#2f8f79");
+            } else {
+              grad.addColorStop(0, "rgba(230, 191, 100, 0.55)");
+              grad.addColorStop(1, "rgba(86, 214, 163, 0.28)");
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(x, y, bw, bh);
+          }
+          if (playing) {
+            rafId = requestAnimationFrame(drawWave);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function syncUi() {
+          const playing = !audio.paused && !audio.ended;
+          deck.classList.toggle("playing", playing);
+          btnPlay.textContent = playing ? "❚❚ Pause J.D.H. Voice" : "▶ Play J.D.H. Voice";
+          badgeEl.textContent = playing ? "J.D.H. VOICE · LIVE" : "J.D.H. VOICE · READY";
+          const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+          const cur = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+          timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+          if (dur > 0) scrub.value = String((cur / dur) * 100);
+          if (playing && !rafId) drawWave();
+          if (!playing) drawWave();
+        }
+
+        function playActive() {
+          ensureAnalyser();
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          nowEl.textContent = `Now Playing: ${activeTitle}`;
+          audio.play().then(syncUi).catch(() => {
+            badgeEl.textContent = "J.D.H. VOICE · TAP PLAY";
+          });
+        }
+
+        trackBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            trackBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const src = btn.dataset.src;
+            activeTitle = btn.dataset.title || "VoxRox · J.D.H.";
+            if (src && audio.getAttribute("src") !== src) {
+              audio.setAttribute("src", src);
+              audio.load();
+            }
+            audio.currentTime = 0;
+            playActive();
+          });
+        });
+
+        btnPlay.addEventListener("click", () => {
+          if (audio.paused || audio.ended) playActive();
+          else { audio.pause(); syncUi(); }
+        });
+        if (btnStop) {
+          btnStop.addEventListener("click", () => {
+            audio.pause();
+            audio.currentTime = 0;
+            syncUi();
+          });
+        }
+        scrub.addEventListener("input", () => {
+          const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+          if (dur > 0) audio.currentTime = (parseFloat(scrub.value) / 100) * dur;
+        });
+        audio.addEventListener("timeupdate", syncUi);
+        audio.addEventListener("loadedmetadata", syncUi);
+        audio.addEventListener("ended", syncUi);
+        drawWave();
+      })();
     })();
   </script>
   <script>
@@ -4005,7 +4359,7 @@
   <script>
 /* =============================================================================
  * JiminiCrikitS (J.C.S.) — Locked Non-Interactive Ocular Pebble Hero Display
- * Mounted 1 viewport (100vw x 100vh) above the intact JetTexS Vox Box fascia.
+ * Mounted 1 viewport (100vw x 100vh) above the intact JetTexS VoxRox fascia.
  * Exact Verified Locked Settings:
  *   PEBBLE LOCK: ON | SPRING: ELASTIC | BOUNCE BACK: ON | GYRO: ON
  *   VIEW TILT: 85° | DEPTH: 1.00 | FLOW: 2.00 | CHORDS: 20 | DIAL RING: 100%
